@@ -2,1301 +2,937 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#071A12">
-
-<title>The Collection | Komey KOVÉR</title>
-<meta name="description" content="Discover the Komey KOVÉR collection. Explore the K001 signature timepiece, created for individuality, presence and lasting ownership.">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-<style>
-:root {
-    --green: #071A12;
-    --green2: #102C20;
-    --green3: #193D2C;
-    --gold: #C6A46B;
-    --gold2: #E7D3AC;
-    --cream: #F5F2E9;
-    --white: #FFFFFF;
-    --muted: #858B82;
-    --line: #E5E0D5;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--cream);
-    color: var(--green);
-    overflow-x: hidden;
-}
-
-a {
-    text-decoration: none;
-    color: inherit;
-}
-
-button {
-    font: inherit;
-}
-
-img {
-    max-width: 100%;
-    display: block;
-}
-
-/* ANNOUNCEMENT */
-
-.announcement {
-    background: #040D08;
-    color: var(--gold2);
-    text-align: center;
-    padding: 10px 15px;
-    font-size: 9px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-}
-
-/* NAVIGATION */
-
-header {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: rgba(7,26,18,.97);
-    backdrop-filter: blur(14px);
-    border-bottom: 1px solid rgba(198,164,107,.2);
-}
-
-.nav {
-    max-width: 1450px;
-    margin: auto;
-    padding: 17px 5%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 25px;
-}
-
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-width: 205px;
-}
-
-.logo img {
-    width: 45px;
-    height: 45px;
-    object-fit: contain;
-}
-
-.logo-name {
-    font-family: 'Playfair Display', serif;
-    color: var(--gold2);
-    font-size: 23px;
-    letter-spacing: 3px;
-    line-height: 1;
-}
-
-.logo-name span {
-    display: block;
-    font-family: 'DM Sans', sans-serif;
-    color: rgba(255,255,255,.65);
-    font-size: 8px;
-    letter-spacing: 3px;
-    margin-top: 7px;
-}
-
-.nav-links {
-    display: flex;
-    align-items: center;
-    gap: 32px;
-}
-
-.nav-links a {
-    color: rgba(255,255,255,.83);
-    font-size: 10px;
-    letter-spacing: 1.7px;
-    text-transform: uppercase;
-    transition: .2s;
-}
-
-.nav-links a:hover,
-.nav-links a.active {
-    color: var(--gold2);
-}
-
-.nav-action {
-    border: 1px solid var(--gold);
-    color: var(--gold2);
-    padding: 12px 18px;
-    font-size: 9px;
-    letter-spacing: 1.8px;
-    text-transform: uppercase;
-    transition: .2s;
-}
-
-.nav-action:hover {
-    background: var(--gold);
-    color: var(--green);
-}
-
-.menu-toggle {
-    display: none;
-    border: 0;
-    background: none;
-    color: white;
-    font-size: 26px;
-    cursor: pointer;
-}
-
-/* HERO */
-
-.hero {
-    min-height: 570px;
-    position: relative;
-    display: flex;
-    align-items: center;
-    color: white;
-    background:
-        linear-gradient(90deg, rgba(3,13,8,.93), rgba(3,13,8,.65) 48%, rgba(3,13,8,.1)),
-        linear-gradient(0deg, rgba(3,13,8,.45), transparent),
-        url('assets/k001-hero.jpg') center 45% / cover no-repeat;
-}
-
-.hero-content {
-    width: 100%;
-    max-width: 1450px;
-    margin: auto;
-    padding: 100px 8%;
-    position: relative;
-    z-index: 2;
-}
-
-.eyebrow {
-    color: var(--gold2);
-    font-size: 9px;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    margin-bottom: 22px;
-}
-
-.hero h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(48px, 7vw, 82px);
-    line-height: 1.08;
-    font-weight: 400;
-    max-width: 700px;
-}
-
-.hero h1 span {
-    color: var(--gold2);
-    font-style: italic;
-}
-
-.hero p {
-    max-width: 480px;
-    margin-top: 23px;
-    color: rgba(255,255,255,.75);
-    font-size: 13px;
-    line-height: 2;
-}
-
-.hero-line {
-    width: 65px;
-    height: 2px;
-    background: var(--gold);
-    margin-top: 30px;
-}
-
-/* COLLECTION INTRO */
-
-.collection-intro {
-    padding: 95px 6% 65px;
-    text-align: center;
-}
-
-.collection-intro .eyebrow {
-    color: #987847;
-}
-
-.collection-intro h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(34px, 5vw, 52px);
-    font-weight: 400;
-    color: var(--green);
-}
-
-.collection-intro p {
-    max-width: 650px;
-    margin: 20px auto 0;
-    color: #74786F;
-    font-size: 13px;
-    line-height: 2;
-}
-
-/* COLLECTION CONTENT */
-
-.collection-area {
-    max-width: 1300px;
-    margin: auto;
-    padding: 0 5% 110px;
-}
-
-.collection-topline {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    padding: 17px 0;
-    margin-bottom: 35px;
-}
-
-.collection-topline span {
-    font-size: 9px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: #7B7C72;
-}
-
-.collection-topline strong {
-    color: var(--green);
-    font-weight: 600;
-}
-
-/* PRODUCT CARD */
-
-.product-card {
-    display: grid;
-    grid-template-columns: 1.15fr .85fr;
-    background: #FFFFFF;
-    box-shadow: 0 20px 60px rgba(14,34,22,.07);
-    overflow: hidden;
-}
-
-.product-image-wrap {
-    position: relative;
-    min-height: 590px;
-    background: #071A12;
-    overflow: hidden;
-}
-
-.product-image {
-    width: 100%;
-    height: 100%;
-    min-height: 590px;
-    object-fit: cover;
-    object-position: center;
-    transition: transform .8s ease;
-}
-
-.product-card:hover .product-image {
-    transform: scale(1.035);
-}
-
-.product-image-label {
-    position: absolute;
-    left: 25px;
-    bottom: 25px;
-    color: var(--gold2);
-    font-size: 9px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    z-index: 2;
-}
-
-.product-image-label::before {
-    content: "";
-    display: inline-block;
-    width: 27px;
-    height: 1px;
-    background: var(--gold);
-    vertical-align: middle;
-    margin-right: 10px;
-}
-
-.product-info {
-    padding: 65px 10%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-.product-category {
-    color: #987847;
-    font-size: 9px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    margin-bottom: 20px;
-}
-
-.product-info h2 {
-    font-family: 'Playfair Display', serif;
-    color: var(--green);
-    font-size: clamp(42px, 5vw, 65px);
-    line-height: 1.05;
-    font-weight: 400;
-}
-
-.product-info h2 span {
-    display: block;
-    font-style: italic;
-    color: #987847;
-}
-
-.product-reference {
-    color: #8B8D83;
-    font-size: 9px;
-    letter-spacing: 3px;
-    margin-top: 20px;
-}
-
-.product-description {
-    color: #73776E;
-    font-size: 13px;
-    line-height: 2;
-    margin-top: 25px;
-    max-width: 440px;
-}
-
-.product-divider {
-    height: 1px;
-    background: var(--line);
-    margin: 30px 0;
-}
-
-.product-details {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-}
-
-.detail-label {
-    display: block;
-    color: #96978E;
-    font-size: 8px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 7px;
-}
-
-.detail-value {
-    color: var(--green);
-    font-size: 12px;
-    font-weight: 600;
-}
-
-.price-area {
-    margin-top: 35px;
-}
-
-.price-label {
-    display: block;
-    color: #92938A;
-    font-size: 9px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 8px;
-}
-
-.price-value {
-    color: var(--green);
-    font-family: 'Playfair Display', serif;
-    font-size: 27px;
-}
-
-.price-note {
-    display: block;
-    color: #898A81;
-    font-size: 10px;
-    margin-top: 7px;
-}
-
-.product-buttons {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-top: 30px;
-}
-
-.buy-button {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 18px 20px;
-    border: 0;
-    background: var(--green);
-    color: var(--gold2);
-    cursor: pointer;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    transition: .25s;
-}
-
-.buy-button:hover {
-    background: var(--green3);
-    transform: translateY(-2px);
-}
-
-.details-button {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 16px 20px;
-    border: 1px solid #D8D2C5;
-    color: var(--green);
-    font-size: 9px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    transition: .2s;
-}
-
-.details-button:hover {
-    border-color: var(--gold);
-    color: #987847;
-}
-
-.purchase-note {
-    color: #92938A;
-    font-size: 10px;
-    line-height: 1.8;
-    margin-top: 17px;
-    text-align: center;
-}
-
-/* BRAND STATEMENT */
-
-.brand-statement {
-    background: var(--green);
-    color: white;
-    padding: 105px 7%;
-    text-align: center;
-}
-
-.brand-statement .eyebrow {
-    color: var(--gold);
-}
-
-.brand-statement h2 {
-    font-family: 'Playfair Display', serif;
-    font-weight: 400;
-    font-size: clamp(36px, 5vw, 58px);
-    line-height: 1.2;
-}
-
-.brand-statement h2 span {
-    color: var(--gold2);
-    font-style: italic;
-}
-
-.brand-statement p {
-    max-width: 650px;
-    margin: 22px auto 0;
-    color: rgba(255,255,255,.63);
-    font-size: 13px;
-    line-height: 2;
-}
-
-/* COLLECTION VALUES */
-
-.values {
-    background: #EDE9DF;
-    padding: 80px 6%;
-}
-
-.values-inner {
-    max-width: 1150px;
-    margin: auto;
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 45px;
-}
-
-.value-item {
-    text-align: center;
-    padding: 15px;
-}
-
-.value-icon {
-    color: #A48759;
-    font-family: 'Playfair Display', serif;
-    font-size: 27px;
-    margin-bottom: 15px;
-}
-
-.value-item h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 22px;
-    font-weight: 400;
-    margin-bottom: 12px;
-    color: var(--green);
-}
-
-.value-item p {
-    color: #777A70;
-    font-size: 12px;
-    line-height: 1.9;
-}
-
-/* CTA */
-
-.final-cta {
-    padding: 100px 6%;
-    text-align: center;
-    color: white;
-    background:
-        linear-gradient(rgba(3,13,8,.88), rgba(3,13,8,.91)),
-        url('assets/k001-hero.jpg') center / cover no-repeat;
-}
-
-.final-cta .eyebrow {
-    color: var(--gold2);
-}
-
-.final-cta h2 {
-    font-family: 'Playfair Display', serif;
-    font-weight: 400;
-    font-size: clamp(37px, 5vw, 60px);
-}
-
-.final-cta p {
-    max-width: 550px;
-    margin: 20px auto 30px;
-    color: rgba(255,255,255,.7);
-    font-size: 13px;
-    line-height: 2;
-}
-
-.final-button {
-    display: inline-block;
-    padding: 16px 28px;
-    background: var(--gold);
-    color: var(--green);
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    transition: .2s;
-}
-
-.final-button:hover {
-    background: var(--gold2);
-    transform: translateY(-2px);
-}
-
-/* FOOTER */
-
-footer {
-    background: #040D08;
-    color: white;
-    padding: 70px 6% 25px;
-}
-
-.footer-inner {
-    max-width: 1300px;
-    margin: auto;
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr 1fr;
-    gap: 40px;
-    padding-bottom: 50px;
-}
-
-.footer-brand {
-    font-family: 'Playfair Display', serif;
-    font-size: 27px;
-    letter-spacing: 3px;
-    color: var(--gold2);
-    margin-bottom: 17px;
-}
-
-.footer-description {
-    max-width: 300px;
-    color: rgba(255,255,255,.52);
-    font-size: 12px;
-    line-height: 2;
-}
-
-.footer-tagline {
-    display: block;
-    color: var(--gold);
-    font-size: 9px;
-    letter-spacing: 3px;
-    margin-top: 20px;
-}
-
-.footer-column h4 {
-    color: var(--gold2);
-    font-size: 9px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 20px;
-}
-
-.footer-column a {
-    display: block;
-    color: rgba(255,255,255,.57);
-    font-size: 11px;
-    margin-bottom: 13px;
-    transition: .2s;
-}
-
-.footer-column a:hover {
-    color: var(--gold2);
-}
-
-.footer-bottom {
-    max-width: 1300px;
-    margin: auto;
-    border-top: 1px solid rgba(255,255,255,.12);
-    padding-top: 22px;
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 15px;
-    color: rgba(255,255,255,.35);
-    font-size: 10px;
-}
-
-.footer-bottom a {
-    color: rgba(255,255,255,.5);
-}
-
-/* MOBILE */
-
-@media(max-width: 1000px) {
-    .nav-links {
-        gap: 17px;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071a15">
+  <meta name="description" content="Explore the Komey KOVÉR watch collection. Discover the K001 Prestige, A001 The Heritage, R001 Prestige and K001 Mate.">
+  <title>The Collection | Komey KOVÉR</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --green: #071a15;
+      --green2: #10291f;
+      --gold: #c8a96b;
+      --gold-light: #e5d0a0;
+      --ivory: #f4f0e7;
+      --muted: #aaa99f;
+      --border: rgba(200,169,107,.24);
     }
 
-    .nav-links a {
-        font-size: 9px;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
-    .nav-action {
-        display: none;
+    html {
+      scroll-behavior: smooth;
     }
 
-    .product-info {
-        padding: 50px 8%;
+    body {
+      background: var(--green);
+      color: var(--ivory);
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.65;
     }
-}
 
-@media(max-width: 760px) {
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .announcement {
+      background: var(--gold);
+      color: #10160f;
+      padding: 9px 15px;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7,26,21,.96);
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid var(--border);
+    }
+
     .nav {
-        padding: 14px 5%;
+      max-width: 1250px;
+      margin: auto;
+      padding: 19px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
     }
 
     .logo {
-        min-width: auto;
+      font-family: 'Playfair Display', serif;
+      font-size: 25px;
+      letter-spacing: 3px;
+      white-space: nowrap;
     }
 
-    .logo img {
-        width: 39px;
-        height: 39px;
-    }
-
-    .logo-name {
-        font-size: 21px;
-    }
-
-    .menu-toggle {
-        display: block;
+    .logo span {
+      color: var(--gold);
     }
 
     .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 29px;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .nav-links a {
+      color: #d2d0c6;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .nav-cta {
+      border: 1px solid var(--gold);
+      color: var(--gold) !important;
+      padding: 11px 16px;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+
+    .hero {
+      min-height: 540px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 90px 20px;
+      background:
+        linear-gradient(rgba(4,18,14,.48),rgba(4,18,14,.91)),
+        url('assets/kover-philosophy.jpg') center / cover no-repeat;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-content {
+      max-width: 800px;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 400;
+    }
+
+    .hero h1 {
+      font-size: clamp(48px, 8vw, 88px);
+      line-height: 1.05;
+      margin-bottom: 23px;
+    }
+
+    .hero p {
+      max-width: 580px;
+      margin: auto;
+      color: #d4d0c5;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .hero-button {
+      display: inline-block;
+      margin-top: 32px;
+      padding: 15px 27px;
+      background: var(--gold);
+      color: #11170f;
+      font-size: 10px;
+      letter-spacing: 2px;
+      font-weight: 700;
+      text-transform: uppercase;
+      transition: .25s;
+    }
+
+    .hero-button:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    .intro {
+      max-width: 850px;
+      margin: auto;
+      padding: 90px 5% 65px;
+      text-align: center;
+    }
+
+    .intro h2 {
+      font-size: clamp(34px,5vw,50px);
+      margin-bottom: 18px;
+    }
+
+    .intro p {
+      color: #bcbab0;
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .collection {
+      max-width: 1250px;
+      margin: auto;
+      padding: 25px 5% 110px;
+    }
+
+    .collection-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 20px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+      margin-bottom: 40px;
+    }
+
+    .collection-heading h2 {
+      font-size: 35px;
+    }
+
+    .collection-heading p {
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    .watch-grid {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: 45px 30px;
+    }
+
+    .watch-card {
+      min-width: 0;
+      background: #0b2119;
+      border: 1px solid var(--border);
+      transition: transform .3s, border-color .3s;
+    }
+
+    .watch-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(200,169,107,.7);
+    }
+
+    .watch-image {
+      position: relative;
+      background: linear-gradient(145deg,#173126,#081711);
+      overflow: hidden;
+      height: 390px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .watch-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: transform .5s;
+    }
+
+    .watch-card:hover .watch-image img {
+      transform: scale(1.045);
+    }
+
+    .watch-number {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      z-index: 2;
+    }
+
+    .watch-content {
+      padding: 27px;
+    }
+
+    .watch-category {
+      color: var(--gold);
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .watch-content h3 {
+      font-size: 31px;
+      margin-bottom: 9px;
+    }
+
+    .watch-description {
+      color: #b9b8ae;
+      font-size: 12px;
+      line-height: 1.85;
+      min-height: 65px;
+      margin-bottom: 23px;
+    }
+
+    .watch-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+    }
+
+    .watch-price-label {
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .watch-price {
+      color: var(--gold-light);
+      font-family: 'Playfair Display',serif;
+      font-size: 25px;
+      margin-top: 3px;
+    }
+
+    .watch-actions {
+      display: flex;
+      gap: 9px;
+      flex-direction: column;
+      align-items: stretch;
+      min-width: 130px;
+    }
+
+    .action-button {
+      display: block;
+      padding: 11px 14px;
+      text-align: center;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      transition: .2s;
+    }
+
+    .discover-button {
+      border: 1px solid var(--border);
+      color: var(--ivory);
+    }
+
+    .discover-button:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .buy-button {
+      background: var(--gold);
+      color: #11170f;
+    }
+
+    .buy-button:hover {
+      background: var(--gold-light);
+    }
+
+    .enquiry-button {
+      border: 1px solid var(--gold);
+      color: var(--gold);
+    }
+
+    .enquiry-button:hover {
+      background: var(--gold);
+      color: var(--green);
+    }
+
+    .philosophy {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background:
+        linear-gradient(rgba(5,20,15,.86),rgba(5,20,15,.94)),
+        url('assets/kover-philosophy.jpg') center / cover no-repeat;
+      padding: 110px 5%;
+      text-align: center;
+    }
+
+    .philosophy-inner {
+      max-width: 750px;
+      margin: auto;
+    }
+
+    .philosophy h2 {
+      font-size: clamp(37px,6vw,61px);
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .philosophy p {
+      color: #c3c0b5;
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .ownership {
+      max-width: 1150px;
+      margin: auto;
+      padding: 95px 5%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 55px;
+      align-items: center;
+    }
+
+    .ownership-image {
+      height: 390px;
+      background: #10291f;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .ownership-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .ownership-copy h2 {
+      font-size: clamp(34px,5vw,48px);
+      margin-bottom: 18px;
+    }
+
+    .ownership-copy p {
+      color: #bcbab0;
+      font-size: 13px;
+      line-height: 1.9;
+      margin-bottom: 20px;
+    }
+
+    .ownership-link {
+      display: inline-block;
+      color: var(--gold);
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 5px;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .final-cta {
+      background: linear-gradient(180deg,#10291f,#071a15);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 95px 20px;
+    }
+
+    .final-cta h2 {
+      font-size: clamp(37px,6vw,59px);
+      margin-bottom: 15px;
+    }
+
+    .final-cta p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 28px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 45px 5%;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display',serif;
+      font-size: 24px;
+      letter-spacing: 3px;
+      margin-bottom: 12px;
+    }
+
+    .footer-logo span {
+      color: var(--gold);
+    }
+
+    footer p {
+      color: var(--muted);
+      font-size: 10px;
+      margin-bottom: 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 19px;
+      margin-bottom: 20px;
+    }
+
+    .footer-links a {
+      color: #c5c1b6;
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
+    }
+
+    .copyright {
+      color: #77786f;
+      font-size: 9px;
+      letter-spacing: 1px;
+    }
+
+    @media(max-width:850px) {
+      .watch-image {
+        height: 330px;
+      }
+
+      .watch-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .watch-actions {
+        width: 100%;
+        flex-direction: row;
+      }
+
+      .action-button {
+        flex: 1;
+      }
+    }
+
+    @media(max-width:680px) {
+      .nav {
+        padding: 17px 5%;
+      }
+
+      .logo {
+        font-size: 21px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
         display: none;
         position: absolute;
         top: 100%;
         left: 0;
         right: 0;
-        background: #071A12;
-        padding: 15px 7% 25px;
+        background: #071a15;
+        border-bottom: 1px solid var(--border);
         flex-direction: column;
-        align-items: flex-start;
+        align-items: stretch;
         gap: 0;
-        border-bottom: 1px solid rgba(198,164,107,.3);
-    }
+        padding: 10px 5% 20px;
+      }
 
-    .nav-links.show {
+      .nav-links.open {
         display: flex;
-    }
+      }
 
-    .nav-links a {
-        width: 100%;
+      .nav-links a {
         padding: 14px 0;
-        border-bottom: 1px solid rgba(255,255,255,.1);
-        font-size: 10px;
-    }
+        border-bottom: 1px solid rgba(200,169,107,.1);
+      }
 
-    .hero {
-        min-height: 480px;
-        background-position: 58% center;
-    }
+      .nav-cta {
+        text-align: center;
+        margin-top: 12px;
+      }
 
-    .hero-content {
-        padding: 85px 7%;
-    }
-
-    .collection-intro {
-        padding: 70px 7% 45px;
-    }
-
-    .collection-area {
-        padding: 0 5% 75px;
-    }
-
-    .product-card {
-        grid-template-columns: 1fr;
-    }
-
-    .product-image-wrap {
+      .hero {
         min-height: 430px;
-    }
+      }
 
-    .product-image {
-        min-height: 430px;
-    }
+      .intro {
+        padding-top: 65px;
+      }
 
-    .product-info {
-        padding: 45px 7%;
-    }
+      .collection {
+        padding-bottom: 70px;
+      }
 
-    .product-info h2 {
-        font-size: 53px;
-    }
-
-    .collection-topline {
+      .collection-heading {
         align-items: flex-start;
-    }
+        flex-direction: column;
+      }
 
-    .collection-topline span {
-        font-size: 8px;
-    }
-
-    .brand-statement {
-        padding: 80px 7%;
-    }
-
-    .values-inner {
+      .watch-grid {
         grid-template-columns: 1fr;
         gap: 25px;
-    }
+      }
 
-    .value-item {
-        max-width: 450px;
-        margin: auto;
-    }
+      .watch-image {
+        height: 350px;
+      }
 
-    .footer-inner {
-        grid-template-columns: 1fr 1fr;
-        gap: 35px 25px;
-    }
-}
+      .watch-content {
+        padding: 23px;
+      }
 
-@media(max-width: 430px) {
-    .footer-inner {
+      .watch-description {
+        min-height: auto;
+      }
+
+      .philosophy {
+        padding: 75px 6%;
+      }
+
+      .ownership {
         grid-template-columns: 1fr;
+        padding: 70px 5%;
+        gap: 30px;
+      }
+
+      .ownership-image {
+        height: 290px;
+      }
+
+      .final-cta {
+        padding: 70px 20px;
+      }
     }
 
-    .product-details {
-        gap: 18px 10px;
-    }
-
-    .collection-topline {
+    @media(max-width:380px) {
+      .watch-actions {
         flex-direction: column;
-        gap: 8px;
+      }
+
+      .watch-image {
+        height: 290px;
+      }
     }
-}
-</style>
+  </style>
 </head>
 
 <body>
 
-<div class="announcement">
-    KOMEY KOVÉR &nbsp; | &nbsp; TIME. PRESENCE. LEGACY.
-</div>
+  <div class="announcement">
+    Komey KOVÉR — Time. Presence. Legacy.
+  </div>
 
-<header>
+  <header>
     <nav class="nav">
+      <a href="index.html" class="logo">KOMEY <span>KOVÉR</span></a>
 
-        <a href="index.html" class="logo">
-            <img src="assets/kover-logo.png" alt="KOVÉR logo" onerror="this.style.display='none'">
-            <div class="logo-name">
-                KOVÉR
-                <span>KOMEY WATCH HOUSE</span>
-            </div>
-        </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+        MENU
+      </button>
 
-        <div class="nav-links" id="navLinks">
-            <a href="index.html">Home</a>
-            <a href="collection.html" class="active">Collection</a>
-            <a href="product.html">K001</a>
-            <a href="about.html">Our Story</a>
-            <a href="contact.html">Contact</a>
-        </div>
-
-        <a href="product.html" class="nav-action">Discover K001</a>
-
-        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
-            ☰
-        </button>
-
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="collection.html">Collection</a>
+        <a href="about.html">Our Story</a>
+        <a href="contact.html">Contact</a>
+        <a href="buy.html" class="nav-cta">Acquire a Timepiece</a>
+      </div>
     </nav>
-</header>
+  </header>
 
-<main>
+  <section class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">The House of KOVÉR</div>
+      <h1>Time, Reimagined.</h1>
+      <p>
+        Four distinct expressions. One independent watch house.
+        Discover a collection shaped by identity, presence and the meaning of legacy.
+      </p>
+      <a href="#timepieces" class="hero-button">Discover the Collection</a>
+    </div>
+  </section>
 
-    <!-- COLLECTION HERO -->
+  <section class="intro">
+    <div class="eyebrow">Our Timepieces</div>
+    <h2>A Signature of Your Own.</h2>
+    <p>
+      Komey KOVÉR brings together individual timepiece identities under one vision.
+      Explore the collection, discover the details and choose the watch that speaks to you.
+    </p>
+  </section>
 
-    <section class="hero">
-        <div class="hero-content">
-            <div class="eyebrow">The Komey KOVÉR Collection</div>
+  <main class="collection" id="timepieces">
 
-            <h1>
-                A Distinctive<br>
-                Expression of<br>
-                <span>Time.</span>
-            </h1>
+    <div class="collection-heading">
+      <div>
+        <div class="eyebrow">The Collection</div>
+        <h2>Explore KOVÉR.</h2>
+      </div>
+      <p>FOUR TIMEPIECES. ONE HOUSE.</p>
+    </div>
 
-            <p>
-                Discover the KOVÉR design philosophy through our signature
-                timepiece. Created for those who value individuality,
-                presence and the meaning behind what they own.
-            </p>
+    <div class="watch-grid">
 
-            <div class="hero-line"></div>
-        </div>
-    </section>
-
-    <!-- INTRO -->
-
-    <section class="collection-intro">
-        <div class="eyebrow">The Signature Series</div>
-
-        <h2>Discover the Collection.</h2>
-
-        <p>
-            Every KOVÉR timepiece begins with an idea: to create something
-            distinctive, meaningful and unmistakably individual.
-            Explore our signature design and discover the KOVÉR identity.
-        </p>
-    </section>
-
-    <!-- PRODUCT LISTING -->
-
-    <section class="collection-area">
-
-        <div class="collection-topline">
-            <span><strong>01</strong> &nbsp; Signature Timepiece</span>
-            <span>KOMEY KOVÉR &nbsp; / &nbsp; K001</span>
-        </div>
-
-        <article class="product-card">
-
-            <div class="product-image-wrap">
-                <img
-                    src="assets/k001.jpg"
-                    alt="Komey KOVÉR K001 signature timepiece"
-                    class="product-image"
-                    onerror="this.onerror=null;this.src='assets/k001-hero.jpg';"
-                >
-
-                <div class="product-image-label">
-                    KOVÉR SIGNATURE SERIES
-                </div>
-            </div>
-
-            <div class="product-info">
-
-                <div class="product-category">The Signature Timepiece</div>
-
-                <h2>
-                    KOVÉR
-                    <span>K001.</span>
-                </h2>
-
-                <div class="product-reference">
-                    REFERENCE &nbsp; K001
-                </div>
-
-                <p class="product-description">
-                    A bold expression of the KOVÉR identity.
-                    The K001 brings together a striking architectural
-                    silhouette, intricate visual detailing and a
-                    distinctive design language.
-                    Created to make a statement without saying a word.
-                </p>
-
-                <div class="product-divider"></div>
-
-                <div class="product-details">
-
-                    <div>
-                        <span class="detail-label">Collection</span>
-                        <span class="detail-value">Signature Series</span>
-                    </div>
-
-                    <div>
-                        <span class="detail-label">Reference</span>
-                        <span class="detail-value">K001</span>
-                    </div>
-
-                    <div>
-                        <span class="detail-label">Design Identity</span>
-                        <span class="detail-value">Distinctive</span>
-                    </div>
-
-                    <div>
-                        <span class="detail-label">Availability</span>
-                        <span class="detail-value">Contact for Details</span>
-                    </div>
-
-                </div>
-
-                <div class="price-area">
-                    <span class="price-label">Retail Price</span>
-                    <div class="price-value" id="productPrice">
-                        Price Announced Soon
-                    </div>
-                    <span class="price-note" id="priceNote">
-                        Contact KOVÉR for current purchasing information.
-                    </span>
-                </div>
-
-                <div class="product-buttons">
-
-                    <button
-                        type="button"
-                        class="buy-button"
-                        id="buyButton"
-                        onclick="buyK001()"
-                    >
-                        BUY K001 NOW &nbsp; →
-                    </button>
-
-                    <a href="product.html" class="details-button">
-                        View Product Details
-                    </a>
-
-                </div>
-
-                <p class="purchase-note" id="purchaseNote">
-                    Product price and purchasing availability will be confirmed
-                    on the official product page.
-                </p>
-
-            </div>
-
-        </article>
-
-    </section>
-
-    <!-- BRAND STATEMENT -->
-
-    <section class="brand-statement">
-        <div class="eyebrow">The KOVÉR Philosophy</div>
-
-        <h2>
-            Beyond Time.<br>
-            <span>Rooted in Legacy.</span>
-        </h2>
-
-        <p>
-            We believe a timepiece should represent more than the passing
-            of hours. It should reflect ambition, identity and the moments
-            that shape a life. KOVÉR exists to celebrate that belief.
-        </p>
-    </section>
-
-    <!-- VALUES -->
-
-    <section class="values">
-        <div class="values-inner">
-
-            <div class="value-item">
-                <div class="value-icon">I</div>
-                <h3>Timeless Design</h3>
-                <p>
-                    A distinctive design philosophy guided by character,
-                    thoughtful details and enduring visual appeal.
-                </p>
-            </div>
-
-            <div class="value-item">
-                <div class="value-icon">II</div>
-                <h3>Individuality</h3>
-                <p>
-                    Timepieces created for people who appreciate personal
-                    expression and the confidence to stand apart.
-                </p>
-            </div>
-
-            <div class="value-item">
-                <div class="value-icon">III</div>
-                <h3>Lasting Ownership</h3>
-                <p>
-                    A commitment to authenticity, responsible ownership
-                    and an experience that extends beyond the purchase.
-                </p>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- FINAL CTA -->
-
-    <section class="final-cta">
-        <div class="eyebrow">Your KOVÉR Journey Begins Here</div>
-
-        <h2>Make Every Moment Yours.</h2>
-
-        <p>
-            Discover the K001 signature timepiece and experience
-            the distinctive identity of Komey KOVÉR.
-        </p>
-
-        <a href="product.html" class="final-button">
-            Discover K001
+      <!-- K001 PRESTIGE -->
+      <article class="watch-card" id="k001-prestige">
+        <a href="product.html?product=k001" aria-label="Discover K001 Prestige">
+          <div class="watch-image">
+            <span class="watch-number">01 / Signature</span>
+            <img
+              src="assets/k001.jpg"
+              alt="Komey KOVÉR K001 Prestige watch"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='assets/k001-hero.jpg';"
+            >
+          </div>
         </a>
-    </section>
 
-</main>
+        <div class="watch-content">
+          <div class="watch-category">Signature Series</div>
+          <h3>K001 Prestige</h3>
+          <p class="watch-description">
+            The signature expression of KOVÉR. A distinctive timepiece
+            created for those who value presence, individuality and legacy.
+          </p>
 
-<!-- FOOTER -->
+          <div class="watch-bottom">
+            <div>
+              <div class="watch-price-label">Retail Price</div>
+              <div class="watch-price">$999 USD</div>
+            </div>
 
-<footer>
-
-    <div class="footer-inner">
-
-        <div>
-            <div class="footer-brand">KOMEY KOVÉR</div>
-
-            <p class="footer-description">
-                An independent watch house built around timeless design,
-                individuality and lasting ownership.
-            </p>
-
-            <span class="footer-tagline">
-                TIME. PRESENCE. LEGACY.
-            </span>
+            <div class="watch-actions">
+              <a class="action-button discover-button" href="product.html?product=k001">
+                Discover
+              </a>
+              <a class="action-button buy-button" href="buy.html?product=k001">
+                Buy Now
+              </a>
+            </div>
+          </div>
         </div>
+      </article>
 
-        <div class="footer-column">
-            <h4>Discover</h4>
-            <a href="index.html">Home</a>
-            <a href="collection.html">Collection</a>
-            <a href="product.html">K001 Timepiece</a>
-            <a href="about.html">Our Story</a>
-        </div>
+      <!-- A001 THE HERITAGE -->
+      <article class="watch-card" id="a001-heritage">
+        <a href="product.html?product=a001" aria-label="Discover A001 The Heritage">
+          <div class="watch-image">
+            <span class="watch-number">02 / Heritage</span>
+            <img
+              src="assets/a001.jpg"
+              alt="Komey KOVÉR A001 The Heritage watch"
+              loading="lazy"
+            >
+          </div>
+        </a>
 
-        <div class="footer-column">
-            <h4>Client Care</h4>
-            <a href="contact.html">Contact Us</a>
-            <a href="faq.html">Frequently Asked Questions</a>
-            <a href="shipping.html">Shipping</a>
-            <a href="tracking.html">Track Order</a>
-            <a href="returns.html">Returns</a>
-            <a href="warranty.html">Warranty</a>
-        </div>
+        <div class="watch-content">
+          <div class="watch-category">Heritage Collection</div>
+          <h3>A001 The Heritage</h3>
+          <p class="watch-description">
+            Inspired by timeless character and enduring identity.
+            The Heritage represents a connection between personal style and history.
+          </p>
 
-        <div class="footer-column">
-            <h4>Information</h4>
-            <a href="terms.html">Terms & Conditions</a>
-            <a href="privacy.html">Privacy Policy</a>
-            <a href="returns.html">Returns Policy</a>
-            <a href="warranty.html">Certificate of Confidence</a>
+          <div class="watch-bottom">
+            <div>
+              <div class="watch-price-label">Retail Price</div>
+              <div class="watch-price">$299 USD</div>
+            </div>
+
+            <div class="watch-actions">
+              <a class="action-button discover-button" href="product.html?product=a001">
+                Discover
+              </a>
+              <a class="action-button buy-button" href="buy.html?product=a001">
+                Buy Now
+              </a>
+            </div>
+          </div>
         </div>
+      </article>
+
+      <!-- R001 PRESTIGE -->
+      <article class="watch-card" id="r001-prestige">
+        <a href="product.html?product=r001" aria-label="Discover R001 Prestige">
+          <div class="watch-image">
+            <span class="watch-number">03 / Prestige</span>
+            <img
+              src="assets/r001.jpg"
+              alt="Komey KOVÉR R001 Prestige watch"
+              loading="lazy"
+            >
+          </div>
+        </a>
+
+        <div class="watch-content">
+          <div class="watch-category">Prestige Collection</div>
+          <h3>R001 Prestige</h3>
+          <p class="watch-description">
+            A confident expression of modern prestige.
+            The R001 brings its own character to the KOVÉR collection.
+          </p>
+
+          <div class="watch-bottom">
+            <div>
+              <div class="watch-price-label">Retail Price</div>
+              <div class="watch-price">$599 USD</div>
+            </div>
+
+            <div class="watch-actions">
+              <a class="action-button discover-button" href="product.html?product=r001">
+                Discover
+              </a>
+              <a class="action-button buy-button" href="buy.html?product=r001">
+                Buy Now
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- K001 MATE -->
+      <article class="watch-card" id="k001-mate">
+        <a href="product.html?product=k001-mate" aria-label="Discover K001 Mate">
+          <div class="watch-image">
+            <span class="watch-number">04 / Mate</span>
+            <img
+              src="assets/k001-mate.jpg"
+              alt="Komey KOVÉR K001 Mate watch"
+              loading="lazy"
+            >
+          </div>
+        </a>
+
+        <div class="watch-content">
+          <div class="watch-category">Mate Collection</div>
+          <h3>K001 Mate</h3>
+          <p class="watch-description">
+            A distinct expression within the KOVÉR family.
+            Discover its character and contact our team for acquisition details.
+          </p>
+
+          <div class="watch-bottom">
+            <div>
+              <div class="watch-price-label">Retail Price</div>
+              <div class="watch-price">On Enquiry</div>
+            </div>
+
+            <div class="watch-actions">
+              <a class="action-button discover-button" href="product.html?product=k001-mate">
+                Discover
+              </a>
+              <a class="action-button enquiry-button" href="contact.html?product=k001-mate">
+                Enquire
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
 
     </div>
+  </main>
 
-    <div class="footer-bottom">
-        <span>© <span id="year"></span> Komey KOVÉR. All rights reserved.</span>
-        <span>TIME. PRESENCE. LEGACY.</span>
-        <a href="terms.html">Legal Information</a>
+  <section class="philosophy">
+    <div class="philosophy-inner">
+      <div class="eyebrow">The KOVÉR Philosophy</div>
+      <h2>Beyond Time.<br>Rooted in Legacy.</h2>
+      <p>
+        We believe a timepiece is more than an instrument for measuring hours.
+        It can represent ambition, individuality, milestones and the stories
+        that become part of our legacy.
+      </p>
+    </div>
+  </section>
+
+  <section class="ownership">
+    <div class="ownership-image">
+      <img
+        src="assets/k001-detail.jpg"
+        alt="Komey KOVÉR timepiece detail"
+        loading="lazy"
+        onerror="this.onerror=null;this.src='assets/k001.jpg';"
+      >
     </div>
 
-</footer>
+    <div class="ownership-copy">
+      <div class="eyebrow">The Ownership Experience</div>
+      <h2>Own Your Moment.</h2>
+      <p>
+        Every KOVÉR acquisition should mark the beginning of a meaningful
+        ownership journey. We are building an experience centred on confidence,
+        care and the long-term relationship between the owner and the watch.
+      </p>
+      <p>
+        Keep your order confirmation and product documentation as part of your
+        ownership record.
+      </p>
+      <a href="warranty.html" class="ownership-link">Explore Warranty Information</a>
+    </div>
+  </section>
 
-<script>
-/*
-=========================================================
-KOVÉR COLLECTION PRODUCT CONFIGURATION
-=========================================================
+  <section class="final-cta">
+    <div class="eyebrow">Your KOVÉR Journey Begins</div>
+    <h2>Choose Your Timepiece.</h2>
+    <p>Discover the collection and find your signature.</p>
+    <a href="buy.html" class="hero-button">Acquire a Timepiece</a>
+  </section>
 
-The K001 price is currently 0 because the retail price
-has not yet been confirmed.
+  <footer>
+    <div class="footer-logo">KOMEY <span>KOVÉR</span></div>
+    <p>Time. Presence. Legacy.</p>
 
-When the selling price is finalised:
-1. Change price from 0 to the confirmed amount.
-2. Set currency to the correct currency.
-3. Make sure product.html uses the same product details.
-4. Test checkout before accepting customer payments.
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="collection.html">Collection</a>
+      <a href="about.html">Our Story</a>
+      <a href="contact.html">Contact</a>
+      <a href="shipping.html">Shipping</a>
+      <a href="returns.html">Returns</a>
+      <a href="warranty.html">Warranty</a>
+      <a href="faq.html">FAQ</a>
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+    </div>
 
-The cart format below matches the existing KOVÉR cart:
-{id, name, price, quantity, image, currency, finish}
-*/
+    <div class="copyright">
+      © <span id="year"></span> Komey KOVÉR. All Rights Reserved.
+    </div>
+  </footer>
 
-const K001 = {
-    id: 'k001',
-    name: 'KOVÉR K001',
-    price: 0,
-    quantity: 1,
-    image: 'assets/k001.jpg',
-    currency: 'USD',
-    finish: 'Rose Gold / Black'
-};
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
 
-/* UPDATE PRICE DISPLAY */
-
-function updatePriceDisplay() {
-    const priceElement = document.getElementById('productPrice');
-    const noteElement = document.getElementById('priceNote');
-    const purchaseNote = document.getElementById('purchaseNote');
-    const buyButton = document.getElementById('buyButton');
-
-    if (K001.price > 0) {
-        priceElement.textContent =
-            new Intl.NumberFormat('en-US', {
-                style: 'currency',
-                currency: K001.currency
-            }).format(K001.price);
-
-        noteElement.textContent = 'Official retail price.';
-        purchaseNote.textContent =
-            'Continue to checkout to complete your purchase.';
-
-        buyButton.innerHTML = 'BUY K001 NOW &nbsp; →';
-    } else {
-        priceElement.textContent = 'Price Announced Soon';
-        noteElement.textContent =
-            'Contact KOVÉR for current purchasing information.';
-
-        purchaseNote.textContent =
-            'The K001 retail price has not yet been confirmed.';
-
-        buyButton.innerHTML = 'BUY K001 NOW &nbsp; →';
-    }
-}
-
-/* BUY K001 */
-
-function buyK001() {
-
-    /*
-    Until the official retail price is confirmed,
-    take customers to the product page for purchasing enquiries.
-    */
-
-    if (!K001.price || K001.price <= 0) {
-        window.location.href = 'product.html';
-        return;
-    }
-
-    /*
-    Once price is confirmed, this adds K001 to the
-    existing KOVÉR cart and takes the customer to checkout.
-    */
-
-    try {
-        let cart = JSON.parse(
-            localStorage.getItem('kover_cart') || '[]'
-        );
-
-        if (!Array.isArray(cart)) {
-            cart = [];
-        }
-
-        const existingItem = cart.find(
-            item => item.id === K001.id
-        );
-
-        if (existingItem) {
-            existingItem.quantity =
-                (Number(existingItem.quantity) || 0) + 1;
-        } else {
-            cart.push({
-                id: K001.id,
-                name: K001.name,
-                price: K001.price,
-                quantity: 1,
-                image: K001.image,
-                currency: K001.currency,
-                finish: K001.finish
-            });
-        }
-
-        localStorage.setItem(
-            'kover_cart',
-            JSON.stringify(cart)
-        );
-
-        window.location.href = 'checkout.html';
-
-    } catch (error) {
-        alert(
-            'We could not prepare your order. Please try again.'
-        );
-    }
-}
-
-/* MOBILE NAVIGATION */
-
-const menuToggle = document.getElementById('menuToggle');
-const navLinks = document.getElementById('navLinks');
-
-menuToggle.addEventListener('click', function() {
-
-    const isOpen = navLinks.classList.toggle('show');
-
-    menuToggle.setAttribute(
-        'aria-expanded',
-        isOpen ? 'true' : 'false'
-    );
-
-    menuToggle.innerHTML = isOpen ? '&times;' : '☰';
-});
-
-document.querySelectorAll('.nav-links a').forEach(link => {
-
-    link.addEventListener('click', function() {
-
-        navLinks.classList.remove('show');
-
-        menuToggle.setAttribute('aria-expanded', 'false');
-
-        menuToggle.innerHTML = '☰';
+    document.getElementById("menuToggle").addEventListener("click", function() {
+      const nav = document.getElementById("navLinks");
+      const isOpen = nav.classList.toggle("open");
+      this.setAttribute("aria-expanded", String(isOpen));
     });
-
-});
-
-/* CURRENT YEAR */
-
-document.getElementById('year').textContent =
-    new Date().getFullYear();
-
-/* INITIALISE */
-
-updatePriceDisplay();
-</script>
+  </script>
 
 </body>
 </html>
