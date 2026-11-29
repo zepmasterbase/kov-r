@@ -1,0 +1,1305 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10291F">
+
+<title>Frequently Asked Questions | Komey KOVÉR</title>
+<meta name="description" content="Find answers to frequently asked questions about Komey KOVÉR timepieces, orders, payments, shipping, returns, warranty and ownership registration.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --green: #10291F;
+    --green-light: #1C3D2F;
+    --gold: #C5A46D;
+    --gold-light: #E4D0A9;
+    --cream: #F7F5EF;
+    --white: #FFFFFF;
+    --ink: #242720;
+    --muted: #77786F;
+    --line: #E7E2D8;
+    --shadow: 0 12px 40px rgba(25, 35, 27, .07);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.7;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+}
+
+.announcement {
+    background: var(--green);
+    color: var(--gold-light);
+    text-align: center;
+    padding: 9px 15px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+header {
+    background: rgba(247,245,239,.97);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+}
+
+.nav {
+    max-width: 1250px;
+    margin: auto;
+    padding: 17px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 180px;
+}
+
+.logo img {
+    width: 43px;
+    height: 43px;
+    object-fit: contain;
+}
+
+.logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    letter-spacing: 2px;
+    color: var(--green);
+    line-height: 1.2;
+}
+
+.logo-text span {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 8px;
+    letter-spacing: 3px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+}
+
+.nav-links a {
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #55594F;
+    transition: color .2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--gold);
+}
+
+.nav-cta {
+    border: 1px solid var(--green);
+    padding: 10px 17px;
+    color: var(--green);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: .2s;
+}
+
+.nav-cta:hover {
+    background: var(--green);
+    color: white;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: 0;
+    color: var(--green);
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.hero {
+    background:
+        linear-gradient(90deg, rgba(8,27,19,.93), rgba(8,27,19,.64)),
+        url('assets/k001-wrist.jpg') center 45%/cover no-repeat;
+    min-height: 390px;
+    display: flex;
+    align-items: center;
+    color: white;
+}
+
+.hero-inner {
+    width: 100%;
+    max-width: 1250px;
+    margin: auto;
+    padding: 80px 7%;
+}
+
+.eyebrow {
+    color: var(--gold-light);
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 19px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: clamp(42px, 6vw, 69px);
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    max-width: 570px;
+    color: rgba(255,255,255,.78);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.hero-line {
+    width: 65px;
+    height: 2px;
+    background: var(--gold);
+    margin-top: 28px;
+}
+
+.intro {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+    padding: 75px 25px 48px;
+}
+
+.intro .eyebrow {
+    color: #9B7A45;
+}
+
+.intro h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 400;
+    color: var(--green);
+    margin-bottom: 16px;
+}
+
+.intro p {
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 670px;
+    margin: auto;
+}
+
+.faq-layout {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 5% 90px;
+    display: grid;
+    grid-template-columns: 245px 1fr;
+    gap: 55px;
+    align-items: start;
+}
+
+.sidebar {
+    position: sticky;
+    top: 105px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    padding: 25px;
+    box-shadow: var(--shadow);
+}
+
+.sidebar h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    color: var(--green);
+    font-weight: 500;
+    margin-bottom: 18px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 12px;
+    color: #676A61;
+    transition: .2s;
+}
+
+.sidebar a:last-child {
+    border-bottom: 0;
+}
+
+.sidebar a:hover {
+    color: #A17E47;
+    padding-left: 5px;
+}
+
+.faq-section {
+    margin-bottom: 38px;
+    scroll-margin-top: 110px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 17px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid var(--line);
+}
+
+.section-number {
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--gold);
+    color: #9B7A45;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 500;
+    color: var(--green);
+}
+
+.faq-item {
+    background: var(--white);
+    border: 1px solid var(--line);
+    margin-bottom: 10px;
+    transition: box-shadow .2s, border-color .2s;
+}
+
+.faq-item[open] {
+    border-color: #D4C3A5;
+    box-shadow: 0 6px 20px rgba(25,35,27,.04);
+}
+
+.faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 19px 21px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary::after {
+    content: '+';
+    font-size: 22px;
+    font-weight: 300;
+    color: #A17E47;
+    flex-shrink: 0;
+}
+
+.faq-item[open] summary::after {
+    content: '−';
+}
+
+.faq-answer {
+    padding: 0 21px 20px;
+    color: #707269;
+    font-size: 13px;
+    line-height: 1.85;
+}
+
+.faq-answer a {
+    color: #967341;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.faq-answer ul {
+    padding-left: 20px;
+    margin: 10px 0;
+}
+
+.faq-answer li {
+    margin-bottom: 5px;
+}
+
+.notice {
+    background: #F0EBDD;
+    border-left: 3px solid var(--gold);
+    padding: 17px 19px;
+    margin-top: 14px;
+    font-size: 12px;
+    color: #67604F;
+}
+
+.contact-panel {
+    background: var(--green);
+    color: white;
+    text-align: center;
+    padding: 75px 25px;
+}
+
+.contact-panel .eyebrow {
+    color: var(--gold-light);
+}
+
+.contact-panel h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 4vw, 43px);
+    font-weight: 400;
+    margin-bottom: 15px;
+}
+
+.contact-panel p {
+    color: rgba(255,255,255,.7);
+    font-size: 13px;
+    max-width: 560px;
+    margin: 0 auto 28px;
+}
+
+.gold-button {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--green);
+    padding: 14px 27px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: .2s;
+}
+
+.gold-button:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+}
+
+footer {
+    background: #091B13;
+    color: white;
+    padding: 55px 5% 25px;
+}
+
+.footer-inner {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 45px;
+    padding-bottom: 40px;
+}
+
+.footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    letter-spacing: 2px;
+    color: var(--gold-light);
+    margin-bottom: 15px;
+}
+
+.footer-about {
+    max-width: 310px;
+    font-size: 12px;
+    line-height: 1.9;
+    color: rgba(255,255,255,.58);
+}
+
+.footer-column h4 {
+    color: var(--gold-light);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.footer-column a {
+    display: block;
+    color: rgba(255,255,255,.65);
+    font-size: 12px;
+    margin-bottom: 11px;
+    transition: .2s;
+}
+
+.footer-column a:hover {
+    color: var(--gold-light);
+}
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: auto;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,.12);
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    color: rgba(255,255,255,.4);
+    font-size: 10px;
+}
+
+@media(max-width: 900px) {
+    .nav-links {
+        gap: 15px;
+    }
+
+    .nav-links a {
+        font-size: 9px;
+    }
+
+    .faq-layout {
+        grid-template-columns: 210px 1fr;
+        gap: 30px;
+    }
+
+    .footer-inner {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media(max-width: 700px) {
+    .nav {
+        padding: 13px 5%;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-cta {
+        display: none;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--cream);
+        padding: 18px 6% 25px;
+        border-bottom: 1px solid var(--line);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+        padding: 12px 0;
+        width: 100%;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .hero {
+        min-height: 340px;
+    }
+
+    .hero-inner {
+        padding: 65px 7%;
+    }
+
+    .intro {
+        padding: 55px 7% 35px;
+    }
+
+    .faq-layout {
+        display: block;
+        padding: 0 5% 65px;
+    }
+
+    .sidebar {
+        position: static;
+        margin-bottom: 35px;
+    }
+
+    .section-heading h2 {
+        font-size: 22px;
+    }
+
+    .faq-item summary {
+        padding: 17px;
+        font-size: 12px;
+    }
+
+    .faq-answer {
+        padding: 0 17px 18px;
+        font-size: 12px;
+    }
+
+    .footer-inner {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px 20px;
+    }
+}
+
+@media(max-width: 420px) {
+    .footer-inner {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="announcement">
+    KOMEY KOVÉR — TIME. PRESENCE. LEGACY.
+</div>
+
+<header>
+    <nav class="nav">
+        <a href="index.html" class="logo">
+            <img src="assets/kover-logo.png" alt="Komey KOVÉR logo" onerror="this.style.display='none'">
+            <div class="logo-text">
+                KOVÉR
+                <span>KOMEY WATCH HOUSE</span>
+            </div>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+            ☰
+        </button>
+
+        <div class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="collection.html">Collection</a>
+            <a href="about.html">Our Story</a>
+            <a href="shipping.html">Shipping</a>
+            <a href="contact.html">Contact</a>
+            <a href="faq.html" class="active">FAQ</a>
+        </div>
+
+        <a href="collection.html" class="nav-cta">Explore Collection</a>
+    </nav>
+</header>
+
+<main>
+
+<section class="hero">
+    <div class="hero-inner">
+        <div class="eyebrow">Komey KOVÉR · Client Assistance</div>
+        <h1>Frequently Asked<br>Questions.</h1>
+        <p>
+            Thoughtful answers. Clear information. A more confident ownership experience.
+            Find guidance on our timepieces, orders, payments, delivery and after-sales support.
+        </p>
+        <div class="hero-line"></div>
+    </div>
+</section>
+
+<section class="intro">
+    <div class="eyebrow">The KOVÉR Experience</div>
+    <h2>Everything You Need to Know.</h2>
+    <p>
+        Whether you are discovering KOVÉR for the first time or preparing to own
+        a timepiece, we are here to make your experience straightforward and transparent.
+        Browse the topics below or contact our team for assistance.
+    </p>
+</section>
+
+<div class="faq-layout">
+
+    <aside class="sidebar">
+        <h3>Explore Topics</h3>
+        <a href="#brand">About KOVÉR</a>
+        <a href="#products">Our Timepieces</a>
+        <a href="#orders">Orders & Purchasing</a>
+        <a href="#payments">Payments</a>
+        <a href="#shipping">Shipping & Delivery</a>
+        <a href="#returns">Returns & Refunds</a>
+        <a href="#warranty">Warranty & Care</a>
+        <a href="#authenticity">Authenticity & Ownership</a>
+        <a href="#crypto">Digital Currency</a>
+    </aside>
+
+    <div class="faq-content">
+
+        <!-- ABOUT KOVER -->
+        <section class="faq-section" id="brand">
+            <div class="section-heading">
+                <div class="section-number">01</div>
+                <h2>About KOVÉR</h2>
+            </div>
+
+            <details class="faq-item">
+                <summary>What is Komey KOVÉR?</summary>
+                <div class="faq-answer">
+                    Komey KOVÉR is an independent watch house built around timeless design,
+                    individuality and lasting ownership. Our vision is to create distinctive
+                    timepieces that represent more than the passing of time — they represent
+                    ambition, identity and legacy.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>What does KOVÉR stand for?</summary>
+                <div class="faq-answer">
+                    KOVÉR represents a commitment to presence, individuality and the meaning
+                    behind what we choose to own. Our philosophy is captured in three words:
+                    <strong>Time. Presence. Legacy.</strong>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Where is KOVÉR based?</summary>
+                <div class="faq-answer">
+                    Komey KOVÉR operates as an independent watch brand. Please refer to our
+                    official contact page for current business and customer-support details.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Are KOVÉR watches limited editions?</summary>
+                <div class="faq-answer">
+                    Selected collections may be released in numbered or limited quantities.
+                    Where a timepiece is part of a numbered edition, the relevant edition
+                    information will be communicated with that product.
+                </div>
+            </details>
+        </section>
+
+        <!-- PRODUCTS -->
+        <section class="faq-section" id="products">
+            <div class="section-heading">
+                <div class="section-number">02</div>
+                <h2>Our Timepieces</h2>
+            </div>
+
+            <details class="faq-item">
+                <summary>What is the KOVÉR K001?</summary>
+                <div class="faq-answer">
+                    The K001 is our signature timepiece and an expression of the KOVÉR
+                    design direction. Visit the official collection and product pages
+                    for its current specifications, finish options and availability.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>What materials and movement do your watches use?</summary>
+                <div class="faq-answer">
+                    Materials, movement types, case dimensions and other technical
+                    specifications may differ between models. We publish confirmed
+                    specifications on the relevant product page. If a specification
+                    is not listed, please contact us before purchasing.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Are KOVÉR watches water-resistant?</summary>
+                <div class="faq-answer">
+                    Water resistance varies by model. Always follow the water-resistance
+                    rating and care instructions supplied with your specific timepiece.
+                    Do not expose a watch to water unless its rating has been confirmed.
+                    Water resistance can also be affected by ageing, impact or servicing.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Will the watch look exactly like the product photographs?</summary>
+                <div class="faq-answer">
+                    We aim to represent every timepiece accurately. However, screen settings,
+                    lighting and photography can cause minor differences in how colours and
+                    finishes appear. Any important product variations will be communicated
+                    where applicable.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Will a product always be available?</summary>
+                <div class="faq-answer">
+                    No. Availability may change according to collection quantities,
+                    production schedules and stock levels. A product displayed online
+                    is not guaranteed to remain available until your order has been accepted.
+                </div>
+            </details>
+        </section>
+
+        <!-- ORDERS -->
+        <section class="faq-section" id="orders">
+            <div class="section-heading">
+                <div class="section-number">03</div>
+                <h2>Orders & Purchasing</h2>
+            </div>
+
+            <details class="faq-item">
+                <summary>How do I purchase a KOVÉR timepiece?</summary>
+                <div class="faq-answer">
+                    Browse our <a href="collection.html">collection</a>, select your preferred
+                    timepiece and follow the available purchasing instructions. Where online
+                    checkout is available, complete the checkout process and follow the
+                    payment instructions shown.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Will I receive an order confirmation?</summary>
+                <div class="faq-answer">
+                    Once your order has been successfully submitted and accepted,
+                    confirmation should be provided through the contact method or
+                    confirmation process available at checkout. If you do not receive
+                    confirmation, contact us before submitting another payment.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Can I change or cancel an order?</summary>
+                <div class="faq-answer">
+                    Contact KOVÉR as soon as possible if you need to change or cancel
+                    an order. Changes may not be possible once processing, preparation
+                    or dispatch has started. Any cancellation or refund will be handled
+                    in accordance with our published policies and applicable law.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Can I purchase a watch as a gift?</summary>
+                <div class="faq-answer">
+                    Yes, subject to product availability and the delivery options offered
+                    at checkout. If you require special gift arrangements, contact our
+                    team before placing your order.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>What should I do if I entered the wrong delivery details?</summary>
+                <div class="faq-answer">
+                    Contact us immediately with your order reference and the corrected
+                    delivery information. We will advise whether the details can still
+                    be updated. Changes cannot be guaranteed after dispatch.
+                </div>
+            </details>
+        </section>
+
+        <!-- PAYMENTS -->
+        <section class="faq-section" id="payments">
+            <div class="section-heading">
+                <div class="section-number">04</div>
+                <h2>Payments</h2>
+            </div>
+
+            <details class="faq-item">
+                <summary>What payment methods does KOVÉR accept?</summary>
+                <div class="faq-answer">
+                    Accepted payment methods are displayed during checkout or communicated
+                    through an official KOVÉR purchasing channel. Available methods may
+                    change over time.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Are payments secure?</summary>
+                <div class="faq-answer">
+                    We aim to use appropriate payment processes and trusted payment
+                    infrastructure. Never share your banking password, card PIN,
+                    private wallet key or recovery phrase with anyone claiming to
+                    represent KOVÉR.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>When is my order considered paid?</summary>
+                <div class="faq-answer">
+                    An order is considered paid only when the payment has been received
+                    and successfully verified through the applicable payment process.
+                    A screenshot, transfer instruction or payment reference alone may
+                    not establish that funds have cleared.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Will I receive a payment receipt?</summary>
+                <div class="faq-answer">
+                    Payment confirmation or a receipt will be provided through the
+                    applicable payment or order-confirmation process. Keep your order
+                    reference and payment records for your own protection.
+                </div>
+            </details>
+        </section>
+
+        <!-- SHIPPING -->
+        <section class="faq-section" id="shipping">
+            <div class="section-heading">
+                <div class="section-number">05</div>
+                <h2>Shipping & Delivery</h2>
+            </div>
+
+            <details class="faq-item">
+                <summary>Does KOVÉR offer delivery?</summary>
+                <div class="faq-answer">
+                    Delivery options depend on the destination and fulfilment arrangements
+                    available for your order. Available delivery options and any applicable
+                    charges should be communicated during checkout or before purchase.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>How long will delivery take?</summary>
+                <div class="faq-answer">
+                    Delivery time depends on order processing, dispatch arrangements,
+                    courier transit and destination. Any estimate provided is indicative
+                    and may be affected by circumstances outside our control.
+                    Please visit our <a href="shipping.html">Shipping Policy</a> for details.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Can I track my order?</summary>
+                <div class="faq-answer">
+                    Where tracking is available, relevant tracking information will be
+                    provided after dispatch. You can also visit our
+                    <a href="tracking.html">order tracking page</a> and follow the
+                    instructions available there.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Do you ship internationally?</summary>
+                <div class="faq-answer">
+                    International delivery may be available depending on the destination
+                    and fulfilment arrangements. Customs duties, import taxes and other
+                    local charges may apply and may be payable by the recipient unless
+                    clearly stated otherwise before purchase.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>What happens if my parcel is delayed?</summary>
+                <div class="faq-answer">
+                    If your delivery appears delayed, first review the tracking information
+                    if available. If you need further assistance, contact us with your
+                    order reference. We will help investigate through the relevant
+                    fulfilment or courier channel.
+                </div>
+            </details>
+        </section>
+
+        <!-- RETURNS -->
+        <section class="faq-section" id="returns">
+            <div class="section-heading">
+                <div class="section-number">06</div>
+                <h2>Returns & Refunds</h2>
+            </div>
+
+            <details class="faq-item">
+                <summary>Can I return a KOVÉR watch?</summary>
+                <div class="faq-answer">
+                    Returns are handled according to our returns policy and applicable
+                    consumer-protection laws. Please contact us before sending any item
+                    back. Do not return a product to a manufacturer or fulfilment partner
+                    unless KOVÉR has authorised that return.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>What if my watch arrives damaged?</summary>
+                <div class="faq-answer">
+                    Contact us as soon as possible with your order reference, a description
+                    of the damage and clear photographs of the item and packaging.
+                    We will review the matter and advise on the appropriate next steps.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>How long do refunds take?</summary>
+                <div class="faq-answer">
+                    Refund processing depends on the circumstances, the approved resolution
+                    and the payment provider or financial institution involved. Where
+                    appropriate, refunds will be made through the original payment method.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Can I exchange my watch for another model?</summary>
+                <div class="faq-answer">
+                    Exchanges may be considered subject to stock availability, the
+                    condition of the returned item, our returns policy and applicable law.
+                    Contact us before sending the product back.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Where can I read the full returns policy?</summary>
+                <div class="faq-answer">
+                    Please read our complete <a href="returns.html">Returns & Refunds Policy</a>
+                    for further information about eligibility, damaged products and
+                    the returns process.
+                </div>
+            </details>
+        </section>
+
+        <!-- WARRANTY -->
+        <section class="faq-section" id="warranty">
+            <div class="section-heading">
+                <div class="section-number">07</div>
+                <h2>Warranty & Care</h2>
+            </div>
+
+            <details class="faq-item">
+                <summary>Do KOVÉR watches come with a warranty?</summary>
+                <div class="faq-answer">
+                    Eligible KOVÉR timepieces are intended to be supported by a limited
+                    manufacturer's warranty, subject to the final confirmed warranty
+                    terms for the specific product. Please review the warranty information
+                    supplied with your timepiece and on our
+                    <a href="warranty.html">Warranty page</a>.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>How long is the KOVÉR warranty?</summary>
+                <div class="faq-answer">
+                    A proposed 24-month limited warranty is part of the KOVÉR warranty
+                    concept. The actual warranty duration and coverage must be confirmed
+                    for the relevant timepiece before purchase. Your official warranty
+                    documentation will take precedence, subject to applicable law.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>What does the warranty cover?</summary>
+                <div class="faq-answer">
+                    The intended warranty concept focuses on qualifying manufacturing
+                    defects, movement or internal mechanism faults and workmanship issues.
+                    Final coverage depends on the confirmed manufacturer's warranty terms.
+                    Normal wear, accidental damage, misuse and unauthorised repairs may
+                    be excluded, subject to applicable consumer rights.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>What is not normally covered by a watch warranty?</summary>
+                <div class="faq-answer">
+                    Depending on the final warranty terms, exclusions may include:
+                    <ul>
+                        <li>Accidental damage, impacts or breakage.</li>
+                        <li>Scratches, cosmetic wear and normal ageing.</li>
+                        <li>Damage caused by misuse or improper handling.</li>
+                        <li>Unauthorised repairs or modifications.</li>
+                        <li>Water damage where the watch's confirmed rating has been exceeded.</li>
+                        <li>Loss or theft of the timepiece.</li>
+                    </ul>
+                    These examples do not override any rights you may have under
+                    applicable consumer-protection laws.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>How do I make a warranty claim?</summary>
+                <div class="faq-answer">
+                    Contact KOVÉR through the official website and provide your order
+                    details, serial number if available, proof of purchase and a
+                    description of the issue. We will explain the assessment process
+                    and any additional information required.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>How should I care for my KOVÉR watch?</summary>
+                <div class="faq-answer">
+                    Keep your watch clean and dry according to its specifications.
+                    Avoid impacts, extreme temperatures, chemicals and magnetic fields
+                    where relevant. Follow the care instructions supplied with your
+                    specific model. Do not assume water resistance without checking
+                    the product rating.
+                </div>
+            </details>
+        </section>
+
+        <!-- AUTHENTICITY -->
+        <section class="faq-section" id="authenticity">
+            <div class="section-heading">
+                <div class="section-number">08</div>
+                <h2>Authenticity & Ownership</h2>
+            </div>
+
+            <details class="faq-item">
+                <summary>How can I verify that my KOVÉR watch is authentic?</summary>
+                <div class="faq-answer">
+                    KOVÉR intends to support eligible timepieces through unique serial
+                    numbers and official ownership records. Authenticity should be
+                    confirmed through official KOVÉR documentation and authorised
+                    verification channels.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>What is a KOVÉR serial number?</summary>
+                <div class="faq-answer">
+                    A serial number is a unique identifier assigned to an individual
+                    eligible timepiece. It is intended to help distinguish the watch,
+                    support authenticity checks and connect the product to its official
+                    ownership or warranty record.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>What is the Certificate of Confidence?</summary>
+                <div class="faq-answer">
+                    The Certificate of Confidence is KOVÉR's proposed ownership and
+                    warranty documentation concept. It is intended to support product
+                    identification, purchase-date verification and eligible after-sales
+                    assistance. The final certificate and verification process will
+                    depend on the registration system implemented for the collection.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Can I register my KOVÉR watch?</summary>
+                <div class="faq-answer">
+                    KOVÉR intends to provide official ownership registration for eligible
+                    timepieces. Where registration is available, instructions will be
+                    provided through the official website or with the product documentation.
+                    Registration should not be considered complete until confirmation
+                    has been issued.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Can I transfer ownership if I sell or gift my watch?</summary>
+                <div class="faq-answer">
+                    Ownership records may be updated through an official verification
+                    process where that service is available. Contact KOVÉR with the
+                    relevant serial number and supporting ownership information.
+                    Any warranty transfer will remain subject to the applicable warranty
+                    terms and consumer laws.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Will KOVÉR watches increase in value over time?</summary>
+                <div class="faq-answer">
+                    KOVÉR aims to build a brand around thoughtful design, authenticity,
+                    careful product curation and lasting ownership. Certain characteristics,
+                    such as condition, rarity, provenance and demand, can influence how
+                    a watch is valued in the secondary market. However, no future resale
+                    value or financial return is guaranteed. KOVÉR watches should be
+                    purchased for their design, quality and personal significance,
+                    not as a guaranteed investment.
+                </div>
+            </details>
+        </section>
+
+        <!-- CRYPTO -->
+        <section class="faq-section" id="crypto">
+            <div class="section-heading">
+                <div class="section-number">09</div>
+                <h2>Digital Currency Payments</h2>
+            </div>
+
+            <details class="faq-item">
+                <summary>Can I pay for a KOVÉR watch using cryptocurrency?</summary>
+                <div class="faq-answer">
+                    Cryptocurrency payment may be offered for selected purchases where
+                    the checkout explicitly provides that option. Only use the payment
+                    asset, blockchain network and wallet address displayed through an
+                    official KOVÉR payment instruction.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>What should I check before sending cryptocurrency?</summary>
+                <div class="faq-answer">
+                    Before confirming a transaction, carefully check:
+                    <ul>
+                        <li>The exact payment amount.</li>
+                        <li>The correct cryptocurrency or token.</li>
+                        <li>The required blockchain network.</li>
+                        <li>The complete receiving wallet address.</li>
+                        <li>Any payment deadline or transaction instructions.</li>
+                    </ul>
+                    Blockchain transactions are generally irreversible. Sending funds
+                    through the wrong network or to an incorrect address may result
+                    in permanent loss.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Is a transaction screenshot enough to confirm payment?</summary>
+                <div class="faq-answer">
+                    No. A screenshot or transaction hash is not, by itself, proof that
+                    a payment has been received and verified. Payment must be checked
+                    against the relevant blockchain transaction and receiving wallet.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Can I get a refund for a cryptocurrency payment?</summary>
+                <div class="faq-answer">
+                    Refunds involving cryptocurrency depend on the circumstances,
+                    applicable law, the approved refund arrangement and the payment
+                    instructions applicable to your order. Cryptocurrency refunds
+                    may require a verified receiving address. Any refund will be
+                    handled in accordance with the applicable policies and consumer rights.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Will KOVÉR ever ask for my wallet recovery phrase?</summary>
+                <div class="faq-answer">
+                    Never. KOVÉR will never need your private wallet key, seed phrase
+                    or recovery phrase to receive a payment or verify a transaction.
+                    Never disclose these details to anyone.
+                </div>
+            </details>
+
+            <div class="notice">
+                <strong>Important:</strong> Only trust payment instructions displayed
+                on the official KOVÉR website or provided through a verified official
+                communication channel. If anything appears suspicious, contact us
+                before sending funds.
+            </div>
+        </section>
+
+    </div>
+</div>
+
+<section class="contact-panel">
+    <div class="eyebrow">Personal Assistance</div>
+    <h2>Still Have a Question?</h2>
+    <p>
+        Every KOVÉR ownership experience should be supported by clarity and care.
+        If you need help with a product, order or warranty enquiry, our team is
+        here to assist.
+    </p>
+    <a href="contact.html" class="gold-button">Contact KOVÉR</a>
+</section>
+
+</main>
+
+<footer>
+    <div class="footer-inner">
+
+        <div>
+            <div class="footer-brand">KOMEY KOVÉR</div>
+            <p class="footer-about">
+                An independent watch house built around timeless design,
+                individuality and lasting ownership.
+                <br><br>
+                Time. Presence. Legacy.
+            </p>
+        </div>
+
+        <div class="footer-column">
+            <h4>Discover</h4>
+            <a href="index.html">Home</a>
+            <a href="collection.html">Collection</a>
+            <a href="about.html">Our Story</a>
+            <a href="product.html">K001 Timepiece</a>
+        </div>
+
+        <div class="footer-column">
+            <h4>Client Care</h4>
+            <a href="contact.html">Contact Us</a>
+            <a href="faq.html">FAQs</a>
+            <a href="shipping.html">Shipping</a>
+            <a href="tracking.html">Track Order</a>
+            <a href="returns.html">Returns</a>
+            <a href="warranty.html">Warranty</a>
+        </div>
+
+        <div class="footer-column">
+            <h4>Information</h4>
+            <a href="terms.html">Terms & Conditions</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="returns.html">Returns Policy</a>
+            <a href="warranty.html">Certificate of Confidence</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <span>© <span id="year"></span> Komey KOVÉR. All rights reserved.</span>
+        <span>TIME. PRESENCE. LEGACY.</span>
+    </div>
+</footer>
+
+<script>
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+
+menuToggle.addEventListener('click', function() {
+    const isOpen = navLinks.classList.toggle('show');
+    menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    menuToggle.innerHTML = isOpen ? '&times;' : '☰';
+});
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+        navLinks.classList.remove('show');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.innerHTML = '☰';
+    });
+});
+
+// Keep FAQ answers tidy: opening one closes other answers
+// within the same section.
+document.querySelectorAll('.faq-section').forEach(section => {
+    const questions = section.querySelectorAll('.faq-item');
+
+    questions.forEach(question => {
+        question.addEventListener('toggle', () => {
+            if (question.open) {
+                questions.forEach(other => {
+                    if (other !== question) {
+                        other.open = false;
+                    }
+                });
+            }
+        });
+    });
+});
+
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
