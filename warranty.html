@@ -2,1244 +2,1223 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f7f5ef">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071A15">
+
+  <title>Certificate of Confidence | Komey KOVÉR</title>
+  <meta name="description" content="Discover the Komey KOVÉR approach to ownership, authenticity, product care and warranty support.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --green: #071A15;
+      --green-deep: #04110D;
+      --green-light: #102B22;
+      --gold: #C8A96B;
+      --ivory: #F4F0E7;
+      --muted: #A9A69B;
+      --border: rgba(200,169,107,.23);
+      --panel: rgba(255,255,255,.025);
+      --danger: #E6A49B;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--green);
+      color: var(--ivory);
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1160px, 90%);
+      margin: auto;
+    }
+
+    .announcement {
+      background: var(--green-deep);
+      color: var(--gold);
+      text-align: center;
+      padding: 9px 15px;
+      font-size: 10px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+    }
+
+    header {
+      background: rgba(7,26,21,.97);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(15px);
+    }
+
+    .nav {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .brand {
+      font-family: 'Playfair Display', serif;
+      color: var(--ivory);
+      font-size: 24px;
+      letter-spacing: 3px;
+      white-space: nowrap;
+    }
+
+    .brand span {
+      color: var(--gold);
+    }
 
-<title>Certificate of Confidence | Komey KOVÉR</title>
-
-<meta name="description" content="Discover the Komey KOVÉR Certificate of Confidence — our commitment to authenticity, quality and lasting ownership.">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-<style>
-:root {
-    --ivory: #f7f5ef;
-    --white: #ffffff;
-    --green: #123c32;
-    --deep-green: #0a2821;
-    --gold: #bd9860;
-    --light-gold: #e2c99c;
-    --charcoal: #242722;
-    --muted: #77786f;
-    --border: #e6e1d6;
-    --soft: #eeece4;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    background: var(--ivory);
-    color: var(--charcoal);
-    font-family: 'DM Sans', sans-serif;
-    line-height: 1.7;
-}
-
-a {
-    text-decoration: none;
-    color: inherit;
-}
-
-button {
-    font: inherit;
-}
-
-.container {
-    width: min(1160px, 90%);
-    margin: auto;
-}
-
-/* ANNOUNCEMENT */
-
-.announcement {
-    background: var(--deep-green);
-    color: var(--light-gold);
-    text-align: center;
-    padding: 9px 15px;
-    font-size: 10px;
-    letter-spacing: 2.5px;
-    text-transform: uppercase;
-}
-
-/* HEADER */
-
-header {
-    background: rgba(247,245,239,.97);
-    border-bottom: 1px solid var(--border);
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    backdrop-filter: blur(15px);
-}
-
-.nav {
-    min-height: 84px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 25px;
-}
-
-.logo {
-    display: flex;
-    align-items: center;
-}
-
-.logo img {
-    width: 145px;
-    max-height: 55px;
-    object-fit: contain;
-}
-
-.logo-fallback {
-    font-family: 'Playfair Display', serif;
-    color: var(--green);
-    font-size: 24px;
-    letter-spacing: 3px;
-}
-
-.nav-links {
-    display: flex;
-    align-items: center;
-    gap: 29px;
-}
-
-.nav-links a {
-    font-size: 11px;
-    color: #55574f;
-    letter-spacing: 1.1px;
-    text-transform: uppercase;
-    transition: .3s;
-}
-
-.nav-links a:hover,
-.nav-links a.active {
-    color: var(--gold);
-}
-
-.nav-cta {
-    border: 1px solid var(--green);
-    color: var(--green) !important;
-    padding: 12px 19px;
-    transition: .3s;
-}
-
-.nav-cta:hover {
-    background: var(--green);
-    color: white !important;
-}
-
-.menu-toggle {
-    display: none;
-    background: none;
-    border: none;
-    color: var(--green);
-    font-size: 27px;
-    cursor: pointer;
-}
-
-/* HERO */
-
-.hero {
-    background:
-        linear-gradient(90deg, rgba(7,29,23,.95), rgba(7,29,23,.72)),
-        url('assets/k001-wrist.jpg') center 45% / cover no-repeat;
-    min-height: 510px;
-    display: flex;
-    align-items: center;
-    color: white;
-    position: relative;
-}
-
-.hero-content {
-    max-width: 760px;
-    padding: 100px 0;
-}
-
-.eyebrow {
-    color: var(--light-gold);
-    text-transform: uppercase;
-    font-size: 10px;
-    letter-spacing: 4px;
-    font-weight: 600;
-    margin-bottom: 22px;
-}
-
-.hero h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(43px, 6vw, 76px);
-    font-weight: 400;
-    line-height: 1.12;
-    margin-bottom: 23px;
-}
-
-.hero h1 span {
-    color: var(--light-gold);
-    font-style: italic;
-}
-
-.hero p {
-    color: rgba(255,255,255,.78);
-    max-width: 570px;
-    font-size: 14px;
-    line-height: 2;
-}
-
-.hero-line {
-    width: 65px;
-    height: 1px;
-    background: var(--gold);
-    margin-top: 32px;
-}
-
-/* INTRO */
-
-.intro {
-    padding: 100px 0 80px;
-    text-align: center;
-}
-
-.intro .eyebrow {
-    color: var(--gold);
-}
-
-.intro h2 {
-    font-family: 'Playfair Display', serif;
-    font-weight: 400;
-    font-size: clamp(32px, 4vw, 49px);
-    line-height: 1.25;
-    color: var(--green);
-    max-width: 780px;
-    margin: 0 auto 25px;
-}
-
-.intro p {
-    max-width: 720px;
-    margin: auto;
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 2;
-}
-
-/* WARRANTY HIGHLIGHT */
-
-.warranty-highlight {
-    background: var(--deep-green);
-    color: white;
-    padding: 58px 30px;
-    text-align: center;
-    margin-bottom: 100px;
-    position: relative;
-    overflow: hidden;
-}
-
-.warranty-highlight:before,
-.warranty-highlight:after {
-    content: '';
-    position: absolute;
-    width: 220px;
-    height: 220px;
-    border: 1px solid rgba(226,201,156,.18);
-    border-radius: 50%;
-}
-
-.warranty-highlight:before {
-    top: -140px;
-    left: -90px;
-}
-
-.warranty-highlight:after {
-    bottom: -150px;
-    right: -80px;
-}
-
-.warranty-highlight .eyebrow {
-    margin-bottom: 12px;
-}
-
-.warranty-highlight h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(43px, 6vw, 66px);
-    font-weight: 400;
-    color: var(--light-gold);
-    line-height: 1.2;
-}
-
-.warranty-highlight p {
-    color: rgba(255,255,255,.7);
-    font-size: 12px;
-    letter-spacing: 1.5px;
-    margin-top: 15px;
-    text-transform: uppercase;
-}
-
-/* MAIN CONTENT */
-
-.warranty-layout {
-    display: grid;
-    grid-template-columns: 245px 1fr;
-    gap: 75px;
-    align-items: start;
-    padding-bottom: 110px;
-}
-
-.sidebar {
-    position: sticky;
-    top: 115px;
-    border-top: 2px solid var(--gold);
-    padding-top: 25px;
-}
-
-.sidebar h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 21px;
-    font-weight: 400;
-    color: var(--green);
-    margin-bottom: 20px;
-}
-
-.sidebar a {
-    display: block;
-    padding: 10px 0;
-    font-size: 12px;
-    color: var(--muted);
-    border-bottom: 1px solid var(--border);
-    transition: .3s;
-}
-
-.sidebar a:hover {
-    color: var(--gold);
-    padding-left: 5px;
-}
-
-.content-section {
-    scroll-margin-top: 120px;
-    margin-bottom: 57px;
-}
-
-.section-number {
-    color: var(--gold);
-    font-size: 10px;
-    letter-spacing: 3px;
-    font-weight: 700;
-    margin-bottom: 10px;
-}
-
-.content-section h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 31px;
-    font-weight: 400;
-    color: var(--green);
-    margin-bottom: 19px;
-    line-height: 1.3;
-}
-
-.content-section p {
-    color: #707168;
-    font-size: 13px;
-    line-height: 2;
-    margin-bottom: 15px;
-}
-
-.content-section ul {
-    padding-left: 20px;
-    margin: 15px 0 20px;
-}
-
-.content-section li {
-    color: #707168;
-    font-size: 13px;
-    line-height: 1.9;
-    margin-bottom: 9px;
-    padding-left: 5px;
-}
-
-.content-section li::marker {
-    color: var(--gold);
-}
-
-.note {
-    background: #eeece4;
-    border-left: 3px solid var(--gold);
-    padding: 21px 24px;
-    margin-top: 22px;
-}
-
-.note p {
-    margin: 0;
-    font-size: 12px;
-}
-
-/* REGISTRATION */
-
-.registration-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 13px;
-    margin-top: 25px;
-}
-
-.registration-item {
-    background: var(--white);
-    border: 1px solid var(--border);
-    padding: 22px;
-}
-
-.registration-item .symbol {
-    color: var(--gold);
-    font-size: 22px;
-    margin-bottom: 12px;
-}
-
-.registration-item h4 {
-    color: var(--green);
-    font-size: 13px;
-    margin-bottom: 6px;
-}
-
-.registration-item p {
-    font-size: 11px;
-    margin: 0;
-}
-
-/* PROCESS */
-
-.process {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
-    margin-top: 25px;
-}
-
-.process-card {
-    background: white;
-    border: 1px solid var(--border);
-    padding: 25px 20px;
-}
-
-.process-card span {
-    font-family: 'Playfair Display', serif;
-    font-size: 30px;
-    color: var(--gold);
-}
-
-.process-card h4 {
-    color: var(--green);
-    font-size: 13px;
-    margin: 10px 0;
-}
-
-.process-card p {
-    font-size: 11px;
-    margin: 0;
-}
-
-/* COMMITMENT */
-
-.commitment {
-    background: var(--soft);
-    padding: 75px 30px;
-    text-align: center;
-    margin-bottom: 90px;
-}
-
-.commitment .eyebrow {
-    color: var(--gold);
-}
-
-.commitment h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(31px, 4vw, 46px);
-    font-weight: 400;
-    color: var(--green);
-    margin-bottom: 20px;
-}
-
-.commitment p {
-    max-width: 690px;
-    margin: auto;
-    font-size: 13px;
-    color: var(--muted);
-    line-height: 2;
-}
-
-.signature {
-    color: var(--green);
-    font-family: 'Playfair Display', serif;
-    font-size: 22px;
-    font-style: italic;
-    margin-top: 28px;
-}
-
-/* CTA */
-
-.cta {
-    background: var(--green);
-    padding: 75px 25px;
-    text-align: center;
-    color: white;
-    margin-bottom: 90px;
-}
-
-.cta .eyebrow {
-    color: var(--light-gold);
-}
-
-.cta h2 {
-    font-family: 'Playfair Display', serif;
-    font-weight: 400;
-    font-size: clamp(31px, 4vw, 45px);
-    margin-bottom: 15px;
-}
-
-.cta p {
-    color: rgba(255,255,255,.7);
-    font-size: 13px;
-    margin-bottom: 28px;
-}
-
-.btn {
-    display: inline-block;
-    padding: 14px 27px;
-    border: 1px solid var(--light-gold);
-    color: var(--light-gold);
-    text-transform: uppercase;
-    letter-spacing: 1.7px;
-    font-size: 10px;
-    transition: .3s;
-}
-
-.btn:hover {
-    background: var(--light-gold);
-    color: var(--deep-green);
-}
-
-/* FOOTER */
-
-footer {
-    background: var(--deep-green);
-    color: white;
-    padding: 65px 0 25px;
-}
-
-.footer-top {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr 1fr;
-    gap: 40px;
-    padding-bottom: 50px;
-}
-
-.footer-brand h2 {
-    font-family: 'Playfair Display', serif;
-    letter-spacing: 3px;
-    font-weight: 400;
-    font-size: 25px;
-    margin-bottom: 15px;
-}
-
-.footer-brand p {
-    color: rgba(255,255,255,.58);
-    font-size: 12px;
-    max-width: 250px;
-    line-height: 2;
-}
-
-.footer-column h4 {
-    color: var(--light-gold);
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    font-size: 10px;
-    margin-bottom: 20px;
-}
-
-.footer-column a {
-    display: block;
-    color: rgba(255,255,255,.65);
-    font-size: 12px;
-    margin-bottom: 12px;
-    transition: .3s;
-}
-
-.footer-column a:hover {
-    color: var(--light-gold);
-}
-
-.footer-bottom {
-    border-top: 1px solid rgba(255,255,255,.12);
-    padding-top: 22px;
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
-    color: rgba(255,255,255,.45);
-    font-size: 10px;
-    letter-spacing: .5px;
-}
-
-/* RESPONSIVE */
-
-@media(max-width: 900px) {
     .nav-links {
-        gap: 16px;
+      display: flex;
+      align-items: center;
+      gap: 27px;
     }
 
     .nav-links a {
-        font-size: 10px;
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      transition: .3s;
     }
 
-    .warranty-layout {
-        grid-template-columns: 200px 1fr;
-        gap: 40px;
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--gold);
     }
 
-    .footer-top {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media(max-width: 700px) {
-    .nav {
-        min-height: 72px;
+    .nav-cta {
+      border: 1px solid var(--gold);
+      color: var(--gold) !important;
+      padding: 11px 17px;
+      transition: .3s;
     }
 
-    .logo img {
-        width: 125px;
+    .nav-cta:hover {
+      background: var(--gold);
+      color: var(--green) !important;
     }
 
     .menu-toggle {
-        display: block;
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--gold);
+      font-size: 23px;
+      padding: 6px 12px;
+      cursor: pointer;
     }
 
-    .nav-links {
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      font-size: 10px;
+      letter-spacing: 3px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero {
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      background:
+        linear-gradient(90deg, rgba(4,17,13,.97) 0%, rgba(4,17,13,.83) 48%, rgba(4,17,13,.30) 100%),
+        url('assets/k001-detail.jpeg') center 45% / cover no-repeat;
+    }
+
+    .hero-content {
+      max-width: 760px;
+      padding: 105px 0;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(44px, 6.5vw, 78px);
+      font-weight: 400;
+      line-height: 1.12;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .hero p {
+      color: rgba(244,240,231,.76);
+      max-width: 570px;
+      font-size: 14px;
+      line-height: 2;
+    }
+
+    .hero-line {
+      width: 65px;
+      height: 1px;
+      background: var(--gold);
+      margin-top: 30px;
+    }
+
+    .intro {
+      padding: 100px 0 85px;
+      text-align: center;
+    }
+
+    .intro h2 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 400;
+      font-size: clamp(33px, 4vw, 51px);
+      line-height: 1.25;
+      max-width: 800px;
+      margin: 0 auto 22px;
+    }
+
+    .intro h2 span {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .intro p {
+      max-width: 730px;
+      margin: auto;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 2;
+    }
+
+    .intro p + p {
+      margin-top: 13px;
+    }
+
+    .highlight {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(120deg, rgba(16,43,34,.98), rgba(4,17,13,.98));
+      border: 1px solid var(--border);
+      padding: 65px 25px;
+      text-align: center;
+      margin-bottom: 100px;
+    }
+
+    .highlight:before,
+    .highlight:after {
+      content: '';
+      position: absolute;
+      width: 230px;
+      height: 230px;
+      border: 1px solid rgba(200,169,107,.17);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .highlight:before {
+      top: -145px;
+      left: -100px;
+    }
+
+    .highlight:after {
+      bottom: -155px;
+      right: -90px;
+    }
+
+    .highlight h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(42px, 6vw, 67px);
+      font-weight: 400;
+      color: var(--gold);
+      line-height: 1.2;
+    }
+
+    .highlight p {
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      margin-top: 13px;
+      text-transform: uppercase;
+    }
+
+    .proposed-label {
+      display: inline-block;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      font-size: 9px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      margin-top: 23px;
+    }
+
+    .warranty-layout {
+      display: grid;
+      grid-template-columns: 245px 1fr;
+      gap: 75px;
+      align-items: start;
+      padding-bottom: 90px;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 110px;
+      border-top: 1px solid var(--gold);
+      padding-top: 23px;
+    }
+
+    .sidebar h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 400;
+      margin-bottom: 17px;
+    }
+
+    .sidebar a {
+      display: block;
+      padding: 11px 0;
+      font-size: 11px;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      transition: .3s;
+    }
+
+    .sidebar a:hover {
+      color: var(--gold);
+      padding-left: 5px;
+    }
+
+    .content-section {
+      scroll-margin-top: 120px;
+      margin-bottom: 57px;
+    }
+
+    .section-number {
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: 2.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .content-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(27px, 3vw, 34px);
+      font-weight: 400;
+      margin-bottom: 19px;
+      line-height: 1.3;
+    }
+
+    .content-section p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 2;
+      margin-bottom: 15px;
+    }
+
+    .content-section ul {
+      padding-left: 20px;
+      margin: 15px 0 20px;
+    }
+
+    .content-section li {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.9;
+      margin-bottom: 9px;
+      padding-left: 5px;
+    }
+
+    .content-section li::marker {
+      color: var(--gold);
+    }
+
+    .note {
+      background: rgba(200,169,107,.055);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      padding: 21px 23px;
+      margin-top: 22px;
+    }
+
+    .note p {
+      margin: 0;
+      font-size: 12px;
+    }
+
+    .registration-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 13px;
+      margin-top: 25px;
+    }
+
+    .registration-item {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 22px;
+    }
+
+    .registration-item .symbol {
+      color: var(--gold);
+      font-family: 'Playfair Display', serif;
+      font-size: 25px;
+      margin-bottom: 12px;
+    }
+
+    .registration-item h4 {
+      color: var(--ivory);
+      font-size: 13px;
+      margin-bottom: 7px;
+    }
+
+    .registration-item p {
+      font-size: 11px;
+      margin: 0;
+    }
+
+    .process {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 13px;
+      margin-top: 25px;
+    }
+
+    .process-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 24px 18px;
+    }
+
+    .process-card span {
+      font-family: 'Playfair Display', serif;
+      font-size: 31px;
+      color: var(--gold);
+    }
+
+    .process-card h4 {
+      font-size: 13px;
+      margin: 10px 0;
+    }
+
+    .process-card p {
+      font-size: 11px;
+      margin: 0;
+    }
+
+    .commitment {
+      background: var(--green-light);
+      border: 1px solid var(--border);
+      padding: 78px 30px;
+      text-align: center;
+      margin-bottom: 90px;
+    }
+
+    .commitment h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 400;
+      margin-bottom: 20px;
+    }
+
+    .commitment h2 span {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .commitment p {
+      max-width: 700px;
+      margin: auto;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 2;
+    }
+
+    .signature {
+      color: var(--gold);
+      font-family: 'Playfair Display', serif;
+      font-size: 23px;
+      letter-spacing: 2px;
+      margin-top: 28px;
+    }
+
+    .cta {
+      background:
+        linear-gradient(rgba(4,17,13,.93), rgba(4,17,13,.93)),
+        url('assets/k001-hero.jpeg') center/cover no-repeat;
+      border: 1px solid var(--border);
+      padding: 80px 25px;
+      text-align: center;
+      margin-bottom: 90px;
+    }
+
+    .cta h2 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 400;
+      font-size: clamp(32px, 4vw, 47px);
+      margin-bottom: 15px;
+    }
+
+    .cta h2 span {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .cta p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 27px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 26px;
+      border: 1px solid var(--gold);
+      background: var(--gold);
+      color: var(--green);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-size: 10px;
+      font-weight: 700;
+      transition: .3s;
+    }
+
+    .btn:hover {
+      background: transparent;
+      color: var(--gold);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ivory);
+      border-color: rgba(244,240,231,.45);
+      margin-left: 8px;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    footer {
+      background: var(--green-deep);
+      border-top: 1px solid var(--border);
+      padding: 60px 0 25px;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 45px;
+    }
+
+    .footer-brand h2 {
+      font-family: 'Playfair Display', serif;
+      letter-spacing: 3px;
+      font-weight: 400;
+      font-size: 25px;
+      margin-bottom: 15px;
+    }
+
+    .footer-brand h2 span {
+      color: var(--gold);
+    }
+
+    .footer-brand p {
+      color: var(--muted);
+      font-size: 12px;
+      max-width: 260px;
+      line-height: 2;
+    }
+
+    .footer-column h4 {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 1.7px;
+      font-size: 10px;
+      margin-bottom: 19px;
+    }
+
+    .footer-column a {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      margin-bottom: 12px;
+      transition: .3s;
+    }
+
+    .footer-column a:hover {
+      color: var(--gold);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      color: #85877E;
+      font-size: 10px;
+      letter-spacing: .5px;
+    }
+
+    @media(max-width: 900px) {
+      .nav-links {
+        gap: 15px;
+      }
+
+      .warranty-layout {
+        grid-template-columns: 200px 1fr;
+        gap: 40px;
+      }
+
+      .footer-top {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media(max-width: 700px) {
+      .nav {
+        min-height: 72px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
         display: none;
         position: absolute;
         top: 72px;
         left: 0;
         width: 100%;
-        background: var(--ivory);
+        background: var(--green-deep);
         border-bottom: 1px solid var(--border);
         padding: 20px 5%;
         flex-direction: column;
         align-items: stretch;
         gap: 0;
-    }
+      }
 
-    .nav-links.open {
+      .nav-links.open {
         display: flex;
-    }
+      }
 
-    .nav-links a {
+      .nav-links a {
         padding: 14px 0;
         border-bottom: 1px solid var(--border);
-    }
+      }
 
-    .nav-cta {
+      .nav-cta {
         text-align: center;
         margin-top: 12px;
-    }
+      }
 
-    .hero {
-        min-height: 440px;
+      .hero {
+        min-height: 490px;
         background-position: 60% center;
-    }
+      }
 
-    .hero-content {
+      .hero-content {
         padding: 75px 0;
-    }
+      }
 
-    .intro {
-        padding: 75px 0 55px;
-    }
+      .intro {
+        padding: 75px 0 60px;
+      }
 
-    .warranty-highlight {
+      .highlight {
         margin-bottom: 70px;
         padding: 50px 20px;
-    }
+      }
 
-    .warranty-layout {
+      .warranty-layout {
         display: block;
-        padding-bottom: 65px;
-    }
+        padding-bottom: 60px;
+      }
 
-    .sidebar {
+      .sidebar {
         position: static;
-        margin-bottom: 55px;
-    }
+        margin-bottom: 50px;
+      }
 
-    .registration-grid {
+      .registration-grid {
         grid-template-columns: 1fr 1fr;
-    }
+      }
 
-    .process {
+      .process {
         grid-template-columns: 1fr;
-    }
+      }
 
-    .content-section {
+      .content-section {
         margin-bottom: 45px;
-    }
+      }
 
-    .content-section h2 {
-        font-size: 27px;
-    }
-
-    .commitment {
+      .commitment,
+      .cta {
         margin-bottom: 65px;
-    }
+      }
 
-    .cta {
-        margin-bottom: 65px;
-    }
-
-    .footer-top {
-        grid-template-columns: 1fr 1fr;
+      .footer-top {
+        grid-template-columns: repeat(2, 1fr);
         gap: 35px 20px;
-    }
+      }
 
-    .footer-bottom {
+      .footer-bottom {
         flex-direction: column;
         text-align: center;
-    }
-}
-
-@media(max-width: 420px) {
-    .registration-grid {
-        grid-template-columns: 1fr;
+      }
     }
 
-    .footer-top {
+    @media(max-width: 420px) {
+      .registration-grid,
+      .footer-top {
         grid-template-columns: 1fr;
+      }
+
+      .btn-outline {
+        margin: 10px 0 0;
+      }
     }
-}
-</style>
+
+    @media(prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<div class="announcement">
-    KOMEY KOVÉR — TIME. PRESENCE. LEGACY.
-</div>
+  <div class="announcement">
+    Komey KOVÉR — Beyond Time. Rooted in Legacy.
+  </div>
 
-<header>
+  <header>
     <div class="container nav">
 
-        <a href="index.html" class="logo" aria-label="Komey KOVÉR home">
-            <img src="assets/kover-logo.png"
-                 alt="Komey KOVÉR"
-                 onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
-            <span class="logo-fallback" style="display:none;">KOVÉR</span>
-        </a>
+      <a href="index.html" class="brand" aria-label="Komey KOVÉR home">
+        KOMEY <span>KOVÉR</span>
+      </a>
 
-        <button class="menu-toggle"
-                id="menuToggle"
-                aria-label="Open navigation"
-                aria-expanded="false"
-                aria-controls="navLinks">
-            ☰
-        </button>
+      <button class="menu-toggle"
+        id="menuToggle"
+        aria-label="Open navigation"
+        aria-expanded="false"
+        aria-controls="navLinks">
+        ☰
+      </button>
 
-        <nav class="nav-links" id="navLinks">
-            <a href="index.html">Home</a>
-            <a href="collection.html">Collection</a>
-            <a href="about.html">Our Story</a>
-            <a href="shipping.html">Shipping</a>
-            <a href="tracking.html">Track Order</a>
-            <a href="contact.html" class="nav-cta">Contact KOVÉR</a>
-        </nav>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="collection.html">Collection</a>
+        <a href="about.html">Our Story</a>
+        <a href="shipping.html">Shipping</a>
+        <a href="tracking.html">Track Order</a>
+        <a href="warranty.html" class="active">Warranty</a>
+        <a href="contact.html" class="nav-cta">Contact KOVÉR</a>
+      </nav>
 
     </div>
-</header>
+  </header>
 
-<!-- HERO -->
+  <!-- HERO -->
 
-<section class="hero">
+  <section class="hero">
     <div class="container">
-        <div class="hero-content">
+      <div class="hero-content">
 
-            <div class="eyebrow">Ownership. Authenticity. Confidence.</div>
+        <div class="eyebrow">Ownership. Authenticity. Confidence.</div>
 
-            <h1>
-                The KOVÉR<br>
-                <span>Certificate of Confidence.</span>
-            </h1>
+        <h1>
+          The KOVÉR<br>
+          <span>Certificate of Confidence.</span>
+        </h1>
 
-            <p>
-                Every KOVÉR timepiece represents more than the passing of time.
-                It represents our commitment to quality, individuality and
-                lasting ownership.
-            </p>
+        <p>
+          A timepiece is part of your story. Our approach to ownership,
+          product accountability and customer care is designed to give
+          every KOVÉR customer confidence throughout their journey.
+        </p>
 
-            <div class="hero-line"></div>
+        <div class="hero-line"></div>
 
-        </div>
+      </div>
     </div>
-</section>
+  </section>
 
-<!-- INTRODUCTION -->
+  <!-- INTRODUCTION -->
 
-<section class="intro container">
+  <section class="intro container">
 
     <div class="eyebrow">The KOVÉR Promise</div>
 
     <h2>
-        Confidence should come with every timepiece.
+      Confidence should accompany <span>every timepiece.</span>
     </h2>
 
     <p>
-        At Komey KOVÉR, we believe purchasing a watch should be an experience
-        built on trust. Our Certificate of Confidence concept brings together
-        product accountability, verified ownership and dedicated after-sales
-        support.
+      At Komey KOVÉR, we believe purchasing a watch should be an experience
+      built on trust. The Certificate of Confidence represents our intended
+      approach to product accountability, ownership records and after-sales care.
     </p>
 
-    <p style="margin-top:15px;">
-        Every eligible timepiece is intended to be supported by a limited
-        manufacturer's warranty, verified through its unique serial number
-        and official KOVÉR registration.
+    <p>
+      We are developing a customer experience that places transparency,
+      responsible support and clear ownership information at its centre.
     </p>
 
-</section>
+  </section>
 
-<!-- WARRANTY HIGHLIGHT -->
+  <!-- WARRANTY HIGHLIGHT -->
 
-<section class="container">
-    <div class="warranty-highlight">
+  <section class="container">
+    <div class="highlight">
 
-        <div class="eyebrow">Proposed Limited Warranty</div>
+      <div class="eyebrow">Proposed Limited Manufacturer's Warranty</div>
 
-        <h2>24 Months</h2>
+      <h2>24 Months</h2>
 
-        <p>From the original verified purchase date</p>
+      <p>Proposed period from the original verified purchase date</p>
+
+      <div class="proposed-label">Subject to manufacturer confirmation</div>
 
     </div>
-</section>
+  </section>
 
-<!-- WARRANTY CONTENT -->
+  <!-- WARRANTY CONTENT -->
 
-<section class="container warranty-layout">
+  <section class="container warranty-layout">
 
     <aside class="sidebar">
 
-        <h3>Warranty Guide</h3>
+      <h3>Warranty Guide</h3>
 
-        <a href="#coverage">01. Warranty Coverage</a>
-        <a href="#period">02. Warranty Period</a>
-        <a href="#exclusions">03. What Is Not Covered</a>
-        <a href="#registration">04. KOVÉR Registration</a>
-        <a href="#claims">05. Warranty Claims</a>
-        <a href="#commitment">06. Our Commitment</a>
-        <a href="#important">Important Information</a>
+      <a href="#coverage">01. Warranty Coverage</a>
+      <a href="#period">02. Warranty Period</a>
+      <a href="#exclusions">03. What Is Not Covered</a>
+      <a href="#registration">04. Ownership Records</a>
+      <a href="#claims">05. Warranty Claims</a>
+      <a href="#commitment">06. Our Commitment</a>
+      <a href="#important">Important Information</a>
 
     </aside>
 
     <main>
 
-        <!-- 01 -->
+      <section class="content-section" id="coverage">
+
+        <div class="section-number">01 / WARRANTY COVERAGE</div>
+
+        <h2>Protection built around quality.</h2>
+
+        <p>
+          KOVÉR intends to offer a limited manufacturer's warranty for
+          eligible timepieces, covering qualifying manufacturing defects
+          that affect the normal operation of a watch during the applicable
+          warranty period.
+        </p>
 
-        <section class="content-section" id="coverage">
+        <p>Subject to final manufacturer confirmation, intended coverage may include:</p>
 
-            <div class="section-number">01 / WARRANTY COVERAGE</div>
+        <ul>
+          <li>Qualifying defects in the watch movement and internal mechanisms.</li>
+          <li>Manufacturing workmanship defects.</li>
+          <li>Functional components supplied with the original timepiece.</li>
+        </ul>
 
-            <h2>Protection built around quality.</h2>
+        <p>
+          Each claim will be assessed against the final warranty terms,
+          supporting documentation and applicable consumer protection law.
+        </p>
+
+      </section>
+
+      <section class="content-section" id="period">
+
+        <div class="section-number">02 / WARRANTY PERIOD</div>
+
+        <h2>A proposed 24-month commitment.</h2>
+
+        <p>
+          KOVÉR is working towards a 24-month limited manufacturer's
+          warranty for eligible timepieces, beginning on the original
+          verified purchase date.
+        </p>
+
+        <p>
+          The final period and its conditions must be confirmed with the
+          manufacturing partner before this warranty is offered as an
+          active customer benefit.
+        </p>
+
+        <div class="note">
+          <p>
+            The 24-month warranty shown on this page is a proposed commitment,
+            not a currently confirmed warranty entitlement. The final warranty
+            document will state the actual coverage, duration, conditions
+            and remedies. Statutory consumer rights remain unaffected.
+          </p>
+        </div>
+
+      </section>
 
-            <p>
-                The proposed KOVÉR limited manufacturer's warranty is intended
-                to cover manufacturing defects that affect the normal
-                operation of an eligible watch during the applicable warranty
-                period.
-            </p>
+      <section class="content-section" id="exclusions">
 
-            <p>Eligible coverage is intended to include defects in:</p>
+        <div class="section-number">03 / WHAT MAY NOT BE COVERED</div>
 
-            <ul>
-                <li>Watch movement and internal mechanisms.</li>
-                <li>Manufacturing workmanship.</li>
-                <li>Functional components supplied with the original watch.</li>
-            </ul>
+        <h2>Understanding warranty limitations.</h2>
+
+        <p>
+          Subject to the final manufacturer's terms and applicable law,
+          a limited warranty may exclude damage or faults arising from
+          circumstances outside manufacturing defects, such as:
+        </p>
 
-            <p>
-                All claims will be subject to assessment, the final warranty
-                terms and confirmation that the reported issue falls within
-                the manufacturer's warranty coverage.
-            </p>
+        <ul>
+          <li>Accidental damage, impacts or breakage.</li>
+          <li>Scratches, cosmetic wear and normal ageing.</li>
+          <li>Damage caused by misuse or unauthorised repairs.</li>
+          <li>
+            Water damage where water resistance has not been confirmed
+            or where the watch has exceeded its stated rating.
+          </li>
+          <li>Loss or theft of a timepiece.</li>
+          <li>
+            Damage resulting from failure to follow confirmed care
+            instructions.
+          </li>
+        </ul>
+
+        <p>
+          These are indicative examples only. The final warranty document
+          will determine the applicable exclusions and will not override
+          rights that cannot lawfully be excluded.
+        </p>
+
+      </section>
+
+      <section class="content-section" id="registration">
+
+        <div class="section-number">04 / OWNERSHIP RECORDS</div>
+
+        <h2>Your timepiece. Your ownership record.</h2>
+
+        <p>
+          KOVÉR's intended ownership experience includes clear product
+          identification and documented purchase information for eligible
+          timepieces.
+        </p>
 
-        </section>
+        <p>Our planned ownership framework includes:</p>
+
+        <div class="registration-grid">
 
-        <!-- 02 -->
+          <div class="registration-item">
+            <div class="symbol">01</div>
+            <h4>Product Identification</h4>
+            <p>Product identification details where supplied and confirmed by the manufacturer.</p>
+          </div>
+
+          <div class="registration-item">
+            <div class="symbol">02</div>
+            <h4>Purchase Documentation</h4>
+            <p>Original order confirmation and proof of purchase for eligible orders.</p>
+          </div>
 
-        <section class="content-section" id="period">
+          <div class="registration-item">
+            <div class="symbol">03</div>
+            <h4>Ownership Information</h4>
+            <p>Relevant purchase and customer records maintained in accordance with applicable privacy requirements.</p>
+          </div>
 
-            <div class="section-number">02 / WARRANTY PERIOD</div>
+          <div class="registration-item">
+            <div class="symbol">04</div>
+            <h4>Warranty Documentation</h4>
+            <p>Access to the final warranty terms applicable to the purchased timepiece.</p>
+          </div>
 
-            <h2>24 months of intended coverage.</h2>
+        </div>
 
-            <p>
-                Each eligible KOVÉR timepiece is intended to carry a
-                <strong>24-month limited warranty</strong>, beginning on the
-                original verified purchase date.
-            </p>
+        <div class="note">
+          <p>
+            A dedicated serial-number verification portal and digital
+            certificate registration system are not currently represented
+            as active services. Any future registration feature will be
+            announced once operational.
+          </p>
+        </div>
+
+      </section>
 
-            <p>
-                The purchase date must be supported by valid proof of purchase
-                and, where applicable, an official KOVÉR ownership registration.
-            </p>
-
-            <div class="note">
-                <p>
-                    The 24-month period is a proposed warranty commitment and
-                    will apply only once confirmed by the manufacturing partner
-                    and incorporated into the final warranty terms. Applicable
-                    statutory consumer rights remain unaffected.
-                </p>
-            </div>
-
-        </section>
-
-        <!-- 03 -->
-
-        <section class="content-section" id="exclusions">
-
-            <div class="section-number">03 / WHAT IS NOT COVERED</div>
-
-            <h2>Understanding the limits.</h2>
-
-            <p>
-                The proposed limited manufacturer's warranty is not intended
-                to cover damage or faults arising from circumstances outside
-                normal manufacturing defects, including:
-            </p>
-
-            <ul>
-                <li>Accidental damage, impacts or breakage.</li>
-                <li>Scratches, cosmetic wear and normal ageing.</li>
-                <li>Damage caused by misuse or unauthorised repairs.</li>
-                <li>
-                    Water damage where the watch has not been confirmed as
-                    water-resistant or has exceeded its stated
-                    water-resistance rating.
-                </li>
-                <li>Lost or stolen watches.</li>
-                <li>
-                    Damage caused by failure to follow the applicable care
-                    instructions.
-                </li>
-            </ul>
-
-            <p>
-                These proposed exclusions do not remove any consumer rights
-                that cannot lawfully be excluded under applicable law.
-            </p>
-
-        </section>
-
-        <!-- 04 -->
-
-        <section class="content-section" id="registration">
-
-            <div class="section-number">04 / KOVÉR REGISTRATION</div>
-
-            <h2>Your timepiece. Your ownership record.</h2>
-
-            <p>
-                KOVÉR is building an ownership registration experience designed
-                to help customers establish the authenticity and ownership
-                history of eligible timepieces.
-            </p>
-
-            <p>Each eligible watch is intended to receive:</p>
-
-            <div class="registration-grid">
-
-                <div class="registration-item">
-                    <div class="symbol">01</div>
-                    <h4>Unique Serial Number</h4>
-                    <p>A unique identification number assigned to the eligible timepiece.</p>
-                </div>
-
-                <div class="registration-item">
-                    <div class="symbol">02</div>
-                    <h4>Warranty Certificate</h4>
-                    <p>An official KOVÉR warranty certificate recording applicable coverage.</p>
-                </div>
-
-                <div class="registration-item">
-                    <div class="symbol">03</div>
-                    <h4>Digital Ownership Record</h4>
-                    <p>A digital record connecting the timepiece to its registered ownership details.</p>
-                </div>
-
-                <div class="registration-item">
-                    <div class="symbol">04</div>
-                    <h4>Purchase Verification</h4>
-                    <p>Verification of the original purchase date using valid purchase documentation.</p>
-                </div>
-
-                <div class="registration-item">
-                    <div class="symbol">05</div>
-                    <h4>Warranty Support</h4>
-                    <p>Access to KOVÉR's official warranty support process.</p>
-                </div>
-
-                <div class="registration-item">
-                    <div class="symbol">06</div>
-                    <h4>Ownership Confidence</h4>
-                    <p>A documented ownership record for your KOVÉR timepiece.</p>
-                </div>
-
-            </div>
-
-            <div class="note">
-                <p>
-                    Serial-number verification and digital registration will
-                    be available for eligible watches once the official KOVÉR
-                    registration system is operational.
-                </p>
-            </div>
-
-        </section>
-
-        <!-- 05 -->
-
-        <section class="content-section" id="claims">
-
-            <div class="section-number">05 / WARRANTY CLAIMS</div>
-
-            <h2>Dedicated support when you need it.</h2>
-
-            <p>
-                Customers will be able to submit warranty requests through
-                the official KOVÉR website using their watch serial number
-                and valid proof of purchase.
-            </p>
-
-            <p>The intended warranty claim process is:</p>
-
-            <div class="process">
-
-                <div class="process-card">
-                    <span>01</span>
-                    <h4>Submit Your Request</h4>
-                    <p>Contact KOVÉR with your serial number, purchase details and a description of the issue.</p>
-                </div>
-
-                <div class="process-card">
-                    <span>02</span>
-                    <h4>Assessment</h4>
-                    <p>The reported issue and supporting information will be reviewed to determine warranty eligibility.</p>
-                </div>
-
-                <div class="process-card">
-                    <span>03</span>
-                    <h4>Resolution</h4>
-                    <p>Approved remedies will be handled in accordance with the final warranty terms and applicable law.</p>
-                </div>
-
-            </div>
-
-            <p style="margin-top:25px;">
-                Customers should contact KOVÉR before sending a watch for
-                inspection or repair. We will provide the appropriate
-                instructions and next steps.
-            </p>
-
-        </section>
-
-        <!-- 06 -->
-
-        <section class="content-section" id="commitment">
-
-            <div class="section-number">06 / OUR COMMITMENT</div>
-
-            <h2>More than a timepiece.</h2>
-
-            <p>
-                Komey KOVÉR is committed to building a trusted independent
-                watch house through product accountability, transparent
-                customer care and responsible after-sales support.
-            </p>
-
-            <p>
-                We believe that lasting ownership begins with confidence
-                in what you purchase and continues through the relationship
-                we build with every customer.
-            </p>
-
-        </section>
-
-        <!-- IMPORTANT INFORMATION -->
-
-        <section class="content-section" id="important">
-
-            <div class="section-number">IMPORTANT INFORMATION</div>
-
-            <h2>Warranty terms and consumer rights.</h2>
-
-            <p>
-                This page describes KOVÉR's proposed warranty concept.
-                It is not a substitute for the final manufacturer's warranty
-                document supplied with an eligible timepiece.
-            </p>
-
-            <p>
-                The final warranty terms, coverage, exclusions, claim
-                requirements and remedies will be confirmed before the
-                warranty programme is offered to customers.
-            </p>
-
-            <p>
-                Nothing on this page is intended to exclude, restrict or
-                override rights or remedies available to consumers under
-                applicable consumer protection laws.
-            </p>
-
-            <p>
-                For customers in South Africa, applicable protections may
-                include rights under the Consumer Protection Act 68 of 2008.
-            </p>
-
-            <p>
-                Please retain your original proof of purchase and keep your
-                watch serial number available when contacting KOVÉR.
-            </p>
-
-        </section>
+      <section class="content-section" id="claims">
+
+        <div class="section-number">05 / WARRANTY CLAIMS</div>
+
+        <h2>Support when you need it.</h2>
+
+        <p>
+          If you experience a problem with your KOVÉR timepiece, contact
+          our team before arranging an inspection or repair.
+        </p>
+
+        <p>For an initial enquiry, please prepare:</p>
+
+        <ul>
+          <li>Your order number or proof of purchase.</li>
+          <li>The name of the timepiece purchased.</li>
+          <li>A description of the issue.</li>
+          <li>Photographs or videos where they help explain the issue.</li>
+          <li>Product identification details, if available.</li>
+        </ul>
+
+        <div class="process">
+
+          <div class="process-card">
+            <span>01</span>
+            <h4>Contact KOVÉR</h4>
+            <p>Tell us about the issue and provide your order information.</p>
+          </div>
+
+          <div class="process-card">
+            <span>02</span>
+            <h4>Review</h4>
+            <p>We will review the information and explain the applicable next steps.</p>
+          </div>
+
+          <div class="process-card">
+            <span>03</span>
+            <h4>Resolution</h4>
+            <p>Any remedy will be handled in accordance with the applicable warranty and consumer rights.</p>
+          </div>
+
+        </div>
+
+        <p style="margin-top:25px;">
+          Do not send your watch to an address without first receiving
+          instructions from KOVÉR.
+        </p>
+
+      </section>
+
+      <section class="content-section" id="commitment">
+
+        <div class="section-number">06 / OUR COMMITMENT</div>
+
+        <h2>More than a timepiece.</h2>
+
+        <p>
+          Komey KOVÉR is committed to building an independent watch house
+          through thoughtful design, responsible customer care and
+          transparent communication.
+        </p>
+
+        <p>
+          Our relationship with customers should not end when an order
+          is delivered. We want every purchase to be supported by clear
+          information and a considered ownership experience.
+        </p>
+
+      </section>
+
+      <section class="content-section" id="important">
+
+        <div class="section-number">IMPORTANT INFORMATION</div>
+
+        <h2>Warranty terms and consumer rights.</h2>
+
+        <p>
+          This page describes KOVÉR's proposed warranty approach. It is
+          not a substitute for a final manufacturer's warranty document
+          supplied with an eligible timepiece.
+        </p>
+
+        <p>
+          The final warranty terms, coverage, exclusions, claim requirements
+          and available remedies will be confirmed before the warranty
+          programme is offered to customers.
+        </p>
+
+        <p>
+          Nothing on this page is intended to exclude, restrict or override
+          rights or remedies available to consumers under applicable law.
+        </p>
+
+        <p>
+          For customers in South Africa, applicable protections may include
+          rights under the Consumer Protection Act 68 of 2008.
+        </p>
+
+        <p>
+          Please retain your order confirmation and proof of purchase.
+          Contact KOVÉR if you have questions about a timepiece or your
+          purchase documentation.
+        </p>
+
+      </section>
 
     </main>
 
-</section>
+  </section>
 
-<!-- COMMITMENT -->
+  <!-- BRAND COMMITMENT -->
 
-<section class="container">
+  <section class="container">
     <div class="commitment">
 
-        <div class="eyebrow">The KOVÉR Philosophy</div>
+      <div class="eyebrow">The KOVÉR Philosophy</div>
 
-        <h2>Built on confidence.<br>Defined by legacy.</h2>
+      <h2>
+        Built on confidence.<br>
+        <span>Defined by legacy.</span>
+      </h2>
 
-        <p>
-            Every KOVÉR timepiece represents our ambition to create
-            something meaningful — a piece that reflects individuality,
-            celebrates achievement and becomes part of your personal story.
-        </p>
+      <p>
+        Every KOVÉR timepiece represents our ambition to create something
+        meaningful — a piece that reflects individuality, celebrates
+        achievement and becomes part of your personal story.
+      </p>
 
-        <div class="signature">
-            KOMEY KOVÉR
-        </div>
-
-        <p style="margin-top:8px;letter-spacing:3px;font-size:10px;">
-            TIME. PRESENCE. LEGACY.
-        </p>
+      <div class="signature">KOMEY KOVÉR</div>
 
     </div>
-</section>
+  </section>
 
-<!-- CTA -->
+  <!-- CTA -->
 
-<section class="container">
+  <section class="container">
     <div class="cta">
 
-        <div class="eyebrow">We Are Here For You</div>
+      <div class="eyebrow">We Are Here For You</div>
 
-        <h2>Your KOVÉR journey matters.</h2>
+      <h2>Your KOVÉR journey <span>matters.</span></h2>
 
-        <p>
-            Have a question about your timepiece, ownership registration
-            or warranty support? Our team is ready to assist.
-        </p>
+      <p>
+        Have a question about your timepiece or purchase documentation?
+        Speak with the KOVÉR team.
+      </p>
 
-        <a href="contact.html" class="btn">Contact KOVÉR</a>
+      <a href="contact.html" class="btn">Contact KOVÉR</a>
+      <a href="collection.html" class="btn btn-outline">Explore Collection</a>
 
     </div>
-</section>
+  </section>
 
-<!-- FOOTER -->
+  <!-- FOOTER -->
 
-<footer>
-
+  <footer>
     <div class="container">
 
-        <div class="footer-top">
+      <div class="footer-top">
 
-            <div class="footer-brand">
-                <h2>KOMEY KOVÉR</h2>
+        <div class="footer-brand">
+          <h2>KOMEY <span>KOVÉR</span></h2>
 
-                <p>
-                    An independent watch house built around timeless design,
-                    individuality and lasting value.
-                </p>
-            </div>
-
-            <div class="footer-column">
-                <h4>Discover</h4>
-                <a href="index.html">Home</a>
-                <a href="collection.html">Collection</a>
-                <a href="about.html">Our Story</a>
-                <a href="contact.html">Contact</a>
-            </div>
-
-            <div class="footer-column">
-                <h4>Customer Care</h4>
-                <a href="shipping.html">Shipping</a>
-                <a href="returns.html">Returns</a>
-                <a href="warranty.html">Warranty</a>
-                <a href="tracking.html">Track Order</a>
-            </div>
-
-            <div class="footer-column">
-                <h4>Information</h4>
-                <a href="faq.html">FAQs</a>
-                <a href="privacy.html">Privacy Policy</a>
-                <a href="terms.html">Terms & Conditions</a>
-            </div>
-
+          <p>
+            An independent watch house built around timeless design,
+            individuality and lasting value.
+            <br><br>
+            Beyond Time. Rooted in Legacy.
+          </p>
         </div>
 
-        <div class="footer-bottom">
-            <span>© <span id="year"></span> Komey KOVÉR. All rights reserved.</span>
-            <span>TIME. PRESENCE. LEGACY.</span>
+        <div class="footer-column">
+          <h4>Discover</h4>
+          <a href="index.html">Home</a>
+          <a href="collection.html">Collection</a>
+          <a href="about.html">Our Story</a>
+          <a href="contact.html">Contact</a>
         </div>
+
+        <div class="footer-column">
+          <h4>Customer Care</h4>
+          <a href="shipping.html">Shipping</a>
+          <a href="returns.html">Returns</a>
+          <a href="warranty.html">Warranty</a>
+          <a href="tracking.html">Track Order</a>
+          <a href="faq.html">FAQs</a>
+        </div>
+
+        <div class="footer-column">
+          <h4>Information</h4>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms & Conditions</a>
+          <a href="contact.html">Customer Support</a>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> Komey KOVÉR. All rights reserved.</span>
+        <span>TIME. PRESENCE. LEGACY.</span>
+      </div>
 
     </div>
+  </footer>
 
-</footer>
+  <script>
+    document.getElementById('year').textContent =
+      new Date().getFullYear();
 
-<script>
-document.getElementById('year').textContent = new Date().getFullYear();
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
 
-const menuToggle = document.getElementById('menuToggle');
-const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', function() {
+      const isOpen = navLinks.classList.toggle('open');
 
-menuToggle.addEventListener('click', function() {
-    const isOpen = navLinks.classList.toggle('open');
-
-    menuToggle.setAttribute('aria-expanded', String(isOpen));
-    menuToggle.setAttribute(
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute(
         'aria-label',
         isOpen ? 'Close navigation' : 'Open navigation'
-    );
+      );
 
-    menuToggle.textContent = isOpen ? '×' : '☰';
-});
+      menuToggle.textContent = isOpen ? '×' : '☰';
+    });
 
-navLinks.querySelectorAll('a').forEach(function(link) {
-    link.addEventListener('click', function() {
+    navLinks.querySelectorAll('a').forEach(function(link) {
+      link.addEventListener('click', function() {
         navLinks.classList.remove('open');
         menuToggle.setAttribute('aria-expanded', 'false');
         menuToggle.setAttribute('aria-label', 'Open navigation');
         menuToggle.textContent = '☰';
+      });
     });
-});
-</script>
+  </script>
 
 </body>
 </html>
