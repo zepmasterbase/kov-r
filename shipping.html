@@ -1,0 +1,1109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f5ef">
+
+<title>Shipping & Delivery | Komey KOVÉR</title>
+
+<meta name="description" content="Discover Komey KOVÉR shipping and delivery information, order processing, dispatch, tracking and customer support.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --cream: #f7f5ef;
+    --white: #ffffff;
+    --green: #123c32;
+    --green-dark: #0a2821;
+    --gold: #bd9860;
+    --gold-light: #e2c99c;
+    --ink: #202522;
+    --muted: #777d77;
+    --line: #e8e4da;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.7;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    width: min(1160px, 90%);
+    margin: auto;
+}
+
+/* ANNOUNCEMENT */
+
+.announcement {
+    background: var(--green-dark);
+    color: white;
+    text-align: center;
+    padding: 9px 15px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* NAVIGATION */
+
+header {
+    background: rgba(247,245,239,.96);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+}
+
+.nav {
+    min-height: 82px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    color: var(--green);
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 29px;
+}
+
+.nav-links a {
+    color: #4c544e;
+    font-size: 11px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    transition: .3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--gold);
+}
+
+.nav-cta {
+    background: var(--green);
+    color: white !important;
+    padding: 13px 20px;
+}
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: 0;
+    color: var(--green);
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 430px;
+    background:
+        linear-gradient(90deg, rgba(6,29,23,.88), rgba(6,29,23,.43)),
+        url('assets/k001-wrist.jpg') center 45%/cover no-repeat;
+    display: flex;
+    align-items: center;
+    color: white;
+    text-align: center;
+}
+
+.hero-content {
+    width: min(800px, 90%);
+    margin: auto;
+    padding: 85px 0;
+}
+
+.eyebrow {
+    color: var(--gold-light);
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(43px, 7vw, 72px);
+    line-height: 1.12;
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    color: #e2e9e3;
+    max-width: 610px;
+    margin: auto;
+    font-size: 14px;
+}
+
+/* INTRO */
+
+.intro {
+    text-align: center;
+    padding: 85px 0 60px;
+}
+
+.intro h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--green);
+    font-size: clamp(32px, 4vw, 45px);
+    font-weight: 500;
+    margin-bottom: 17px;
+}
+
+.intro p {
+    max-width: 690px;
+    margin: auto;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* DELIVERY PROCESS */
+
+.process-section {
+    padding: 20px 0 95px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-label {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--green);
+    font-size: clamp(32px, 4vw, 45px);
+    font-weight: 500;
+}
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.process-card {
+    background: white;
+    border: 1px solid var(--line);
+    padding: 30px 23px;
+    text-align: center;
+}
+
+.process-number {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 37px;
+    margin-bottom: 14px;
+}
+
+.process-card h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--green);
+    font-size: 21px;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.process-card p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* DELIVERY MODEL */
+
+.delivery-model {
+    padding: 90px 0;
+    background: #eeeae0;
+}
+
+.model-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.model-card {
+    background: white;
+    padding: 36px;
+    border: 1px solid var(--line);
+}
+
+.model-card h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--green);
+    font-size: 25px;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.model-card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.model-tag {
+    display: inline-block;
+    color: var(--green);
+    background: #e9efe9;
+    padding: 6px 10px;
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+/* SHIPPING INFORMATION */
+
+.info-section {
+    padding: 100px 0;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+    align-items: start;
+}
+
+.info-copy h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--green);
+    font-size: 38px;
+    line-height: 1.2;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.info-copy p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.info-list {
+    list-style: none;
+    margin-top: 25px;
+}
+
+.info-list li {
+    position: relative;
+    padding: 12px 0 12px 27px;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+    color: #535b54;
+}
+
+.info-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-weight: 700;
+}
+
+.info-panel {
+    background: var(--green);
+    color: white;
+    padding: 38px;
+}
+
+.info-panel h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 400;
+    margin-bottom: 18px;
+}
+
+.info-panel p {
+    color: #d1ddd5;
+    font-size: 13px;
+    margin-bottom: 17px;
+}
+
+.info-panel a {
+    color: var(--gold-light);
+    text-decoration: underline;
+}
+
+/* INTERNATIONAL */
+
+.international {
+    background: var(--green-dark);
+    color: white;
+    padding: 85px 0;
+    text-align: center;
+}
+
+.international .section-label {
+    color: var(--gold-light);
+}
+
+.international h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 400;
+    margin-bottom: 18px;
+}
+
+.international p {
+    max-width: 700px;
+    margin: auto;
+    color: #d1ddd5;
+    font-size: 13px;
+}
+
+/* TRACKING */
+
+.tracking {
+    padding: 90px 0;
+    text-align: center;
+}
+
+.tracking h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--green);
+    font-size: 39px;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.tracking p {
+    max-width: 620px;
+    color: var(--muted);
+    font-size: 13px;
+    margin: 0 auto 25px;
+}
+
+.green-btn {
+    display: inline-block;
+    background: var(--green);
+    color: white;
+    padding: 16px 27px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: .3s;
+}
+
+.green-btn:hover {
+    background: var(--gold);
+    color: var(--green-dark);
+}
+
+/* FAQ */
+
+.faq-section {
+    padding: 85px 0;
+    background: #eeeae0;
+}
+
+.faq-list {
+    max-width: 800px;
+    margin: auto;
+}
+
+.faq-item {
+    border-bottom: 1px solid #dcd7cb;
+}
+
+.faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 21px 5px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary::after {
+    content: "+";
+    color: var(--gold);
+    font-size: 20px;
+    font-weight: 400;
+}
+
+.faq-item[open] summary::after {
+    content: "−";
+}
+
+.faq-item p {
+    color: var(--muted);
+    font-size: 12px;
+    padding: 0 5px 20px;
+}
+
+/* CONTACT CTA */
+
+.contact-cta {
+    padding: 80px 0;
+    text-align: center;
+}
+
+.contact-cta h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--green);
+    font-size: 38px;
+    font-weight: 500;
+    margin-bottom: 13px;
+}
+
+.contact-cta p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 24px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #0b211c;
+    color: white;
+    padding: 65px 0 25px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 35px;
+    padding-bottom: 45px;
+}
+
+.footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    letter-spacing: 5px;
+    margin-bottom: 15px;
+}
+
+.footer-logo span {
+    color: var(--gold-light);
+}
+
+.footer-about p {
+    color: #bdc8c0;
+    font-size: 12px;
+    max-width: 260px;
+}
+
+.footer-column h4 {
+    color: var(--gold-light);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 10px;
+    margin-bottom: 20px;
+}
+
+.footer-column a {
+    display: block;
+    color: #c4cec7;
+    font-size: 12px;
+    margin-bottom: 12px;
+    transition: .3s;
+}
+
+.footer-column a:hover {
+    color: var(--gold-light);
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.13);
+    padding-top: 23px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    color: #aab6ae;
+    font-size: 10px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+    .process-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 82px;
+        left: 0;
+        right: 0;
+        background: var(--cream);
+        padding: 25px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+        border-bottom: 1px solid var(--line);
+        gap: 22px;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+}
+
+@media(max-width: 650px) {
+    .hero {
+        min-height: 350px;
+    }
+
+    .intro,
+    .info-section,
+    .tracking {
+        padding: 65px 0;
+    }
+
+    .process-grid,
+    .model-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .model-card,
+    .info-panel {
+        padding: 28px 23px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px 18px;
+    }
+
+    .footer-about {
+        grid-column: 1 / -1;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="announcement">
+    KOMEY KOVÉR — TIME. PRESENCE. LEGACY.
+</div>
+
+<header>
+    <div class="container nav">
+
+        <a href="index.html" class="logo">KOV<span>É</span>R</a>
+
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Open navigation"
+                aria-expanded="false">☰</button>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="collection.html">Collection</a>
+            <a href="about.html">Our Story</a>
+            <a href="tracking.html">Track Order</a>
+            <a href="contact.html">Contact</a>
+            <a href="collection.html" class="nav-cta">Discover KOVÉR</a>
+        </nav>
+
+    </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero">
+    <div class="hero-content">
+
+        <div class="eyebrow">THE KOVÉR DELIVERY EXPERIENCE</div>
+
+        <h1>Delivered With<br>Care. Made to Last.</h1>
+
+        <p>
+            From the moment your order is confirmed to the moment
+            your timepiece arrives, we aim to make every step
+            considered, transparent and secure.
+        </p>
+
+    </div>
+</section>
+
+<!-- INTRODUCTION -->
+
+<section class="intro">
+    <div class="container">
+
+        <div class="section-label">SHIPPING & DELIVERY</div>
+
+        <h2>Your KOVÉR Journey Starts Here.</h2>
+
+        <p>
+            Every KOVÉR order deserves careful attention.
+            Our delivery process is designed to keep customers
+            informed from order confirmation through dispatch
+            and final delivery.
+        </p>
+
+    </div>
+</section>
+
+<!-- PROCESS -->
+
+<section class="process-section">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="section-label">HOW IT WORKS</div>
+            <h2>From Order to Arrival.</h2>
+        </div>
+
+        <div class="process-grid">
+
+            <div class="process-card">
+                <div class="process-number">01</div>
+                <h3>Order Placed</h3>
+                <p>
+                    Your order is received and the submitted
+                    details are checked.
+                </p>
+            </div>
+
+            <div class="process-card">
+                <div class="process-number">02</div>
+                <h3>Order Processing</h3>
+                <p>
+                    Payment and order details are reviewed before
+                    the order is prepared for fulfilment.
+                </p>
+            </div>
+
+            <div class="process-card">
+                <div class="process-number">03</div>
+                <h3>Dispatch</h3>
+                <p>
+                    Your order is handed to the selected delivery
+                    partner when it is ready to ship.
+                </p>
+            </div>
+
+            <div class="process-card">
+                <div class="process-number">04</div>
+                <h3>Delivered</h3>
+                <p>
+                    Follow your shipment using the tracking
+                    information provided when available.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- DELIVERY MODEL -->
+
+<section class="delivery-model">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="section-label">OUR FULFILMENT APPROACH</div>
+            <h2>Care at Every Stage.</h2>
+        </div>
+
+        <div class="model-grid">
+
+            <div class="model-card">
+
+                <div class="model-tag">Fulfilment option</div>
+
+                <h3>Direct Delivery</h3>
+
+                <p>
+                    Depending on the product and fulfilment arrangement,
+                    an order may be dispatched directly from an approved
+                    manufacturing or fulfilment partner to the customer.
+                </p>
+
+                <p>
+                    This approach can reduce handling and shorten the
+                    fulfilment chain. Dispatch details and tracking
+                    information should be shared with the customer
+                    when available.
+                </p>
+
+            </div>
+
+            <div class="model-card">
+
+                <div class="model-tag">Fulfilment option</div>
+
+                <h3>KOVÉR-Managed Delivery</h3>
+
+                <p>
+                    Selected orders may first be received by KOVÉR
+                    for inspection, preparation and packaging before
+                    being dispatched to the customer.
+                </p>
+
+                <p>
+                    This approach provides an additional opportunity
+                    to review the product and presentation before
+                    it leaves for its final destination.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- SHIPPING DETAILS -->
+
+<section class="info-section">
+    <div class="container info-grid">
+
+        <div class="info-copy">
+
+            <div class="section-label">IMPORTANT INFORMATION</div>
+
+            <h2>What to Expect After Ordering.</h2>
+
+            <p>
+                Delivery arrangements may vary depending on product
+                availability, destination, courier service and the
+                fulfilment method used for your order.
+            </p>
+
+            <p>
+                We will provide relevant order and dispatch updates
+                through the contact details submitted at checkout.
+            </p>
+
+            <ul class="info-list">
+                <li>Keep your order reference available.</li>
+                <li>Make sure your delivery address is accurate.</li>
+                <li>Provide a reachable phone number and email address.</li>
+                <li>Check your tracking information when supplied.</li>
+                <li>Contact us promptly if your delivery details change.</li>
+            </ul>
+
+        </div>
+
+        <div class="info-panel">
+
+            <h3>Delivery Transparency.</h3>
+
+            <p>
+                We aim to communicate important fulfilment updates
+                clearly, including dispatch confirmation and
+                tracking information where available.
+            </p>
+
+            <p>
+                Delivery estimates, shipping fees and applicable
+                import charges should be confirmed during checkout
+                or before an order is finalised.
+            </p>
+
+            <p>
+                Need assistance? Visit our
+                <a href="contact.html">Contact page</a>
+                and include your order reference.
+            </p>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- INTERNATIONAL SHIPPING -->
+
+<section class="international">
+    <div class="container">
+
+        <div class="section-label">BEYOND BORDERS</div>
+
+        <h2>International Delivery.</h2>
+
+        <p>
+            International orders may be subject to destination-country
+            customs procedures, import duties, taxes, clearance fees
+            and additional delivery requirements. These charges and
+            requirements depend on the destination and are not
+            automatically included in the product price unless
+            expressly stated at checkout.
+        </p>
+
+    </div>
+</section>
+
+<!-- TRACKING -->
+
+<section class="tracking">
+    <div class="container">
+
+        <div class="section-label">YOUR ORDER, YOUR JOURNEY</div>
+
+        <h2>Track Your KOVÉR Order.</h2>
+
+        <p>
+            Once tracking information has been made available,
+            use your order reference and checkout email address
+            to check your order status.
+        </p>
+
+        <a href="tracking.html" class="green-btn">
+            Track My Order →
+        </a>
+
+    </div>
+</section>
+
+<!-- FAQ -->
+
+<section class="faq-section">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="section-label">DELIVERY SUPPORT</div>
+            <h2>Shipping Questions.</h2>
+        </div>
+
+        <div class="faq-list">
+
+            <details class="faq-item">
+                <summary>How long will my order take to arrive?</summary>
+                <p>
+                    Delivery times depend on product availability,
+                    fulfilment arrangements, destination and courier
+                    service. Any applicable delivery estimate should
+                    be communicated during checkout or order confirmation.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Will my order be shipped directly from the manufacturer?</summary>
+                <p>
+                    Depending on the product and fulfilment arrangement,
+                    orders may be dispatched directly from an approved
+                    fulfilment partner or processed through KOVÉR first.
+                    The applicable arrangement will be communicated
+                    where relevant.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Will I receive a tracking number?</summary>
+                <p>
+                    Tracking information will be provided when the
+                    selected delivery service makes it available.
+                    Some delivery services may offer limited tracking.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Can I change my delivery address?</summary>
+                <p>
+                    Contact KOVÉR as soon as possible if you need
+                    to change your delivery address. Changes may
+                    not be possible after an order has been dispatched.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Are customs duties included in international orders?</summary>
+                <p>
+                    Unless expressly stated at checkout, international
+                    customs duties, import taxes and clearance charges
+                    may be payable by the recipient.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>What should I do if my parcel arrives damaged?</summary>
+                <p>
+                    Contact KOVÉR promptly and provide your order
+                    reference, photographs of the packaging and
+                    photographs of the product. Please retain the
+                    original packaging while the matter is reviewed.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>What happens if my order is delayed?</summary>
+                <p>
+                    Contact our customer support team with your
+                    order reference. We will review the available
+                    fulfilment and tracking information and assist
+                    with the next steps.
+                </p>
+            </details>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact-cta">
+    <div class="container">
+
+        <div class="section-label">WE ARE HERE TO HELP</div>
+
+        <h2>Need Delivery Assistance?</h2>
+
+        <p>
+            Our team is available to help with shipping,
+            tracking and order-related enquiries.
+        </p>
+
+        <a href="contact.html" class="green-btn">
+            Contact KOVÉR →
+        </a>
+
+    </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div class="footer-about">
+                <div class="footer-logo">KOV<span>É</span>R</div>
+
+                <p>
+                    Komey KOVÉR is an independent watch house
+                    built around timeless design, individuality
+                    and lasting value.
+                </p>
+            </div>
+
+            <div class="footer-column">
+                <h4>Explore</h4>
+                <a href="index.html">Home</a>
+                <a href="collection.html">Collection</a>
+                <a href="about.html">Our Story</a>
+                <a href="product.html">K001 Timepiece</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>Customer Care</h4>
+                <a href="tracking.html">Track Order</a>
+                <a href="shipping.html">Shipping</a>
+                <a href="returns.html">Returns</a>
+                <a href="warranty.html">Warranty</a>
+                <a href="faq.html">FAQ</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>Connect</h4>
+                <a href="contact.html">Contact Us</a>
+                <a href="mailto:YOUR_EMAIL@example.com">Email KOVÉR</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms & Conditions</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <span>© <span id="year"></span> Komey KOVÉR. All Rights Reserved.</span>
+            <span>TIME. PRESENCE. LEGACY.</span>
+        </div>
+
+    </div>
+</footer>
+
+<script>
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+
+menuToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+
+    const isOpen = navLinks.classList.contains('open');
+
+    menuToggle.textContent = isOpen ? '✕' : '☰';
+    menuToggle.setAttribute('aria-expanded', isOpen);
+});
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.textContent = '☰';
+        menuToggle.setAttribute('aria-expanded', 'false');
+    });
+});
+
+document.getElementById('year').textContent =
+    new Date().getFullYear();
+</script>
+
+</body>
+</html>
