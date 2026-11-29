@@ -2,966 +2,1278 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f8f6f0">
-
-<title>Checkout | KOVÉR</title>
-<meta name="description" content="Secure checkout for KOVÉR timepieces.">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-
-<style>
-:root {
-  --ivory: #f8f6f0;
-  --white: #ffffff;
-  --ink: #171a17;
-  --muted: #777b72;
-  --green: #164b38;
-  --green-dark: #103729;
-  --gold: #b99a5b;
-  --line: #e8e4da;
-  --red: #a33d32;
-  --success: #26734d;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  background: var(--ivory);
-  color: var(--ink);
-  font-family: 'DM Sans', sans-serif;
-  line-height: 1.6;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button, input, select, textarea {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-}
-
-header {
-  height: 82px;
-  padding: 0 7%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: rgba(248,246,240,.96);
-  border-bottom: 1px solid var(--line);
-}
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-family: 'Playfair Display', serif;
-  font-size: 27px;
-  letter-spacing: 5px;
-  font-weight: 700;
-}
-
-.logo img {
-  width: 130px;
-  max-height: 45px;
-  object-fit: contain;
-}
-
-.header-link {
-  font-size: 12px;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: var(--green);
-  font-weight: 700;
-}
-
-.hero {
-  text-align: center;
-  padding: 62px 20px 38px;
-}
-
-.eyebrow {
-  color: var(--gold);
-  font-size: 11px;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  font-weight: 700;
-}
-
-.hero h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(36px, 5vw, 55px);
-  font-weight: 500;
-  margin: 12px 0;
-}
-
-.hero p {
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.checkout-layout {
-  max-width: 1120px;
-  margin: 0 auto 90px;
-  padding: 0 24px;
-  display: grid;
-  grid-template-columns: 1.15fr .85fr;
-  gap: 28px;
-  align-items: start;
-}
-
-.panel {
-  background: var(--white);
-  border: 1px solid var(--line);
-  padding: 32px;
-  margin-bottom: 22px;
-}
-
-.panel h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: 25px;
-  font-weight: 500;
-  margin-bottom: 8px;
-}
-
-.panel-intro {
-  color: var(--muted);
-  font-size: 13px;
-  margin-bottom: 25px;
-}
-
-.field-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 17px;
-}
-
-.field {
-  margin-bottom: 17px;
-}
-
-.field.full {
-  grid-column: 1 / -1;
-}
-
-.field label {
-  display: block;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  margin-bottom: 8px;
-}
-
-.field input,
-.field select,
-.field textarea {
-  width: 100%;
-  padding: 14px;
-  background: #fcfbf8;
-  border: 1px solid var(--line);
-  outline: none;
-  color: var(--ink);
-  font-size: 13px;
-  border-radius: 2px;
-}
-
-.field input:focus,
-.field select:focus,
-.field textarea:focus {
-  border-color: var(--green);
-}
-
-.field textarea {
-  min-height: 85px;
-  resize: vertical;
-}
-
-.payment-card {
-  border: 1px solid #d8e3d9;
-  background: #f6faf6;
-  padding: 22px;
-  margin-top: 22px;
-}
-
-.network-label {
-  display: inline-block;
-  background: #e4eee5;
-  color: var(--green);
-  font-size: 10px;
-  letter-spacing: 1.5px;
-  font-weight: 700;
-  padding: 7px 10px;
-  text-transform: uppercase;
-  margin-bottom: 15px;
-}
-
-.payment-card h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 21px;
-  font-weight: 500;
-  margin-bottom: 8px;
-}
-
-.payment-card p {
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.wallet-box {
-  background: white;
-  border: 1px solid var(--line);
-  padding: 13px;
-  margin: 16px 0;
-  overflow-wrap: anywhere;
-  font-size: 12px;
-  color: var(--green);
-  font-weight: 700;
-}
-
-.copy-btn {
-  background: var(--green);
-  border: none;
-  color: white;
-  padding: 11px 16px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
-.copy-btn:hover {
-  background: var(--green-dark);
-}
-
-.payment-amount {
-  margin-top: 20px;
-  padding-top: 18px;
-  border-top: 1px solid #d8e3d9;
-}
-
-.payment-amount span {
-  display: block;
-  color: var(--muted);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-.payment-amount strong {
-  display: block;
-  color: var(--green);
-  font-size: 29px;
-  margin-top: 4px;
-}
-
-.warning {
-  font-size: 11px !important;
-  color: #8c5c26 !important;
-  background: #fff8e9;
-  border: 1px solid #f0dfbd;
-  padding: 12px;
-  margin-top: 15px;
-}
-
-.order-panel {
-  position: sticky;
-  top: 20px;
-}
-
-.order-panel h2 {
-  margin-bottom: 22px;
-}
-
-.cart-item {
-  display: flex;
-  gap: 15px;
-  padding-bottom: 20px;
-  margin-bottom: 20px;
-  border-bottom: 1px solid var(--line);
-}
-
-.cart-item img {
-  width: 85px;
-  height: 100px;
-  object-fit: cover;
-  background: var(--ivory);
-}
-
-.cart-item-info {
-  flex: 1;
-}
-
-.cart-item-info h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 17px;
-  font-weight: 500;
-}
-
-.cart-item-info p {
-  color: var(--muted);
-  font-size: 12px;
-  margin-top: 4px;
-}
-
-.cart-item-price {
-  font-size: 13px;
-  font-weight: 700;
-  margin-top: 8px;
-}
-
-.summary-line {
-  display: flex;
-  justify-content: space-between;
-  gap: 15px;
-  font-size: 13px;
-  padding: 9px 0;
-  color: var(--muted);
-}
-
-.summary-line.total {
-  border-top: 1px solid var(--line);
-  margin-top: 12px;
-  padding-top: 18px;
-  color: var(--ink);
-  font-size: 16px;
-  font-weight: 700;
-}
-
-.summary-line.total strong {
-  color: var(--green);
-  font-size: 21px;
-}
-
-.checkout-button {
-  display: block;
-  width: 100%;
-  padding: 17px;
-  background: var(--green);
-  border: none;
-  color: white;
-  text-align: center;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin-top: 22px;
-}
-
-.checkout-button:hover {
-  background: var(--green-dark);
-}
-
-.checkout-button:disabled {
-  opacity: .45;
-  cursor: not-allowed;
-}
-
-.secure-note {
-  text-align: center;
-  color: var(--muted);
-  font-size: 11px;
-  margin-top: 15px;
-}
-
-.empty-cart {
-  text-align: center;
-  padding: 30px 10px;
-}
-
-.empty-cart p {
-  color: var(--muted);
-  font-size: 13px;
-  margin: 10px 0 20px;
-}
-
-.empty-cart a {
-  color: var(--green);
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-
-.status-message {
-  display: none;
-  padding: 15px;
-  margin-top: 18px;
-  font-size: 12px;
-  border: 1px solid var(--line);
-  overflow-wrap: anywhere;
-}
-
-.status-message.success {
-  display: block;
-  background: #eff8f1;
-  color: var(--success);
-  border-color: #cfe4d3;
-}
-
-.status-message.error {
-  display: block;
-  background: #fff1ef;
-  color: var(--red);
-  border-color: #ebceca;
-}
-
-footer {
-  background: #142b22;
-  color: #e9e6dc;
-  padding: 45px 7%;
-  text-align: center;
-}
-
-.footer-brand {
-  font-family: 'Playfair Display', serif;
-  font-size: 25px;
-  letter-spacing: 5px;
-  margin-bottom: 10px;
-}
-
-footer p {
-  font-size: 11px;
-  color: #b8c2b9;
-  letter-spacing: 1px;
-}
-
-footer .footer-links {
-  margin: 20px 0;
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 22px;
-  font-size: 11px;
-  text-transform: uppercase;
-}
-
-@media(max-width: 800px) {
-  .checkout-layout {
-    grid-template-columns: 1fr;
-    padding: 0 16px;
-  }
-
-  .order-panel {
-    position: static;
-  }
-
-  .panel {
-    padding: 23px;
-  }
-
-  .hero {
-    padding-top: 45px;
-  }
-}
-
-@media(max-width: 480px) {
-  header {
-    height: 70px;
-    padding: 0 18px;
-  }
-
-  .logo {
-    font-size: 21px;
-  }
-
-  .logo img {
-    width: 105px;
-  }
-
-  .field-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .field.full {
-    grid-column: auto;
-  }
-
-  .header-link {
-    font-size: 10px;
-  }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071A15">
+  <title>Secure Checkout | Komey KOVÉR</title>
+  <meta name="description" content="Complete your Komey KOVÉR watch order.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --green: #071A15;
+      --green-light: #102B22;
+      --gold: #C8A96B;
+      --ivory: #F4F0E7;
+      --muted: #9B9B91;
+      --white: #FFFFFF;
+      --border: rgba(200,169,107,.23);
+      --danger: #E58B82;
+      --success: #A9D5B5;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--green);
+      color: var(--ivory);
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+    }
+
+    button { cursor: pointer; }
+
+    .announcement {
+      background: #04110D;
+      color: var(--gold);
+      text-align: center;
+      padding: 9px 15px;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 20px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 23px;
+      letter-spacing: 3px;
+      color: var(--ivory);
+    }
+
+    .brand span { color: var(--gold); }
+
+    .header-links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      font-size: 11px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .header-links a:hover { color: var(--gold); }
+
+    .secure-label {
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .page {
+      width: min(1180px, 90%);
+      margin: 0 auto;
+      padding: 65px 0 90px;
+    }
+
+    .intro {
+      margin-bottom: 42px;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 10px;
+      margin-bottom: 13px;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 500;
+    }
+
+    h1 {
+      font-size: clamp(38px, 5vw, 58px);
+      line-height: 1.1;
+      margin: 0 0 14px;
+    }
+
+    .intro p {
+      color: var(--muted);
+      max-width: 650px;
+      font-size: 14px;
+      margin: 0;
+    }
+
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(310px, .75fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .panel {
+      background: rgba(255,255,255,.025);
+      border: 1px solid var(--border);
+      padding: 30px;
+      margin-bottom: 22px;
+    }
+
+    .panel h2 {
+      font-size: 24px;
+      margin: 0 0 7px;
+    }
+
+    .panel-subtitle {
+      color: var(--muted);
+      font-size: 12px;
+      margin: 0 0 25px;
+    }
+
+    .section-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 27px;
+      height: 27px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      color: var(--gold);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      margin-right: 9px;
+      vertical-align: 3px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 17px;
+    }
+
+    .field { margin-bottom: 17px; }
+
+    .field.full { grid-column: 1 / -1; }
+
+    label {
+      display: block;
+      color: #D8D2C5;
+      font-size: 11px;
+      letter-spacing: .5px;
+      margin-bottom: 8px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 14px 13px;
+      background: #0B211A;
+      border: 1px solid rgba(200,169,107,.2);
+      color: var(--ivory);
+      outline: none;
+      border-radius: 0;
+      font-size: 13px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--gold);
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: #77796F;
+    }
+
+    select option {
+      background: var(--green);
+      color: var(--ivory);
+    }
+
+    .payment-card {
+      border: 1px solid var(--gold);
+      background: rgba(200,169,107,.055);
+      padding: 22px;
+    }
+
+    .payment-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin-bottom: 18px;
+    }
+
+    .payment-heading strong {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .network-pill {
+      color: var(--gold);
+      border: 1px solid var(--border);
+      padding: 5px 9px;
+      font-size: 9px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .payment-copy {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 0 17px;
+    }
+
+    .amount-box {
+      background: #04110D;
+      padding: 17px;
+      margin-bottom: 16px;
+    }
+
+    .amount-box small {
+      color: var(--muted);
+      display: block;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .amount-value {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold);
+      font-size: 31px;
+      overflow-wrap: anywhere;
+    }
+
+    .wallet-label {
+      display: block;
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 7px;
+    }
+
+    .wallet-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .wallet-address {
+      flex: 1;
+      min-width: 0;
+      padding: 12px;
+      background: #04110D;
+      border: 1px solid var(--border);
+      color: var(--ivory);
+      font-size: 10px;
+      overflow-wrap: anywhere;
+      line-height: 1.5;
+    }
+
+    .copy-button {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 0 13px;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .copy-button:hover {
+      background: var(--gold);
+      color: var(--green);
+    }
+
+    .payment-steps {
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 11px;
+      margin: 18px 0 0;
+    }
+
+    .payment-steps li { margin-bottom: 8px; }
+
+    .warning {
+      border-left: 2px solid var(--gold);
+      padding: 12px 14px;
+      margin-top: 17px;
+      background: rgba(200,169,107,.06);
+      color: #D8D2C5;
+      font-size: 11px;
+    }
+
+    .order-card {
+      position: sticky;
+      top: 20px;
+    }
+
+    .product-line {
+      display: flex;
+      gap: 17px;
+      align-items: center;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .product-image {
+      width: 105px;
+      height: 115px;
+      object-fit: cover;
+      background: #0B211A;
+      border: 1px solid var(--border);
+    }
+
+    .product-info { flex: 1; min-width: 0; }
+
+    .product-info h3 {
+      font-size: 19px;
+      margin: 0 0 5px;
+    }
+
+    .product-info p {
+      color: var(--muted);
+      font-size: 11px;
+      margin: 3px 0;
+    }
+
+    .product-price {
+      color: var(--gold);
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      font-size: 12px;
+      color: var(--muted);
+      margin: 13px 0;
+    }
+
+    .summary-row strong {
+      color: var(--ivory);
+      font-weight: 500;
+      text-align: right;
+    }
+
+    .summary-row.discount strong { color: var(--success); }
+
+    .summary-divider {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 19px 0;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin: 18px 0 8px;
+    }
+
+    .total-row span {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .total-row strong {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold);
+      font-size: 28px;
+      font-weight: 500;
+    }
+
+    .total-note {
+      color: var(--muted);
+      font-size: 10px;
+      margin: 0;
+    }
+
+    .referral-note {
+      border: 1px solid rgba(169,213,181,.25);
+      background: rgba(169,213,181,.045);
+      color: var(--success);
+      padding: 12px;
+      margin-top: 19px;
+      font-size: 11px;
+    }
+
+    .no-referral {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 18px;
+    }
+
+    .terms-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 11px;
+      margin: 20px 0;
+    }
+
+    .terms-check input {
+      width: 15px;
+      height: 15px;
+      margin-top: 2px;
+      accent-color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .terms-check a {
+      color: var(--gold);
+      text-decoration: underline;
+    }
+
+    .submit-button {
+      display: block;
+      width: 100%;
+      background: var(--gold);
+      color: #071A15;
+      border: 1px solid var(--gold);
+      padding: 17px 20px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: .25s;
+    }
+
+    .submit-button:hover {
+      background: transparent;
+      color: var(--gold);
+    }
+
+    .submit-button:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+    }
+
+    .form-message {
+      display: none;
+      padding: 13px;
+      margin-top: 15px;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .form-message.error {
+      display: block;
+      color: var(--danger);
+      border: 1px solid rgba(229,139,130,.3);
+      background: rgba(229,139,130,.06);
+    }
+
+    .form-message.success {
+      display: block;
+      color: var(--success);
+      border: 1px solid rgba(169,213,181,.3);
+      background: rgba(169,213,181,.06);
+    }
+
+    .confirmation {
+      display: none;
+      border: 1px solid var(--gold);
+      background: rgba(200,169,107,.06);
+      padding: 30px;
+      margin-top: 25px;
+    }
+
+    .confirmation h2 {
+      color: var(--gold);
+      font-size: 29px;
+      margin: 0 0 10px;
+    }
+
+    .confirmation p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .confirmation .order-number {
+      color: var(--ivory);
+      font-size: 17px;
+      letter-spacing: 1px;
+      overflow-wrap: anywhere;
+    }
+
+    .confirmation a {
+      display: inline-block;
+      color: var(--gold);
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 4px;
+      margin-top: 12px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .back-link:hover { color: var(--gold); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a:hover { color: var(--gold); }
+
+    @media (max-width: 850px) {
+      .checkout-grid { grid-template-columns: 1fr; }
+      .order-card { position: static; }
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 17px 5%; }
+      .header-links { gap: 12px; font-size: 9px; }
+      .brand { font-size: 19px; }
+      .page { width: 92%; padding: 43px 0 65px; }
+      .panel { padding: 21px 17px; }
+      .form-grid { grid-template-columns: 1fr; gap: 0; }
+      .field.full { grid-column: auto; }
+      .product-image { width: 85px; height: 100px; }
+      .product-info h3 { font-size: 17px; }
+      .secure-label { display: none; }
+      footer { padding: 25px 5%; }
+    }
+  </style>
 </head>
 
 <body>
 
-<header>
-  <a href="index.html" class="logo">
-    <img src="assets/kover-logo.png" alt="KOVÉR" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
-    <span style="display:none">KOVÉR</span>
-  </a>
-  <a href="collection.html" class="header-link">Continue Shopping</a>
-</header>
+  <div class="announcement">
+    Beyond Time. Rooted in Legacy.
+  </div>
 
-<section class="hero">
-  <div class="eyebrow">KOVÉR PRIVATE CLIENT EXPERIENCE</div>
-  <h1>Complete Your Order</h1>
-  <p>One considered purchase. A legacy beyond time.</p>
-</section>
+  <header>
+    <a class="brand" href="index.html">KOMEY <span>KOVÉR</span></a>
 
-<main class="checkout-layout">
+    <nav class="header-links">
+      <a href="collection.html">Collection</a>
+      <a href="contact.html">Contact</a>
+    </nav>
 
-  <div class="checkout-left">
+    <div class="secure-label">Private Client Checkout</div>
+  </header>
 
-    <section class="panel">
-      <h2>Delivery Details</h2>
-      <p class="panel-intro">Tell us where your KOVÉR order should be delivered.</p>
+  <main class="page">
 
-      <form id="checkoutForm">
-        <div class="field-grid">
+    <div class="intro">
+      <div class="eyebrow">The final step</div>
+      <h1>Complete Your Order.</h1>
+      <p>
+        Your selected timepiece is almost yours. Please provide your delivery
+        details and follow the payment instructions below.
+      </p>
+    </div>
 
-          <div class="field">
-            <label for="firstName">First Name</label>
-            <input id="firstName" name="firstName" required autocomplete="given-name">
-          </div>
+    <div class="checkout-grid">
 
-          <div class="field">
-            <label for="lastName">Last Name</label>
-            <input id="lastName" name="lastName" required autocomplete="family-name">
-          </div>
+      <!-- LEFT: CUSTOMER DETAILS AND PAYMENT -->
+      <div>
 
-          <div class="field full">
-            <label for="email">Email Address</label>
-            <input id="email" name="email" type="email" required autocomplete="email">
-          </div>
+        <form id="checkoutForm">
 
-          <div class="field full">
-            <label for="phone">Phone Number</label>
-            <input id="phone" name="phone" type="tel" required autocomplete="tel">
-          </div>
+          <section class="panel">
+            <h2><span class="section-number">01</span>Delivery Details</h2>
+            <p class="panel-subtitle">
+              Enter the details of the person receiving the order.
+            </p>
 
-          <div class="field full">
-            <label for="country">Country</label>
-            <input id="country" name="country" required autocomplete="country-name">
-          </div>
+            <div class="form-grid">
 
-          <div class="field full">
-            <label for="address">Street Address</label>
-            <input id="address" name="address" required autocomplete="street-address">
-          </div>
+              <div class="field">
+                <label for="firstName">First name *</label>
+                <input id="firstName" name="firstName" type="text"
+                  placeholder="First name" autocomplete="given-name" required>
+              </div>
 
-          <div class="field">
-            <label for="city">City</label>
-            <input id="city" name="city" required autocomplete="address-level2">
-          </div>
+              <div class="field">
+                <label for="lastName">Last name *</label>
+                <input id="lastName" name="lastName" type="text"
+                  placeholder="Last name" autocomplete="family-name" required>
+              </div>
 
-          <div class="field">
-            <label for="postalCode">Postal Code</label>
-            <input id="postalCode" name="postalCode" required autocomplete="postal-code">
-          </div>
+              <div class="field">
+                <label for="email">Email address *</label>
+                <input id="email" name="email" type="email"
+                  placeholder="you@example.com" autocomplete="email" required>
+              </div>
 
-          <div class="field full">
-            <label for="notes">Delivery Notes (Optional)</label>
-            <textarea id="notes" name="notes" placeholder="Any special delivery instructions?"></textarea>
-          </div>
+              <div class="field">
+                <label for="phone">Phone / WhatsApp *</label>
+                <input id="phone" name="phone" type="tel"
+                  placeholder="+27 ..." autocomplete="tel" required>
+              </div>
 
-        </div>
+              <div class="field full">
+                <label for="country">Country *</label>
+                <input id="country" name="country" type="text"
+                  placeholder="Country of delivery" autocomplete="country-name" required>
+              </div>
 
-        <div class="payment-card">
-          <span class="network-label">USDC · BASE NETWORK</span>
-          <h3>Pay with USDC</h3>
-          <p>Send the exact amount shown below to the KOVÉR receiving wallet using the Base network.</p>
+              <div class="field full">
+                <label for="address">Street address *</label>
+                <input id="address" name="address" type="text"
+                  placeholder="House number and street name"
+                  autocomplete="street-address" required>
+              </div>
 
-          <div class="wallet-box" id="walletAddress">
-            0x8b319f4b0e1ce05c307b6b09c76236129166b051
-          </div>
+              <div class="field">
+                <label for="city">City / Town *</label>
+                <input id="city" name="city" type="text"
+                  placeholder="City or town" autocomplete="address-level2" required>
+              </div>
 
-          <button type="button" class="copy-btn" id="copyWallet">
-            Copy Wallet Address
-          </button>
+              <div class="field">
+                <label for="region">State / Province / Region</label>
+                <input id="region" name="region" type="text"
+                  placeholder="Province or region" autocomplete="address-level1">
+              </div>
 
-          <div class="payment-amount">
-            <span>Exact amount to send</span>
-            <strong id="paymentAmount">USDC 0.00</strong>
-          </div>
+              <div class="field">
+                <label for="postalCode">Postal / ZIP code</label>
+                <input id="postalCode" name="postalCode" type="text"
+                  placeholder="Postal code" autocomplete="postal-code">
+              </div>
 
-          <p class="warning">
-            Important: Send USDC on Base only. Do not send ETH, USDT, or USDC on another network. A transfer on the wrong network may not be recoverable. Check the wallet address carefully before sending.
+              <div class="field">
+                <label for="deliveryNotes">Delivery instructions</label>
+                <input id="deliveryNotes" name="deliveryNotes" type="text"
+                  placeholder="Optional">
+              </div>
+
+            </div>
+          </section>
+
+          <section class="panel">
+            <h2><span class="section-number">02</span>Payment</h2>
+            <p class="panel-subtitle">
+              Cryptocurrency payment instructions for your KOVÉR order.
+            </p>
+
+            <div class="payment-card">
+
+              <div class="payment-heading">
+                <strong>USD Coin (USDC)</strong>
+                <span class="network-pill">Base Network</span>
+              </div>
+
+              <p class="payment-copy">
+                Send the exact USDC amount displayed below using the Base
+                network. Do not send USDC over another network.
+              </p>
+
+              <div class="amount-box">
+                <small>Amount to send</small>
+                <div class="amount-value" id="paymentAmount">$0.00 USDC</div>
+              </div>
+
+              <span class="wallet-label">KOVÉR receiving wallet</span>
+
+              <div class="wallet-row">
+                <div class="wallet-address" id="walletAddress">
+                  0x8b319f4b0e1ce05c307b6b09c76236129166b051
+                </div>
+                <button class="copy-button" type="button" id="copyWallet">
+                  Copy
+                </button>
+              </div>
+
+              <ol class="payment-steps">
+                <li>Open your crypto wallet or exchange that supports USDC on Base.</li>
+                <li>Choose USDC and select the Base network.</li>
+                <li>Send the exact amount shown above to the KOVÉR wallet.</li>
+                <li>Copy your transaction hash and enter it below.</li>
+              </ol>
+
+              <div class="warning">
+                <strong>Important:</strong> Only send USDC on Base to this address.
+                Blockchain transfers are generally irreversible. Check the
+                network and receiving address carefully before sending.
+              </div>
+
+            </div>
+
+            <div class="field" style="margin-top:22px;">
+              <label for="txHash">USDC transaction hash *</label>
+              <input id="txHash" name="txHash" type="text"
+                placeholder="Paste your Base transaction hash (0x...)"
+                autocomplete="off" required>
+            </div>
+
+            <div class="field">
+              <label for="senderWallet">Your sending wallet address</label>
+              <input id="senderWallet" name="senderWallet" type="text"
+                placeholder="Wallet address used to send payment (optional)">
+            </div>
+
+            <p class="payment-copy">
+              Your transaction details will be recorded with your order for
+              manual review. Entering a transaction hash does not mean payment
+              has been verified.
+            </p>
+          </section>
+
+          <section class="panel">
+            <h2><span class="section-number">03</span>Confirm Your Order</h2>
+            <p class="panel-subtitle">
+              Review the order summary before submitting your payment details.
+            </p>
+
+            <label class="terms-check">
+              <input type="checkbox" id="acceptTerms" required>
+              <span>
+                I confirm that my delivery details are correct. I have read
+                and agree to the
+                <a href="terms.html" target="_blank">Terms & Conditions</a>,
+                <a href="privacy.html" target="_blank">Privacy Policy</a>,
+                and
+                <a href="shipping.html" target="_blank">Shipping Policy</a>.
+              </span>
+            </label>
+
+            <button type="submit" class="submit-button" id="submitOrder">
+              Submit Order & Payment Details
+            </button>
+
+            <div id="formMessage" class="form-message" role="status"></div>
+          </section>
+
+        </form>
+
+        <div class="confirmation" id="confirmation">
+          <h2>Order Details Received.</h2>
+          <p>
+            Your order information and transaction reference have been saved
+            in this browser. Your payment has NOT yet been verified.
           </p>
-        </div>
-
-        <div class="field" style="margin-top:24px">
-          <label for="txHash">Blockchain Transaction Hash</label>
-          <input
-            id="txHash"
-            name="txHash"
-            type="text"
-            placeholder="Paste your Base transaction hash here"
-            required
-            autocomplete="off"
-          >
-          <p style="font-size:11px;color:#777b72;margin-top:7px">
-            After sending your USDC, copy the transaction hash from your wallet and paste it here.
+          <p>Order reference:</p>
+          <div class="order-number" id="confirmationOrderNumber"></div>
+          <p>
+            Your order remains pending until the USDC transaction is checked
+            and confirmed by KOVÉR.
           </p>
+          <a href="tracking.html">View Order Tracking</a>
         </div>
 
-        <label style="display:flex;gap:10px;align-items:flex-start;font-size:12px;color:#777b72;margin-top:15px">
-          <input type="checkbox" id="confirmPayment" required style="margin-top:4px">
-          <span>I confirm that I have sent the displayed USDC amount on the Base network to the wallet address above.</span>
-        </label>
+        <a class="back-link" href="buy.html">← Return to your order</a>
 
-        <div id="formMessage" class="status-message"></div>
+      </div>
 
-        <button type="submit" class="checkout-button" id="placeOrder">
-          Submit Order for Verification
-        </button>
+      <!-- RIGHT: ORDER SUMMARY -->
+      <aside class="panel order-card">
 
-        <p class="secure-note">
-          Orders remain pending until the payment is independently verified.
+        <div class="eyebrow">Your selection</div>
+        <h2>Order Summary</h2>
+        <p class="panel-subtitle">A considered choice. A lasting legacy.</p>
+
+        <div class="product-line">
+          <img class="product-image" id="productImage"
+            src="assets/k001.jpeg" alt="Komey KOVÉR timepiece">
+
+          <div class="product-info">
+            <h3 id="productName">K001 Prestige</h3>
+            <p id="productFinish">Finish: Rose Gold / Black</p>
+            <p id="productQuantity">Quantity: 1</p>
+            <div class="product-price" id="productUnitPrice">$999.00</div>
+          </div>
+        </div>
+
+        <div class="summary-row">
+          <span>Product subtotal</span>
+          <strong id="subtotal">$999.00</strong>
+        </div>
+
+        <div class="summary-row discount" id="discountRow" style="display:none;">
+          <span>Campus Money discount (5%)</span>
+          <strong id="discountAmount">−$0.00</strong>
+        </div>
+
+        <div class="summary-row" id="referralCodeRow" style="display:none;">
+          <span>Referral code</span>
+          <strong id="referralCodeDisplay"></strong>
+        </div>
+
+        <div class="summary-row">
+          <span>Shipping</span>
+          <strong>To be confirmed</strong>
+        </div>
+
+        <hr class="summary-divider">
+
+        <div class="total-row">
+          <span>Order total</span>
+          <strong id="orderTotal">$999.00</strong>
+        </div>
+
+        <p class="total-note">
+          Shipping charges, duties or taxes, where applicable, will need to
+          be confirmed separately before fulfilment.
         </p>
-      </form>
-    </section>
 
-  </div>
-
-  <aside class="panel order-panel">
-    <h2>Your Order</h2>
-
-    <div id="cartItems"></div>
-
-    <div id="orderTotals" style="display:none">
-      <div class="summary-line">
-        <span>Subtotal</span>
-        <strong id="subtotal">$0.00</strong>
-      </div>
-
-      <div class="summary-line">
-        <span>Shipping</span>
-        <strong>Calculated separately</strong>
-      </div>
-
-      <div class="summary-line">
-        <span>Payment Network</span>
-        <strong>Base</strong>
-      </div>
-
-      <div class="summary-line total">
-        <span>Total</span>
-        <strong id="total">$0.00</strong>
-      </div>
-
-      <p class="secure-note">
-        The checkout amount is denominated in USD and requested in USDC at a 1:1 amount. Any shipping charges or taxes must be confirmed before payment.
-      </p>
-    </div>
-
-    <div id="emptyCart" class="empty-cart" style="display:none">
-      <h3>Your bag is empty</h3>
-      <p>Discover the KOVÉR collection and find your timepiece.</p>
-      <a href="collection.html">Explore Collection →</a>
-    </div>
-  </aside>
-
-</main>
-
-<footer>
-  <div class="footer-brand">KOVÉR</div>
-  <p>BEYOND TIME. ROOTED IN LEGACY.</p>
-
-  <div class="footer-links">
-    <a href="index.html">Home</a>
-    <a href="collection.html">Collection</a>
-    <a href="contact.html">Contact</a>
-    <a href="shipping.html">Shipping</a>
-    <a href="privacy.html">Privacy</a>
-  </div>
-
-  <p>© <span id="year"></span> KOVÉR. All rights reserved.</p>
-</footer>
-
-<script>
-/* ==========================================
-   KOVÉR CHECKOUT CONFIGURATION
-========================================== */
-
-const KOVER_WALLET = "0x8b319f4b0e1ce05c307b6b09c76236129166b051";
-const PAYMENT_NETWORK = "Base";
-const PAYMENT_CURRENCY = "USDC";
-
-const CART_KEY = "kover_cart";
-const ORDERS_KEY = "kover_orders";
-
-/* ==========================================
-   CART
-========================================== */
-
-function getCart() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
-
-    if (Array.isArray(saved)) return saved;
-    if (saved && typeof saved === "object") return [saved];
-
-    return [];
-  } catch (error) {
-    return [];
-  }
-}
-
-const cart = getCart();
-
-function money(value) {
-  return "$" + Number(value).toLocaleString("en-US", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2
-  });
-}
-
-function getItemPrice(item) {
-  return Number(item.price || 0);
-}
-
-function getItemQuantity(item) {
-  return Math.max(1, Number(item.quantity || 1));
-}
-
-function calculateTotal() {
-  return cart.reduce((sum, item) => {
-    return sum + getItemPrice(item) * getItemQuantity(item);
-  }, 0);
-}
-
-function renderCart() {
-  const container = document.getElementById("cartItems");
-  const totals = document.getElementById("orderTotals");
-  const empty = document.getElementById("emptyCart");
-  const button = document.getElementById("placeOrder");
-
-  if (!cart.length) {
-    container.innerHTML = "";
-    totals.style.display = "none";
-    empty.style.display = "block";
-    button.disabled = true;
-    return;
-  }
-
-  empty.style.display = "none";
-  totals.style.display = "block";
-
-  let html = "";
-
-  cart.forEach(item => {
-    const quantity = getItemQuantity(item);
-    const price = getItemPrice(item);
-    const image = item.image || "assets/k001.jpg";
-    const finish = item.finish || "Signature Finish";
-
-    html += `
-      <div class="cart-item">
-        <img src="${escapeHTML(image)}" alt="${escapeHTML(item.name || "KOVÉR timepiece")}"
-          onerror="this.style.display='none'">
-        <div class="cart-item-info">
-          <h3>${escapeHTML(item.name || "KOVÉR Timepiece")}</h3>
-          <p>${escapeHTML(finish)} · Qty ${quantity}</p>
-          <div class="cart-item-price">${money(price * quantity)}</div>
+        <div class="referral-note" id="referralNote" style="display:none;">
+          Your Campus Money referral discount is displayed as an estimate
+          and remains subject to code verification.
         </div>
-      </div>
-    `;
-  });
 
-  container.innerHTML = html;
+        <div class="no-referral" id="noReferralNote" style="display:none;">
+          No Campus Money referral code was included with this order.
+        </div>
 
-  const total = calculateTotal();
+      </aside>
 
-  document.getElementById("subtotal").textContent = money(total);
-  document.getElementById("total").textContent = money(total);
-  document.getElementById("paymentAmount").textContent =
-    "USDC " + total.toFixed(2);
-
-  const hasUnsetPrice = cart.some(item => getItemPrice(item) <= 0);
-
-  if (hasUnsetPrice || total <= 0) {
-    button.disabled = true;
-    button.textContent = "Product Price Not Set";
-    showMessage(
-      "A product in your cart does not have a selling price configured yet. Update the product price in product.html before accepting orders.",
-      "error"
-    );
-  } else {
-    button.disabled = false;
-    button.textContent = "Submit Order for Verification";
-  }
-}
-
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, character => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#039;"
-  })[character]);
-}
-
-/* ==========================================
-   WALLET COPY
-========================================== */
-
-document.getElementById("copyWallet").addEventListener("click", async () => {
-  try {
-    await navigator.clipboard.writeText(KOVER_WALLET);
-    document.getElementById("copyWallet").textContent = "Address Copied";
-  } catch (error) {
-    const temporary = document.createElement("textarea");
-    temporary.value = KOVER_WALLET;
-    document.body.appendChild(temporary);
-    temporary.select();
-    document.execCommand("copy");
-    temporary.remove();
-    document.getElementById("copyWallet").textContent = "Address Copied";
-  }
-});
-
-/* ==========================================
-   STATUS MESSAGES
-========================================== */
-
-function showMessage(message, type) {
-  const box = document.getElementById("formMessage");
-  box.className = "status-message " + type;
-  box.textContent = message;
-}
-
-/* ==========================================
-   ORDER SUBMISSION
-   This saves a PENDING order locally.
-   It does not verify blockchain payment.
-========================================== */
-
-document.getElementById("checkoutForm").addEventListener("submit", function(event) {
-  event.preventDefault();
-
-  if (!cart.length) {
-    showMessage("Your cart is empty.", "error");
-    return;
-  }
-
-  const total = calculateTotal();
-
-  if (total <= 0 || cart.some(item => getItemPrice(item) <= 0)) {
-    showMessage("Please configure a valid product price before checkout.", "error");
-    return;
-  }
-
-  const form = event.target;
-
-  if (!form.reportValidity()) return;
-
-  const txHash = document.getElementById("txHash").value.trim();
-
-  if (!/^0x[a-fA-F0-9]{64}$/.test(txHash)) {
-    showMessage("Please enter a valid 66-character blockchain transaction hash.", "error");
-    return;
-  }
-
-  if (!document.getElementById("confirmPayment").checked) {
-    showMessage("Please confirm that you have sent your payment.", "error");
-    return;
-  }
-
-  const order = {
-    orderId: "KVR-" + Date.now(),
-    createdAt: new Date().toISOString(),
-
-    customer: {
-      firstName: form.firstName.value.trim(),
-      lastName: form.lastName.value.trim(),
-      email: form.email.value.trim(),
-      phone: form.phone.value.trim(),
-      country: form.country.value.trim(),
-      address: form.address.value.trim(),
-      city: form.city.value.trim(),
-      postalCode: form.postalCode.value.trim(),
-      notes: form.notes.value.trim()
-    },
-
-    items: cart.map(item => ({
-      id: item.id || "",
-      name: item.name || "KOVÉR Timepiece",
-      price: getItemPrice(item),
-      quantity: getItemQuantity(item),
-      finish: item.finish || "",
-      image: item.image || ""
-    })),
-
-    totalUSD: total,
-    paymentAmountUSDC: total.toFixed(2),
-    paymentCurrency: PAYMENT_CURRENCY,
-    paymentNetwork: PAYMENT_NETWORK,
-    receivingWallet: KOVER_WALLET,
-    transactionHash: txHash,
-
-    paymentStatus: "pending_verification",
-    orderStatus: "awaiting_payment_verification"
-  };
-
-  let orders = [];
-
-  try {
-    orders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
-    if (!Array.isArray(orders)) orders = [];
-  } catch (error) {
-    orders = [];
-  }
-
-  orders.push(order);
-
-  try {
-    localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
-  } catch (error) {
-    showMessage("We could not save your order in this browser. Please contact KOVÉR before submitting again.", "error");
-    return;
-  }
-
-  localStorage.removeItem(CART_KEY);
-
-  document.getElementById("cartItems").innerHTML = `
-    <div style="padding:20px;background:#eff8f1;border:1px solid #cfe4d3">
-      <h3 style="color:#26734d;font-family:'Playfair Display',serif;font-size:22px">
-        Order Submitted
-      </h3>
-      <p style="font-size:13px;margin-top:10px">
-        Your order reference is:
-      </p>
-      <strong style="font-size:18px">${escapeHTML(order.orderId)}</strong>
-      <p style="font-size:12px;margin-top:12px">
-        Your payment is awaiting independent verification. Keep your transaction hash for your records.
-      </p>
     </div>
-  `;
+  </main>
 
-  document.getElementById("orderTotals").style.display = "none";
-  document.getElementById("emptyCart").style.display = "none";
-  document.getElementById("checkoutForm").style.display = "none";
+  <footer>
+    <div>© <span id="year"></span> Komey KOVÉR. All rights reserved.</div>
+    <div class="footer-links">
+      <a href="about.html">Our Story</a>
+      <a href="faq.html">FAQ</a>
+      <a href="shipping.html">Shipping</a>
+      <a href="returns.html">Returns</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </footer>
 
-  showMessage(
-    "Your order has been saved in this browser as pending verification. This page has not verified your blockchain transaction. KOVÉR must verify the payment before confirming fulfilment.",
-    "success"
-  );
+  <script>
+    /* =========================================================
+       KOMEY KOVÉR CHECKOUT
+       Frontend prototype - local browser storage only.
 
-  window.scrollTo({ top: 0, behavior: "smooth" });
-});
+       Production requirements:
+       - Server-side order creation
+       - Server-side referral code validation
+       - Secure USDC payment verification on Base
+       - Persistent database and order management
+       - Verified affiliate commission processing
+    ========================================================= */
 
-/* ==========================================
-   INITIALISE
-========================================== */
+    const RECEIVING_WALLET =
+      "0x8b319f4b0e1ce05c307b6b09c76236129166b051";
 
-document.getElementById("year").textContent = new Date().getFullYear();
+    const BASESCAN_TX_URL = "https://basescan.org/tx/";
 
-renderCart();
-</script>
+    const PRODUCTS = {
+      "k001": {
+        id: "k001",
+        name: "K001 Prestige",
+        price: 999,
+        image: "assets/k001.jpeg",
+        finish: "Rose Gold / Black"
+      },
+      "a001": {
+        id: "a001",
+        name: "A001 The Heritage",
+        price: 299,
+        image: "assets/a001.jpeg",
+        finish: "As Presented"
+      },
+      "r001": {
+        id: "r001",
+        name: "R001 Prestige",
+        price: 599,
+        image: "assets/r001.jpeg",
+        finish: "As Presented"
+      },
+      "k001-mate": {
+        id: "k001-mate",
+        name: "K001 Mate",
+        price: null,
+        image: "assets/k001-mate.jpeg",
+        finish: "As Presented"
+      }
+    };
+
+    const money = (amount) =>
+      new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD"
+      }).format(amount);
+
+    function readCart() {
+      try {
+        const stored = localStorage.getItem("kover_cart");
+        return stored ? JSON.parse(stored) : null;
+      } catch (error) {
+        return null;
+      }
+    }
+
+    const cart = readCart();
+
+    const form = document.getElementById("checkoutForm");
+    const formMessage = document.getElementById("formMessage");
+    const submitButton = document.getElementById("submitOrder");
+
+    let orderCalculation = null;
+
+    function showMessage(message, type) {
+      formMessage.className = "form-message " + type;
+      formMessage.textContent = message;
+    }
+
+    function calculateOrder(item) {
+      const product = PRODUCTS[item.id];
+
+      if (!product || product.price === null) {
+        return null;
+      }
+
+      const quantity = Math.max(
+        1,
+        Math.min(10, Number(item.quantity) || 1)
+      );
+
+      const unitPrice = Number(
+        item.originalPrice ?? item.price ?? product.price
+      );
+
+      if (!Number.isFinite(unitPrice) || unitPrice <= 0) {
+        return null;
+      }
+
+      const subtotal = unitPrice * quantity;
+
+      /*
+        The 5% discount is a frontend estimate.
+        A production server must validate the referral code and
+        calculate the actual discount before accepting payment.
+      */
+      const referralCode = String(item.referralCode || "")
+        .trim()
+        .toUpperCase();
+
+      const discountRate = referralCode ? 0.05 : 0;
+      const discount = Math.round(subtotal * discountRate * 100) / 100;
+      const total = Math.max(0, subtotal - discount);
+
+      return {
+        product,
+        quantity,
+        unitPrice,
+        subtotal,
+        referralCode,
+        discountRate,
+        discount,
+        total
+      };
+    }
+
+    function renderOrder() {
+      if (!cart || !cart.id) {
+        document.querySelector(".checkout-grid").innerHTML = `
+          <section class="panel" style="grid-column:1/-1;text-align:center;padding:55px 25px;">
+            <div class="eyebrow">Your selection</div>
+            <h2>No watch selected yet.</h2>
+            <p class="panel-subtitle">
+              Choose a KOVÉR timepiece before proceeding to checkout.
+            </p>
+            <a href="collection.html" class="submit-button"
+              style="max-width:280px;margin:25px auto 0;">
+              Explore the Collection
+            </a>
+          </section>
+        `;
+        return;
+      }
+
+      orderCalculation = calculateOrder(cart);
+
+      if (!orderCalculation) {
+        document.querySelector(".checkout-grid").innerHTML = `
+          <section class="panel" style="grid-column:1/-1;text-align:center;padding:55px 25px;">
+            <div class="eyebrow">Order enquiry</div>
+            <h2>This timepiece requires an enquiry.</h2>
+            <p class="panel-subtitle">
+              Please contact KOVÉR for pricing and availability before placing an order.
+            </p>
+            <a href="contact.html" class="submit-button"
+              style="max-width:280px;margin:25px auto 0;">
+              Contact KOVÉR
+            </a>
+          </section>
+        `;
+        return;
+      }
+
+      const c = orderCalculation;
+
+      document.getElementById("productName").textContent = c.product.name;
+      document.getElementById("productFinish").textContent =
+        "Finish: " + (cart.finish || c.product.finish);
+      document.getElementById("productQuantity").textContent =
+        "Quantity: " + c.quantity;
+      document.getElementById("productUnitPrice").textContent =
+        money(c.unitPrice) + " each";
+      document.getElementById("productImage").src =
+        cart.image || c.product.image;
+      document.getElementById("productImage").alt = c.product.name;
+
+      document.getElementById("subtotal").textContent =
+        money(c.subtotal);
+
+      document.getElementById("orderTotal").textContent =
+        money(c.total);
+
+      document.getElementById("paymentAmount").textContent =
+        money(c.total) + " USDC";
+
+      if (c.referralCode) {
+        document.getElementById("discountRow").style.display = "flex";
+        document.getElementById("referralCodeRow").style.display = "flex";
+        document.getElementById("referralCodeDisplay").textContent =
+          c.referralCode;
+        document.getElementById("discountAmount").textContent =
+          "−" + money(c.discount);
+        document.getElementById("referralNote").style.display = "block";
+        document.getElementById("noReferralNote").style.display = "none";
+      } else {
+        document.getElementById("discountRow").style.display = "none";
+        document.getElementById("referralCodeRow").style.display = "none";
+        document.getElementById("referralNote").style.display = "none";
+        document.getElementById("noReferralNote").style.display = "block";
+      }
+    }
+
+    document.getElementById("walletAddress").textContent =
+      RECEIVING_WALLET;
+
+    document.getElementById("copyWallet").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(RECEIVING_WALLET);
+        document.getElementById("copyWallet").textContent = "Copied";
+      } catch (error) {
+        const temporary = document.createElement("textarea");
+        temporary.value = RECEIVING_WALLET;
+        document.body.appendChild(temporary);
+        temporary.select();
+        document.execCommand("copy");
+        temporary.remove();
+        document.getElementById("copyWallet").textContent = "Copied";
+      }
+
+      setTimeout(() => {
+        document.getElementById("copyWallet").textContent = "Copy";
+      }, 1800);
+    });
+
+    function validBaseTransactionHash(hash) {
+      return /^0x[a-fA-F0-9]{64}$/.test(hash);
+    }
+
+    function createOrderReference() {
+      const date = new Date();
+      const datePart = date.toISOString().slice(0,10).replace(/-/g, "");
+      const randomPart = Math.random().toString(36).slice(2, 8).toUpperCase();
+      return "KOV-" + datePart + "-" + randomPart;
+    }
+
+    function getExistingOrders() {
+      try {
+        const existing = JSON.parse(
+          localStorage.getItem("kover_orders") || "[]"
+        );
+        return Array.isArray(existing) ? existing : [];
+      } catch (error) {
+        return [];
+      }
+    }
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      if (!cart || !orderCalculation) {
+        showMessage(
+          "Your order could not be loaded. Please return to the collection and select a watch.",
+          "error"
+        );
+        return;
+      }
+
+      if (!form.reportValidity()) {
+        return;
+      }
+
+      const txHash = document.getElementById("txHash")
+        .value.trim();
+
+      if (!validBaseTransactionHash(txHash)) {
+        showMessage(
+          "Please enter a valid 0x transaction hash containing 64 hexadecimal characters. Make sure it is the transaction on Base.",
+          "error"
+        );
+        document.getElementById("txHash").focus();
+        return;
+      }
+
+      if (!document.getElementById("acceptTerms").checked) {
+        showMessage(
+          "Please accept the Terms & Conditions and policies before submitting.",
+          "error"
+        );
+        return;
+      }
+
+      const c = orderCalculation;
+      const orderReference = createOrderReference();
+
+      const customer = {
+        firstName: document.getElementById("firstName").value.trim(),
+        lastName: document.getElementById("lastName").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        country: document.getElementById("country").value.trim(),
+        address: document.getElementById("address").value.trim(),
+        city: document.getElementById("city").value.trim(),
+        region: document.getElementById("region").value.trim(),
+        postalCode: document.getElementById("postalCode").value.trim(),
+        deliveryNotes: document.getElementById("deliveryNotes").value.trim()
+      };
+
+      const order = {
+        orderId: orderReference,
+        createdAt: new Date().toISOString(),
+
+        product: {
+          id: c.product.id,
+          name: c.product.name,
+          image: cart.image || c.product.image,
+          finish: cart.finish || c.product.finish,
+          unitPrice: c.unitPrice,
+          quantity: c.quantity
+        },
+
+        currency: "USD",
+        subtotal: c.subtotal,
+        referralCode: c.referralCode || null,
+        referralDiscountRate: c.discountRate,
+        referralDiscountAmount: c.discount,
+        total: c.total,
+
+        customer: customer,
+
+        payment: {
+          method: "USDC",
+          network: "Base",
+          receivingWallet: RECEIVING_WALLET,
+          senderWallet: document.getElementById("senderWallet").value.trim(),
+          transactionHash: txHash,
+          transactionUrl: BASESCAN_TX_URL + txHash,
+          amountExpected: c.total,
+          status: "Awaiting manual verification"
+        },
+
+        orderStatus: "Awaiting payment verification",
+        affiliateStatus: c.referralCode
+          ? "Pending referral code verification"
+          : "No referral code",
+
+        fulfilmentStatus: "Not started"
+      };
+
+      try {
+        const orders = getExistingOrders();
+
+        // Avoid recording the same transaction hash twice in this browser.
+        const duplicate = orders.some(orderItem =>
+          orderItem.payment &&
+          String(orderItem.payment.transactionHash).toLowerCase() ===
+          txHash.toLowerCase()
+        );
+
+        if (duplicate) {
+          showMessage(
+            "This transaction hash has already been submitted in this browser. Please check your order records.",
+            "error"
+          );
+          return;
+        }
+
+        orders.push(order);
+
+        localStorage.setItem("kover_orders", JSON.stringify(orders));
+        localStorage.setItem("kover_last_order", JSON.stringify(order));
+
+        document.getElementById("confirmationOrderNumber").textContent =
+          orderReference;
+
+        document.getElementById("confirmation").style.display = "block";
+        form.style.display = "none";
+
+        document.querySelector(".confirmation").scrollIntoView({
+          behavior: "smooth",
+          block: "center"
+        });
+
+      } catch (error) {
+        showMessage(
+          "Your browser could not save this order. Please check your browser storage settings and try again.",
+          "error"
+        );
+      }
+    });
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    renderOrder();
+  </script>
 
 </body>
 </html>
