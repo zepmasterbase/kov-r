@@ -5,8 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#071A15">
-  <meta name="description" content="Acquire your Komey KOVÉR timepiece. Discover your selected watch and proceed with your purchase.">
-  <title>Acquire a Timepiece | Komey KOVÉR</title>
+  <title>Purchase Your KOVÉR Watch | Komey KOVÉR</title>
+  <meta name="description" content="Discover your KOVÉR timepiece. Shop the collection and receive 5% off with an approved Campus Money student referral code.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,69 +15,65 @@
   <style>
     :root {
       --green: #071A15;
-      --green-light: #102B22;
+      --green-light: #102B23;
       --gold: #C8A96B;
       --ivory: #F4F0E7;
-      --white: #fff;
+      --muted: #A9A69E;
       --black: #101010;
-      --muted: #77766f;
-      --line: rgba(0,0,0,.12);
+      --line: rgba(200,169,107,.23);
+      --white: #fff;
+      --danger: #e58d80;
+      --success: #9dc9a8;
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
 
     body {
-      background: var(--ivory);
-      color: var(--black);
+      background: var(--green);
+      color: var(--ivory);
       font-family: 'DM Sans', sans-serif;
+      line-height: 1.6;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+    a { color: inherit; text-decoration: none; }
 
-    button, select {
-      font: inherit;
-    }
+    button, input, select { font: inherit; }
+
+    button { cursor: pointer; }
 
     .announcement {
-      background: var(--green);
-      color: var(--gold);
+      background: var(--gold);
+      color: #17130c;
       text-align: center;
-      padding: 10px 15px;
-      font-size: 9px;
-      letter-spacing: 3px;
+      padding: 9px 15px;
+      font-size: 11px;
+      letter-spacing: 1.5px;
       text-transform: uppercase;
+      font-weight: 700;
     }
 
     header {
       height: 82px;
-      padding: 0 7%;
+      padding: 0 6%;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      background: var(--ivory);
+      justify-content: space-between;
       border-bottom: 1px solid var(--line);
       position: relative;
       z-index: 10;
+      background: var(--green);
     }
 
     .logo {
       font-family: 'Playfair Display', serif;
-      font-size: 24px;
-      letter-spacing: 3px;
+      font-size: 25px;
+      letter-spacing: 2px;
       font-weight: 600;
-      white-space: nowrap;
     }
 
-    .logo span {
-      color: #927344;
-    }
+    .logo span { color: var(--gold); }
 
     nav {
       display: flex;
@@ -86,554 +82,520 @@
     }
 
     nav a {
-      font-size: 10px;
-      letter-spacing: 2px;
+      font-size: 11px;
       text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #d4d0c6;
+      transition: color .2s;
     }
 
-    nav a:hover {
-      color: #927344;
+    nav a:hover { color: var(--gold); }
+
+    .nav-cta {
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 10px 17px;
     }
 
-    .menu-toggle {
+    .mobile-menu {
       display: none;
-      border: 0;
       background: none;
-      color: var(--green);
+      border: 0;
+      color: var(--gold);
       font-size: 25px;
-      cursor: pointer;
     }
 
-    .page-heading {
-      background: var(--green);
-      color: white;
+    .page-intro {
+      padding: 65px 20px 35px;
       text-align: center;
-      padding: 65px 20px 58px;
     }
 
     .eyebrow {
       color: var(--gold);
       font-size: 10px;
-      letter-spacing: 4px;
+      letter-spacing: 3px;
       text-transform: uppercase;
-      margin-bottom: 18px;
+      font-weight: 700;
+      margin-bottom: 13px;
     }
 
-    .page-heading h1 {
+    h1, h2, h3 {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(38px, 5vw, 57px);
-      font-weight: 400;
-      margin-bottom: 14px;
+      font-weight: 500;
     }
 
-    .page-heading p {
-      color: rgba(255,255,255,.65);
-      font-size: 12px;
-      line-height: 1.8;
+    h1 {
+      font-size: clamp(36px, 5vw, 58px);
+      line-height: 1.12;
+      margin-bottom: 13px;
     }
 
-    .breadcrumbs {
-      max-width: 1200px;
+    .page-intro p {
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 540px;
       margin: auto;
-      padding: 24px 25px;
-      color: #77766f;
-      font-size: 10px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    .breadcrumbs a:hover {
-      color: #927344;
-    }
-
-    .main {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 10px 25px 100px;
     }
 
     .purchase-layout {
+      width: min(1120px, 90%);
+      margin: 25px auto 100px;
       display: grid;
-      grid-template-columns: 1.15fr .85fr;
+      grid-template-columns: 1.05fr .95fr;
       gap: 65px;
       align-items: start;
     }
 
-    /* PRODUCT PANEL */
-
     .product-panel {
-      min-width: 0;
+      position: sticky;
+      top: 25px;
+    }
+
+    .product-image-wrap {
+      background: #0d211b;
+      border: 1px solid var(--line);
+      overflow: hidden;
+      position: relative;
     }
 
     .product-image {
-      position: relative;
-      background: #e8e4dc;
-      overflow: hidden;
-      aspect-ratio: 1 / 1;
-    }
-
-    .product-image img {
       display: block;
       width: 100%;
-      height: 100%;
+      aspect-ratio: 1 / 1.08;
       object-fit: cover;
+      transition: opacity .2s;
     }
 
     .image-label {
       position: absolute;
-      top: 20px;
-      left: 20px;
-      background: var(--green);
+      bottom: 18px;
+      left: 18px;
+      background: rgba(7,26,21,.88);
+      border: 1px solid var(--line);
       color: var(--gold);
-      padding: 11px 15px;
+      padding: 8px 13px;
       font-size: 9px;
       letter-spacing: 2px;
       text-transform: uppercase;
     }
 
     .product-caption {
-      padding: 24px 0;
+      padding: 22px 0;
       border-bottom: 1px solid var(--line);
     }
 
-    .product-caption .eyebrow {
-      margin-bottom: 10px;
-    }
-
     .product-caption h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 36px;
-      font-weight: 400;
-      margin-bottom: 12px;
+      font-size: 29px;
+      margin-bottom: 5px;
     }
 
     .product-caption p {
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.9;
-      max-width: 520px;
-    }
-
-    .product-details {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-      padding: 24px 0;
-    }
-
-    .detail-item span {
-      display: block;
-      color: #88867e;
-      font-size: 9px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-
-    .detail-item strong {
-      font-size: 12px;
-      font-weight: 500;
-    }
-
-    /* ORDER PANEL */
-
-    .order-panel {
-      background: white;
-      padding: 35px;
-      border: 1px solid rgba(0,0,0,.07);
-    }
-
-    .order-panel h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 29px;
-      font-weight: 400;
-      margin-bottom: 8px;
-    }
-
-    .order-intro {
-      color: var(--muted);
       font-size: 11px;
-      line-height: 1.8;
-      margin-bottom: 28px;
-    }
-
-    .form-label {
-      display: block;
-      font-size: 10px;
-      letter-spacing: 2px;
+      color: var(--muted);
+      letter-spacing: 1.3px;
       text-transform: uppercase;
-      margin-bottom: 12px;
-      font-weight: 600;
     }
 
-    .field {
-      margin-bottom: 25px;
-    }
-
-    select {
-      width: 100%;
-      padding: 15px;
-      background: #faf9f6;
-      border: 1px solid #dedbd2;
-      color: var(--black);
-      outline: none;
-      border-radius: 0;
+    .product-note {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-top: 20px;
+      color: var(--muted);
       font-size: 12px;
     }
 
-    select:focus {
+    .product-note strong { color: var(--gold); }
+
+    .gold-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      margin-top: 7px;
+      flex-shrink: 0;
+    }
+
+    .form-panel {
+      padding-top: 5px;
+    }
+
+    .section-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      margin-bottom: 5px;
+    }
+
+    .section-subtitle {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 27px;
+    }
+
+    .field { margin-bottom: 23px; }
+
+    .field label {
+      display: block;
+      color: #ded9cd;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .field select,
+    .field input {
+      width: 100%;
+      min-height: 51px;
+      padding: 13px 15px;
+      color: var(--ivory);
+      background: #0c211a;
+      border: 1px solid var(--line);
+      border-radius: 0;
+      outline: none;
+    }
+
+    .field select:focus,
+    .field input:focus {
       border-color: var(--gold);
+    }
+
+    .field select option {
+      background: var(--green);
+      color: var(--ivory);
+    }
+
+    .field input::placeholder { color: #77766f; }
+
+    .field-help {
+      color: var(--muted);
+      font-size: 10px;
+      margin-top: 7px;
     }
 
     .quantity-control {
       display: flex;
-      width: 145px;
-      height: 45px;
-      border: 1px solid #dedbd2;
       align-items: center;
+      border: 1px solid var(--line);
+      width: 145px;
+      height: 48px;
     }
 
     .quantity-control button {
       width: 45px;
       height: 100%;
+      color: var(--gold);
+      background: transparent;
       border: 0;
-      background: #faf9f6;
-      cursor: pointer;
-      font-size: 18px;
+      font-size: 20px;
     }
 
-    .quantity-control button:hover {
-      background: #eae5da;
-    }
-
-    .quantity-control span {
-      flex: 1;
+    .quantity-control input {
+      width: 55px;
+      height: 100%;
       text-align: center;
-      font-size: 13px;
+      background: transparent;
+      border: 0;
+      color: var(--ivory);
+      outline: none;
     }
 
-    .order-divider {
-      height: 1px;
-      background: var(--line);
-      margin: 25px 0;
+    .referral-box {
+      background: rgba(200,169,107,.055);
+      border: 1px solid var(--line);
+      padding: 22px;
+      margin: 30px 0;
     }
 
-    .summary-row {
+    .referral-heading {
       display: flex;
-      justify-content: space-between;
-      gap: 15px;
-      margin-bottom: 17px;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .referral-icon {
+      width: 35px;
+      height: 35px;
+      border: 1px solid var(--gold);
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      font-size: 17px;
+    }
+
+    .referral-heading h3 {
+      font-size: 19px;
+    }
+
+    .referral-box > p {
+      color: var(--muted);
+      font-size: 11px;
+      margin-bottom: 16px;
+    }
+
+    .referral-input-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
+    .referral-input-row input {
+      min-width: 0;
+      padding: 13px;
+      background: #091b15;
+      border: 1px solid var(--line);
+      color: var(--ivory);
+      outline: none;
+      text-transform: uppercase;
+      letter-spacing: 1px;
       font-size: 12px;
     }
 
-    .summary-row .label {
-      color: #77766f;
-    }
+    .referral-input-row input:focus { border-color: var(--gold); }
 
-    .summary-row strong {
-      font-weight: 600;
-      text-align: right;
-    }
-
-    .summary-total {
-      padding-top: 18px;
-      border-top: 1px solid var(--line);
-      margin-top: 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-    }
-
-    .summary-total span:first-child {
+    .apply-button {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 0 17px;
       font-size: 10px;
-      letter-spacing: 2px;
+      font-weight: 700;
+      letter-spacing: 1px;
       text-transform: uppercase;
     }
 
-    .total-price {
+    .apply-button:hover {
+      background: var(--gold);
+      color: var(--green);
+    }
+
+    .referral-message {
+      min-height: 19px;
+      margin-top: 10px;
+      font-size: 11px;
+    }
+
+    .referral-message.success { color: var(--success); }
+    .referral-message.error { color: var(--danger); }
+
+    .referral-fineprint {
+      font-size: 10px !important;
+      margin: 10px 0 0 !important;
+      color: #8e8c83 !important;
+    }
+
+    .summary {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 21px 0;
+      margin-top: 28px;
+    }
+
+    .summary h3 {
+      font-size: 21px;
+      margin-bottom: 18px;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      margin: 12px 0;
+      font-size: 12px;
+      color: #c6c1b6;
+    }
+
+    .summary-line span:last-child {
+      text-align: right;
+      color: var(--ivory);
+    }
+
+    .discount-line span:last-child { color: var(--success); }
+
+    .summary-total {
+      border-top: 1px solid var(--line);
+      margin-top: 17px;
+      padding-top: 18px;
+      align-items: center;
+    }
+
+    .summary-total span:first-child {
+      font-size: 12px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .summary-total span:last-child {
       font-family: 'Playfair Display', serif;
       font-size: 30px;
-      color: var(--green);
+      color: var(--gold);
     }
 
     .checkout-button {
       width: 100%;
-      display: block;
-      border: 1px solid var(--green);
-      background: var(--green);
-      color: white;
-      padding: 19px 15px;
-      margin-top: 28px;
-      text-align: center;
-      font-size: 10px;
+      min-height: 57px;
+      background: var(--gold);
+      border: 1px solid var(--gold);
+      color: #16130d;
+      font-size: 11px;
       letter-spacing: 2px;
       text-transform: uppercase;
-      cursor: pointer;
-      transition: .3s;
+      font-weight: 700;
+      margin-top: 23px;
+      transition: .2s;
     }
 
     .checkout-button:hover {
       background: transparent;
-      color: var(--green);
+      color: var(--gold);
     }
 
     .checkout-button:disabled {
-      opacity: .5;
+      opacity: .45;
       cursor: not-allowed;
     }
 
-    .back-link {
-      display: block;
-      text-align: center;
-      margin-top: 20px;
-      font-size: 10px;
-      letter-spacing: 1px;
-      color: #77766f;
-      text-transform: uppercase;
-    }
-
-    .back-link:hover {
-      color: #927344;
-    }
-
     .secure-note {
-      margin-top: 25px;
-      background: #f7f5ef;
-      padding: 17px;
-      font-size: 10px;
-      color: #77766f;
-      line-height: 1.8;
-      text-align: center;
-    }
-
-    .secure-note strong {
-      color: var(--green);
-      display: block;
-      margin-bottom: 5px;
-      letter-spacing: 1px;
-    }
-
-    .error-message {
-      display: none;
-      background: #fff0ed;
-      border: 1px solid #e8b4a9;
-      color: #8b3022;
-      padding: 18px;
-      margin-bottom: 20px;
-      font-size: 12px;
-      line-height: 1.8;
-    }
-
-    .enquiry-panel {
-      display: none;
-      background: white;
-      padding: 35px;
-      border: 1px solid rgba(0,0,0,.07);
-    }
-
-    .enquiry-panel h2 {
-      font-family: 'Playfair Display', serif;
-      font-weight: 400;
-      font-size: 30px;
-      margin-bottom: 15px;
-    }
-
-    .enquiry-panel p {
-      font-size: 12px;
       color: var(--muted);
-      line-height: 1.9;
-      margin-bottom: 25px;
+      font-size: 10px;
+      text-align: center;
+      margin-top: 13px;
     }
 
-    .enquiry-link {
-      display: block;
-      background: var(--green);
-      color: white;
+    .payment-note {
+      margin-top: 27px;
       padding: 17px;
-      text-align: center;
+      background: rgba(255,255,255,.025);
+      border-left: 2px solid var(--gold);
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .payment-note strong { color: var(--ivory); }
+
+    .trust-strip {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 25px 5%;
+      display: flex;
+      justify-content: center;
+      gap: 65px;
+      flex-wrap: wrap;
+      color: var(--muted);
       font-size: 10px;
-      letter-spacing: 2px;
+      letter-spacing: 1px;
       text-transform: uppercase;
     }
 
-    .enquiry-link:hover {
-      background: var(--green-light);
-    }
-
-    /* EXPERIENCE */
-
-    .experience {
-      background: var(--green);
-      color: white;
-      padding: 70px 7%;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 35px;
-      text-align: center;
-    }
-
-    .experience-item {
-      padding: 10px;
-    }
-
-    .experience-item .symbol {
-      font-size: 24px;
+    .trust-strip span::before {
+      content: "✦";
       color: var(--gold);
-      margin-bottom: 16px;
+      margin-right: 9px;
     }
-
-    .experience-item h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 21px;
-      font-weight: 400;
-      margin-bottom: 10px;
-    }
-
-    .experience-item p {
-      color: rgba(255,255,255,.6);
-      font-size: 11px;
-      line-height: 1.8;
-    }
-
-    /* FOOTER */
 
     footer {
-      background: #050d0a;
-      color: white;
-      padding: 60px 7% 25px;
+      padding: 55px 6% 25px;
+      background: #05120f;
     }
 
     .footer-top {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr;
-      gap: 45px;
-      padding-bottom: 45px;
-    }
-
-    .footer-brand .logo {
-      display: inline-block;
-      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+      padding-bottom: 35px;
     }
 
     .footer-brand p {
-      max-width: 320px;
-      color: rgba(255,255,255,.55);
-      font-size: 12px;
-      line-height: 2;
-    }
-
-    .footer-column h4 {
-      color: var(--gold);
-      font-size: 10px;
-      letter-spacing: 2px;
-      margin-bottom: 20px;
-      text-transform: uppercase;
-    }
-
-    .footer-column a {
-      display: block;
-      color: rgba(255,255,255,.65);
+      color: var(--muted);
       font-size: 11px;
-      margin-bottom: 13px;
+      margin-top: 10px;
     }
 
-    .footer-column a:hover {
-      color: var(--gold);
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .footer-links a {
+      color: #c3bfb4;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
     }
 
     .footer-bottom {
-      border-top: 1px solid rgba(255,255,255,.12);
-      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      padding-top: 20px;
       display: flex;
       justify-content: space-between;
-      flex-wrap: wrap;
       gap: 15px;
-      color: rgba(255,255,255,.4);
+      flex-wrap: wrap;
+      color: #77786f;
       font-size: 10px;
     }
 
-    @media(max-width: 850px) {
-      header {
-        padding: 0 5%;
+    .enquiry-message {
+      display: none;
+      padding: 20px;
+      border: 1px solid var(--gold);
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .enquiry-message a {
+      display: inline-block;
+      color: var(--gold);
+      margin-top: 10px;
+      text-decoration: underline;
+    }
+
+    @media (max-width: 850px) {
+      .purchase-layout {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        width: min(650px, 90%);
       }
 
-      .menu-toggle {
-        display: block;
-      }
+      .product-panel { position: static; }
+      .product-image { aspect-ratio: 1 / .85; }
+      .trust-strip { gap: 20px; }
+    }
+
+    @media (max-width: 650px) {
+      header { height: 70px; padding: 0 5%; }
+      .logo { font-size: 21px; }
+      .mobile-menu { display: block; }
 
       nav {
         display: none;
         position: absolute;
+        top: 70px;
         left: 0;
-        top: 82px;
-        width: 100%;
-        background: var(--ivory);
-        padding: 25px 6%;
+        right: 0;
+        background: #061711;
+        padding: 25px;
         flex-direction: column;
         align-items: flex-start;
-        gap: 23px;
-        box-shadow: 0 12px 20px rgba(0,0,0,.08);
+        gap: 22px;
+        border-bottom: 1px solid var(--line);
       }
 
-      nav.open {
-        display: flex;
-      }
+      nav.open { display: flex; }
 
-      .purchase-layout {
-        grid-template-columns: 1fr;
-        gap: 30px;
-      }
-
-      .order-panel {
-        padding: 28px;
-      }
-    }
-
-    @media(max-width: 600px) {
-      .logo {
-        font-size: 20px;
-      }
-
-      .page-heading {
-        padding: 50px 15px;
-      }
-
-      .main {
-        padding: 5px 15px 70px;
-      }
-
-      .breadcrumbs {
-        padding: 20px 15px;
-      }
-
-      .product-caption h2 {
-        font-size: 30px;
-      }
-
-      .order-panel,
-      .enquiry-panel {
-        padding: 23px;
-      }
-
-      .experience {
-        grid-template-columns: 1fr;
-        padding: 55px 8%;
-        gap: 30px;
-      }
-
-      .footer-top {
-        grid-template-columns: 1fr 1fr;
-        gap: 30px 20px;
-      }
-
-      .footer-brand {
-        grid-column: 1 / -1;
-      }
-
-      .footer-bottom {
-        flex-direction: column;
-      }
+      .page-intro { padding: 48px 20px 20px; }
+      .purchase-layout { margin-top: 20px; }
+      .referral-box { padding: 17px; }
+      .referral-input-row { grid-template-columns: 1fr; }
+      .apply-button { min-height: 43px; }
+      .trust-strip { flex-direction: column; align-items: center; }
+      .footer-top { flex-direction: column; }
     }
   </style>
 </head>
@@ -641,542 +603,597 @@
 <body>
 
   <div class="announcement">
-    Komey KOVÉR — Beyond Time. Rooted in Legacy.
+    Beyond Time. Rooted in Legacy.
   </div>
 
   <header>
     <a href="index.html" class="logo">KOMEY <span>KOVÉR</span></a>
 
-    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
-      ☰
-    </button>
+    <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
 
     <nav id="mainNav">
       <a href="index.html">Home</a>
       <a href="collection.html">Collection</a>
       <a href="about.html">Our Story</a>
-      <a href="warranty.html">Ownership</a>
       <a href="contact.html">Contact</a>
+      <a href="faq.html">Help</a>
+      <a href="collection.html" class="nav-cta">Explore Watches</a>
     </nav>
   </header>
 
-  <section class="page-heading">
+  <section class="page-intro">
     <div class="eyebrow">The KOVÉR Experience</div>
-    <h1>Acquire Your Timepiece</h1>
-    <p>A considered choice. A personal statement. A legacy of your own.</p>
+    <h1>Make It Yours.</h1>
+    <p>
+      Choose your timepiece, personalise your selection and prepare to own
+      a piece of the KOVÉR story.
+    </p>
   </section>
 
-  <div class="breadcrumbs">
-    <a href="index.html">Home</a> &nbsp; / &nbsp;
-    <a href="collection.html">Collection</a> &nbsp; / &nbsp;
-    Acquire
-  </div>
+  <main class="purchase-layout">
 
-  <main class="main">
+    <section class="product-panel">
+      <div class="product-image-wrap">
+        <img
+          id="productImage"
+          class="product-image"
+          src="assets/k001-hero.jpeg"
+          alt="Komey KOVÉR luxury timepiece"
+        >
+        <div class="image-label">Komey KOVÉR Collection</div>
+      </div>
 
-    <div id="errorMessage" class="error-message"></div>
+      <div class="product-caption">
+        <div class="eyebrow">Your Selected Timepiece</div>
+        <h2 id="productName">K001 Prestige</h2>
+        <p id="productCode">Signature Collection · K001</p>
+      </div>
 
-    <div class="purchase-layout" id="purchaseLayout">
-
-      <!-- SELECTED WATCH -->
-
-      <section class="product-panel">
-        <div class="product-image">
-          <span class="image-label" id="productLabel">KOVÉR Collection</span>
-          <img id="productImage" src="assets/k001.jpeg" alt="Komey KOVÉR timepiece">
+      <div class="product-note">
+        <span class="gold-dot"></span>
+        <div>
+          <strong>Time. Presence. Legacy.</strong><br>
+          A KOVÉR timepiece is an expression of individuality and personal style.
         </div>
+      </div>
 
-        <div class="product-caption">
-          <div class="eyebrow">Your Selected Timepiece</div>
-          <h2 id="productName">K001 Prestige</h2>
-          <p id="productDescription">
-            A defining expression of the KOVÉR identity.
-            Created for those who carry presence with purpose.
-          </p>
+      <div class="product-note">
+        <span class="gold-dot"></span>
+        <div>
+          Explore the collection and select the timepiece that represents you.
         </div>
+      </div>
+    </section>
 
-        <div class="product-details">
-          <div class="detail-item">
-            <span>Collection</span>
-            <strong id="productCollection">Signature Collection</strong>
-          </div>
+    <section class="form-panel">
 
-          <div class="detail-item">
-            <span>Model Reference</span>
-            <strong id="productReference">K001</strong>
-          </div>
+      <div id="purchaseForm">
+        <h2 class="section-heading">Your Order</h2>
+        <p class="section-subtitle">Review your selection before proceeding.</p>
 
-          <div class="detail-item">
-            <span>Finish</span>
-            <strong id="productFinishSummary">Rose Gold / Black</strong>
-          </div>
-
-          <div class="detail-item">
-            <span>Currency</span>
-            <strong>USD — US Dollar</strong>
-          </div>
-        </div>
-      </section>
-
-      <!-- ORDER SUMMARY -->
-
-      <section class="order-panel" id="orderPanel">
-        <h2>Your Acquisition</h2>
-        <p class="order-intro">
-          Review your selected timepiece and personalise
-          your order before proceeding to checkout.
-        </p>
-
-        <div class="field" id="finishField">
-          <label class="form-label" for="finishSelect">Choose Your Finish</label>
-          <select id="finishSelect">
-            <option value="Rose Gold">Rose Gold</option>
-            <option value="Black">Black</option>
+        <div class="field">
+          <label for="watchSelect">Select Your Timepiece</label>
+          <select id="watchSelect">
+            <option value="k001">K001 Prestige — $999</option>
+            <option value="a001">A001 The Heritage — $299</option>
+            <option value="r001">R001 Prestige — $599</option>
+            <option value="k001-mate">K001 Mate — Enquire for Price</option>
           </select>
         </div>
 
         <div class="field">
-          <label class="form-label">Quantity</label>
+          <label for="finishSelect">Finish</label>
+          <select id="finishSelect">
+            <option value="Rose Gold / Black">Rose Gold / Black</option>
+            <option value="Black">Black</option>
+            <option value="As Presented">As Presented</option>
+          </select>
+          <div class="field-help">Available finish options depend on the selected model.</div>
+        </div>
 
+        <div class="field" id="quantityField">
+          <label>Quantity</label>
           <div class="quantity-control">
-            <button type="button" id="decreaseQuantity" aria-label="Decrease quantity">−</button>
-            <span id="quantityValue">1</span>
-            <button type="button" id="increaseQuantity" aria-label="Increase quantity">+</button>
+            <button type="button" id="decreaseQty" aria-label="Decrease quantity">−</button>
+            <input id="quantity" type="number" value="1" min="1" max="10" readonly>
+            <button type="button" id="increaseQty" aria-label="Increase quantity">+</button>
           </div>
         </div>
 
-        <div class="order-divider"></div>
+        <section class="referral-box">
+          <div class="referral-heading">
+            <div class="referral-icon">✦</div>
+            <h3>Campus Money Rewards</h3>
+          </div>
 
-        <div class="summary-row">
-          <span class="label">Timepiece</span>
-          <strong id="summaryProduct">K001 Prestige</strong>
-        </div>
+          <p>
+            Shopping with a student referral code? Enter it below to receive
+            5% off your qualifying KOVÉR purchase.
+          </p>
 
-        <div class="summary-row">
-          <span class="label">Unit Price</span>
-          <strong id="unitPrice">$999.00</strong>
-        </div>
+          <div class="referral-input-row">
+            <input
+              type="text"
+              id="referralCode"
+              placeholder="ENTER STUDENT CODE"
+              maxlength="40"
+              autocomplete="off"
+              aria-label="Student referral code"
+            >
+            <button type="button" class="apply-button" id="applyReferral">
+              Apply Code
+            </button>
+          </div>
 
-        <div class="summary-row">
-          <span class="label">Quantity</span>
-          <strong id="summaryQuantity">1</strong>
-        </div>
+          <div id="referralMessage" class="referral-message" aria-live="polite"></div>
 
-        <div class="summary-row">
-          <span class="label">Shipping</span>
-          <strong>Calculated / Confirmed at checkout</strong>
-        </div>
+          <p class="referral-fineprint">
+            The 5% discount is subject to referral-code verification and
+            programme terms. Only approved student codes qualify.
+          </p>
+        </section>
 
-        <div class="summary-total">
-          <span>Subtotal</span>
-          <strong class="total-price" id="totalPrice">$999.00</strong>
-        </div>
+        <section class="summary">
+          <h3>Order Summary</h3>
+
+          <div class="summary-line">
+            <span>Selected Watch</span>
+            <span id="summaryProduct">K001 Prestige</span>
+          </div>
+
+          <div class="summary-line">
+            <span>Quantity</span>
+            <span id="summaryQuantity">1</span>
+          </div>
+
+          <div class="summary-line">
+            <span>Price per Watch</span>
+            <span id="unitPrice">$999.00</span>
+          </div>
+
+          <div class="summary-line">
+            <span>Subtotal</span>
+            <span id="subtotal">$999.00</span>
+          </div>
+
+          <div class="summary-line discount-line" id="discountRow" style="display:none;">
+            <span>Student Discount (5%)</span>
+            <span id="discountAmount">−$49.95</span>
+          </div>
+
+          <div class="summary-line summary-total">
+            <span>Total</span>
+            <span id="grandTotal">$999.00</span>
+          </div>
+
+          <div class="field-help">
+            Shipping and any applicable taxes are calculated separately, if applicable.
+          </div>
+        </section>
 
         <button type="button" class="checkout-button" id="checkoutButton">
           Continue to Checkout →
         </button>
 
-        <a href="collection.html" class="back-link">← Return to Collection</a>
-
-        <div class="secure-note">
-          <strong>THE KOVÉR ACQUISITION EXPERIENCE</strong>
-          Review your order details before proceeding.
-          Payment and order confirmation are handled by the checkout process.
-        </div>
-      </section>
-
-      <!-- ENQUIRY ONLY PRODUCT -->
-
-      <section class="enquiry-panel" id="enquiryPanel">
-        <div class="eyebrow">Personal Enquiry</div>
-        <h2 id="enquiryName">K001 Mate</h2>
-        <p>
-          Thank you for your interest in this KOVÉR timepiece.
-          Pricing and acquisition details are available by enquiry.
-          Contact our team to discuss this model.
+        <p class="secure-note">
+          Your order details will be carried forward to the checkout page.
         </p>
-        <a href="contact.html?product=k001-mate" class="enquiry-link">
-          Enquire About This Timepiece →
-        </a>
-        <a href="collection.html" class="back-link">← Return to Collection</a>
-      </section>
 
-    </div>
+        <div class="payment-note">
+          <strong>Before you continue</strong><br>
+          Your final payable amount and referral eligibility must be confirmed
+          during secure checkout. Do not send payment until the checkout page
+          displays your confirmed order total.
+        </div>
+      </div>
+
+      <div class="enquiry-message" id="enquiryMessage">
+        <h3 class="section-heading">K001 Mate</h3>
+        <p>
+          Thank you for your interest in the K001 Mate. Please contact KOVÉR
+          for current pricing and purchase information.
+        </p>
+        <a href="contact.html">Enquire about the K001 Mate →</a>
+      </div>
+
+    </section>
   </main>
 
-  <!-- EXPERIENCE -->
-
-  <section class="experience">
-
-    <div class="experience-item">
-      <div class="symbol">✦</div>
-      <h3>Considered Design</h3>
-      <p>
-        Distinctive expressions of identity,
-        presence and personal style.
-      </p>
-    </div>
-
-    <div class="experience-item">
-      <div class="symbol">◈</div>
-      <h3>Personal Ownership</h3>
-      <p>
-        Choose a timepiece that represents
-        your own journey.
-      </p>
-    </div>
-
-    <div class="experience-item">
-      <div class="symbol">⌁</div>
-      <h3>Legacy</h3>
-      <p>
-        Beyond the moment. A statement
-        that carries meaning.
-      </p>
-    </div>
-
+  <section class="trust-strip">
+    <span>Independent Watch House</span>
+    <span>Distinctive Design</span>
+    <span>Personal Expression</span>
+    <span>Rooted in Legacy</span>
   </section>
-
-  <!-- FOOTER -->
 
   <footer>
     <div class="footer-top">
-
       <div class="footer-brand">
         <a href="index.html" class="logo">KOMEY <span>KOVÉR</span></a>
-        <p>
-          An independent watch house built around identity,
-          presence and legacy.
-          <br><br>
-          Beyond Time. Rooted in Legacy.
-        </p>
+        <p>Beyond Time. Rooted in Legacy.</p>
       </div>
 
-      <div class="footer-column">
-        <h4>Explore</h4>
-        <a href="index.html">Home</a>
-        <a href="collection.html">The Collection</a>
+      <div class="footer-links">
+        <a href="collection.html">Collection</a>
         <a href="about.html">Our Story</a>
         <a href="contact.html">Contact</a>
-      </div>
-
-      <div class="footer-column">
-        <h4>Client Care</h4>
         <a href="shipping.html">Shipping</a>
         <a href="returns.html">Returns</a>
         <a href="warranty.html">Warranty</a>
-        <a href="faq.html">FAQs</a>
-        <a href="terms.html">Terms & Conditions</a>
-        <a href="privacy.html">Privacy Policy</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
       </div>
-
     </div>
 
     <div class="footer-bottom">
-      <span>© <span id="year"></span> Komey KOVÉR. All Rights Reserved.</span>
-      <span>TIME. PRESENCE. LEGACY.</span>
+      <span>© <span id="year"></span> Komey KOVÉR. All rights reserved.</span>
+      <span>Time. Presence. Legacy.</span>
     </div>
   </footer>
 
   <script>
-    // ------------------------------------------
-    // KOVÉR PRODUCT CONFIGURATION
-    // ------------------------------------------
+    /*
+      KOMEY KOVÉR BUY PAGE
 
-    const products = {
-      k001: {
-        id: 'k001',
-        name: 'K001 Prestige',
-        reference: 'K001',
-        collection: 'Signature Collection',
-        category: 'Signature Timepiece',
-        description: 'A defining expression of the KOVÉR identity. Created for those who carry presence with purpose.',
+      IMPORTANT:
+      This is the customer-facing referral and order-selection experience.
+      The referral code entered here is NOT securely validated in the browser.
+
+      Production requirements:
+      1. Validate the referral code through a trusted server or Supabase Edge Function.
+      2. Recalculate the 5% discount on the server.
+      3. Create the order in a persistent database.
+      4. Verify payment server-side.
+      5. Approve the $10 student commission only after the qualifying order
+         is completed and the applicable refund period has passed.
+
+      Never trust a browser-calculated discount or commission as final.
+    */
+
+    const PRODUCTS = {
+      "k001": {
+        id: "k001",
+        name: "K001 Prestige",
+        code: "Signature Collection · K001",
         price: 999,
-        currency: 'USD',
-        image: 'assets/k001.jpeg',
-        finishes: ['Rose Gold', 'Black'],
-        defaultFinish: 'Rose Gold'
+        currency: "USD",
+        image: "assets/k001-hero.jpeg",
+        finishes: ["Rose Gold / Black", "Black"],
+        enquiryOnly: false
       },
-
-      a001: {
-        id: 'a001',
-        name: 'A001 The Heritage',
-        reference: 'A001',
-        collection: 'Heritage Collection',
-        category: 'The Heritage',
-        description: 'An expression of timeless character, inspired by the enduring value of heritage and personal style.',
+      "a001": {
+        id: "a001",
+        name: "A001 The Heritage",
+        code: "Heritage Collection · A001",
         price: 299,
-        currency: 'USD',
-        image: 'assets/a001.jpeg',
-        finishes: ['As Presented'],
-        defaultFinish: 'As Presented'
+        currency: "USD",
+        image: "assets/a001.jpeg",
+        finishes: ["As Presented"],
+        enquiryOnly: false
       },
-
-      r001: {
-        id: 'r001',
-        name: 'R001 Prestige',
-        reference: 'R001',
-        collection: 'Prestige Collection',
-        category: 'Prestige Series',
-        description: 'A confident interpretation of modern presence. A timepiece for those who define their own direction.',
+      "r001": {
+        id: "r001",
+        name: "R001 Prestige",
+        code: "Prestige Collection · R001",
         price: 599,
-        currency: 'USD',
-        image: 'assets/r001.jpeg',
-        finishes: ['As Presented'],
-        defaultFinish: 'As Presented'
+        currency: "USD",
+        image: "assets/r001.jpeg",
+        finishes: ["As Presented"],
+        enquiryOnly: false
       },
-
-      'k001-mate': {
-        id: 'k001-mate',
-        name: 'K001 Mate',
-        reference: 'K001 Mate',
-        collection: 'KOVÉR Collection',
-        category: 'Special Edition',
-        description: 'A distinctive expression within the KOVÉR family.',
+      "k001-mate": {
+        id: "k001-mate",
+        name: "K001 Mate",
+        code: "KOVÉR Collection · K001 Mate",
         price: null,
-        currency: 'USD',
-        image: 'assets/k001-mate.jpeg',
-        finishes: ['As Presented'],
-        defaultFinish: 'As Presented'
+        currency: "USD",
+        image: "assets/k001-mate.jpeg",
+        finishes: ["As Presented"],
+        enquiryOnly: true
       }
     };
 
-    // ------------------------------------------
-    // ELEMENTS
-    // ------------------------------------------
+    const REFERRAL_DISCOUNT_RATE = 0.05;
+    const MAX_QUANTITY = 10;
 
-    const params = new URLSearchParams(window.location.search);
-    const requestedProduct = params.get('product') || 'k001';
-
-    const product = products[requestedProduct];
-
-    const purchaseLayout = document.getElementById('purchaseLayout');
-    const orderPanel = document.getElementById('orderPanel');
-    const enquiryPanel = document.getElementById('enquiryPanel');
-    const errorMessage = document.getElementById('errorMessage');
-
-    const productImage = document.getElementById('productImage');
-    const productName = document.getElementById('productName');
-    const productDescription = document.getElementById('productDescription');
-    const productCollection = document.getElementById('productCollection');
-    const productReference = document.getElementById('productReference');
-    const productFinishSummary = document.getElementById('productFinishSummary');
-    const productLabel = document.getElementById('productLabel');
-
-    const finishSelect = document.getElementById('finishSelect');
-    const finishField = document.getElementById('finishField');
-
-    const quantityValue = document.getElementById('quantityValue');
-    const summaryProduct = document.getElementById('summaryProduct');
-    const summaryQuantity = document.getElementById('summaryQuantity');
-    const unitPrice = document.getElementById('unitPrice');
-    const totalPrice = document.getElementById('totalPrice');
-
-    const checkoutButton = document.getElementById('checkoutButton');
-
+    let selectedProduct = null;
+    let appliedReferralCode = "";
+    let referralApplied = false;
     let quantity = 1;
 
-    // ------------------------------------------
-    // CURRENCY FORMAT
-    // ------------------------------------------
+    const elements = {
+      productImage: document.getElementById("productImage"),
+      productName: document.getElementById("productName"),
+      productCode: document.getElementById("productCode"),
+      watchSelect: document.getElementById("watchSelect"),
+      finishSelect: document.getElementById("finishSelect"),
+      quantity: document.getElementById("quantity"),
+      quantityField: document.getElementById("quantityField"),
+      subtotal: document.getElementById("subtotal"),
+      unitPrice: document.getElementById("unitPrice"),
+      grandTotal: document.getElementById("grandTotal"),
+      discountRow: document.getElementById("discountRow"),
+      discountAmount: document.getElementById("discountAmount"),
+      summaryProduct: document.getElementById("summaryProduct"),
+      summaryQuantity: document.getElementById("summaryQuantity"),
+      referralCode: document.getElementById("referralCode"),
+      referralMessage: document.getElementById("referralMessage"),
+      checkoutButton: document.getElementById("checkoutButton"),
+      purchaseForm: document.getElementById("purchaseForm"),
+      enquiryMessage: document.getElementById("enquiryMessage")
+    };
 
-    function formatPrice(value) {
-      return new Intl.NumberFormat('en-US', {
-        style: 'currency',
-        currency: 'USD',
-        minimumFractionDigits: 2
-      }).format(value);
+    function money(amount) {
+      return new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD"
+      }).format(amount);
     }
 
-    // ------------------------------------------
-    // DISPLAY ERROR
-    // ------------------------------------------
-
-    function showError(message) {
-      errorMessage.style.display = 'block';
-      errorMessage.textContent = message;
+    function getProductFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const productId = params.get("product");
+      return PRODUCTS[productId] ? productId : "k001";
     }
 
-    // ------------------------------------------
-    // INVALID PRODUCT CHECK
-    // ------------------------------------------
-
-    if (!product) {
-      purchaseLayout.style.display = 'none';
-      showError('We could not find that timepiece. Please return to the KOVÉR collection and select a valid model.');
+    function setReferralMessage(message, type) {
+      elements.referralMessage.textContent = message;
+      elements.referralMessage.className = "referral-message " + (type || "");
     }
 
-    // ------------------------------------------
-    // ENQUIRY-ONLY PRODUCT
-    // ------------------------------------------
-
-    else if (product.price === null) {
-      document.title = product.name + ' Enquiry | Komey KOVÉR';
-
-      orderPanel.style.display = 'none';
-      enquiryPanel.style.display = 'block';
-
-      document.getElementById('enquiryName').textContent = product.name;
-      productImage.src = product.image;
-      productImage.alt = product.name;
-      productName.textContent = product.name;
-      productDescription.textContent = product.description;
-      productCollection.textContent = product.collection;
-      productReference.textContent = product.reference;
-      productFinishSummary.textContent = product.defaultFinish;
-      productLabel.textContent = product.category;
+    function clearReferral() {
+      referralApplied = false;
+      appliedReferralCode = "";
+      setReferralMessage("", "");
+      updateSummary();
     }
 
-    // ------------------------------------------
-    // PRICED PRODUCT
-    // ------------------------------------------
+    function loadProduct(productId) {
+      const product = PRODUCTS[productId];
+      if (!product) return;
 
-    else {
-      document.title = 'Acquire ' + product.name + ' | Komey KOVÉR';
+      selectedProduct = product;
+      elements.watchSelect.value = productId;
 
-      productImage.src = product.image;
-      productImage.alt = product.name;
-      productName.textContent = product.name;
-      productDescription.textContent = product.description;
-      productCollection.textContent = product.collection;
-      productReference.textContent = product.reference;
-      productLabel.textContent = product.category;
+      elements.productName.textContent = product.name;
+      elements.productCode.textContent = product.code;
+      elements.productImage.src = product.image;
+      elements.productImage.alt = product.name + " luxury watch";
 
-      // Restore selected finish if it exists in the cart
-      let savedCart = null;
-
-      try {
-        savedCart = JSON.parse(localStorage.getItem('kover_cart') || 'null');
-      } catch (error) {
-        savedCart = null;
-      }
-
-      let selectedFinish = product.defaultFinish;
-
-      if (
-        savedCart &&
-        savedCart.id === product.id &&
-        product.finishes.includes(savedCart.finish)
-      ) {
-        selectedFinish = savedCart.finish;
-      }
-
-      // Build finish choices
-      finishSelect.innerHTML = '';
+      elements.finishSelect.innerHTML = "";
 
       product.finishes.forEach(finish => {
-        const option = document.createElement('option');
+        const option = document.createElement("option");
         option.value = finish;
         option.textContent = finish;
-        finishSelect.appendChild(option);
+        elements.finishSelect.appendChild(option);
       });
 
-      finishSelect.value = selectedFinish;
-
-      if (product.finishes.length === 1) {
-        finishSelect.disabled = true;
+      if (product.id === "k001") {
+        const option = document.createElement("option");
+        option.value = "Black";
+        option.textContent = "Black";
+        elements.finishSelect.appendChild(option);
       }
 
-      productFinishSummary.textContent = selectedFinish;
+      const isEnquiry = product.enquiryOnly;
 
-      // Update summary
-      function updateSummary() {
-        quantityValue.textContent = quantity;
-        summaryQuantity.textContent = quantity;
-        summaryProduct.textContent = product.name;
-        unitPrice.textContent = formatPrice(product.price);
-        totalPrice.textContent = formatPrice(product.price * quantity);
-        productFinishSummary.textContent = finishSelect.value;
+      elements.purchaseForm.style.display = isEnquiry ? "none" : "block";
+      elements.enquiryMessage.style.display = isEnquiry ? "block" : "none";
+
+      if (isEnquiry) {
+        elements.productImage.src = product.image;
+        return;
       }
 
-      // Quantity controls
-      document.getElementById('decreaseQuantity').addEventListener('click', () => {
-        if (quantity > 1) {
-          quantity--;
-          updateSummary();
-        }
-      });
+      quantity = 1;
+      elements.quantity.value = quantity;
 
-      document.getElementById('increaseQuantity').addEventListener('click', () => {
-        if (quantity < 10) {
-          quantity++;
-          updateSummary();
-        }
-      });
-
-      finishSelect.addEventListener('change', updateSummary);
-
-      // Initial display
+      clearReferral();
       updateSummary();
 
-      // ----------------------------------------
-      // CONTINUE TO CHECKOUT
-      // ----------------------------------------
+      const params = new URLSearchParams(window.location.search);
+      params.set("product", productId);
 
-      checkoutButton.addEventListener('click', () => {
-
-        if (!product || product.price === null) {
-          showError('This timepiece is currently available by enquiry only.');
-          return;
-        }
-
-        checkoutButton.disabled = true;
-        checkoutButton.textContent = 'Preparing Your Order...';
-
-        const cartItem = {
-          id: product.id,
-          name: product.name,
-          price: product.price,
-          currency: product.currency,
-          quantity: quantity,
-          image: product.image,
-          finish: finishSelect.value
-        };
-
-        try {
-          // Keep the same single-item cart schema
-          // used by product.html and checkout.html.
-          localStorage.setItem('kover_cart', JSON.stringify(cartItem));
-
-          window.location.href = 'checkout.html';
-
-        } catch (error) {
-          checkoutButton.disabled = false;
-          checkoutButton.textContent = 'Continue to Checkout →';
-
-          showError('Your order could not be saved in this browser. Please try again.');
-        }
-      });
+      const newUrl = window.location.pathname + "?" + params.toString();
+      window.history.replaceState({}, "", newUrl);
     }
 
-    // ------------------------------------------
-    // MOBILE NAVIGATION
-    // ------------------------------------------
+    function calculateAmounts() {
+      const subtotal = selectedProduct.price * quantity;
 
-    const menuToggle = document.getElementById('menuToggle');
-    const mainNav = document.getElementById('mainNav');
+      // This is a display estimate only. A server must verify the code
+      // and calculate the final amount before accepting payment.
+      const discount = referralApplied
+        ? subtotal * REFERRAL_DISCOUNT_RATE
+        : 0;
 
-    menuToggle.addEventListener('click', () => {
-      const isOpen = mainNav.classList.toggle('open');
+      const total = subtotal - discount;
 
-      menuToggle.textContent = isOpen ? '✕' : '☰';
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-      menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+      return { subtotal, discount, total };
+    }
+
+    function updateSummary() {
+      if (!selectedProduct || selectedProduct.enquiryOnly) return;
+
+      const amounts = calculateAmounts();
+
+      elements.productName.textContent = selectedProduct.name;
+      elements.summaryProduct.textContent = selectedProduct.name;
+      elements.summaryQuantity.textContent = quantity;
+
+      elements.unitPrice.textContent = money(selectedProduct.price);
+      elements.subtotal.textContent = money(amounts.subtotal);
+      elements.grandTotal.textContent = money(amounts.total);
+
+      if (referralApplied) {
+        elements.discountRow.style.display = "flex";
+        elements.discountAmount.textContent = "−" + money(amounts.discount);
+      } else {
+        elements.discountRow.style.display = "none";
+      }
+    }
+
+    function applyReferralCode() {
+      const code = elements.referralCode.value.trim().toUpperCase();
+
+      if (!code) {
+        clearReferral();
+        setReferralMessage("Please enter a student referral code.", "error");
+        return;
+      }
+
+      if (selectedProduct.enquiryOnly) {
+        setReferralMessage("Referral discounts are available on priced watches only.", "error");
+        return;
+      }
+
+      if (!/^[A-Z0-9-]{4,40}$/.test(code)) {
+        clearReferral();
+        setReferralMessage("Please check the referral code format.", "error");
+        return;
+      }
+
+      /*
+        Frontend demonstration:
+        We attach the entered code to the order for server-side verification.
+        This page cannot establish whether the code belongs to an approved
+        Campus Money student. Do not treat this as final code validation.
+      */
+
+      appliedReferralCode = code;
+      referralApplied = true;
+
+      setReferralMessage(
+        "Code added for checkout verification. Your 5% discount is shown below, subject to approval.",
+        "success"
+      );
+
+      updateSummary();
+    }
+
+    function changeQuantity(amount) {
+      if (!selectedProduct || selectedProduct.enquiryOnly) return;
+
+      quantity = Math.max(1, Math.min(MAX_QUANTITY, quantity + amount));
+      elements.quantity.value = quantity;
+      updateSummary();
+    }
+
+    function saveCartAndContinue() {
+      if (!selectedProduct || selectedProduct.enquiryOnly) return;
+
+      const amounts = calculateAmounts();
+      const finish = elements.finishSelect.value;
+
+      /*
+        Compatibility:
+        Keeps the existing single-object kover_cart format used by the
+        previous KOVÉR product and buy pages.
+
+        The price property contains the estimated discounted unit price
+        when a referral code has been entered. Checkout MUST independently
+        validate the referral and recalculate the payable amount.
+      */
+
+      const discountedUnitPrice = amounts.total / quantity;
+
+      const cart = {
+        id: selectedProduct.id,
+        name: selectedProduct.name,
+        price: Number(discountedUnitPrice.toFixed(2)),
+        originalPrice: selectedProduct.price,
+        currency: selectedProduct.currency,
+        quantity: quantity,
+        image: selectedProduct.image,
+        finish: finish,
+
+        referralCode: referralApplied ? appliedReferralCode : "",
+        referralDiscountRate: referralApplied ? REFERRAL_DISCOUNT_RATE : 0,
+        referralDiscountAmount: Number(amounts.discount.toFixed(2)),
+
+        subtotal: Number(amounts.subtotal.toFixed(2)),
+        estimatedTotal: Number(amounts.total.toFixed(2)),
+
+        referralStatus: referralApplied
+          ? "pending_server_verification"
+          : "not_applied",
+
+        affiliateProgramme: referralApplied
+          ? "Campus Money Student Affiliate Programme"
+          : "",
+
+        commissionAmount: referralApplied ? 10 : 0,
+
+        createdAt: new Date().toISOString()
+      };
+
+      try {
+        localStorage.setItem("kover_cart", JSON.stringify(cart));
+
+        window.location.href = "checkout.html";
+      } catch (error) {
+        alert("We could not save your order details. Please check your browser settings and try again.");
+      }
+    }
+
+    // Product selection
+    elements.watchSelect.addEventListener("change", function() {
+      loadProduct(this.value);
     });
 
-    mainNav.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        mainNav.classList.remove('open');
-        menuToggle.textContent = '☰';
-        menuToggle.setAttribute('aria-expanded', 'false');
-      });
+    // Quantity controls
+    document.getElementById("decreaseQty").addEventListener("click", function() {
+      changeQuantity(-1);
     });
 
-    // ------------------------------------------
-    // COPYRIGHT YEAR
-    // ------------------------------------------
+    document.getElementById("increaseQty").addEventListener("click", function() {
+      changeQuantity(1);
+    });
 
-    document.getElementById('year').textContent = new Date().getFullYear();
+    // Referral actions
+    document.getElementById("applyReferral").addEventListener("click", applyReferralCode);
+
+    elements.referralCode.addEventListener("keydown", function(event) {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        applyReferralCode();
+      }
+    });
+
+    elements.referralCode.addEventListener("input", function() {
+      const current = this.value.trim().toUpperCase();
+
+      if (referralApplied && current !== appliedReferralCode) {
+        clearReferral();
+      }
+
+      this.value = current;
+    });
+
+    // Checkout
+    elements.checkoutButton.addEventListener("click", saveCartAndContinue);
+
+    // Mobile navigation
+    document.getElementById("mobileMenu").addEventListener("click", function() {
+      document.getElementById("mainNav").classList.toggle("open");
+    });
+
+    // Optional referral link support:
+    // buy.html?product=k001&ref=CM-EXAMPLE
+    const initialParams = new URLSearchParams(window.location.search);
+    const initialReferral = initialParams.get("ref");
+
+    if (initialReferral) {
+      elements.referralCode.value = initialReferral.toUpperCase();
+      applyReferralCode();
+    }
+
+    // Initialise selected product
+    loadProduct(getProductFromUrl());
+
+    // Footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
   </script>
 
 </body>
