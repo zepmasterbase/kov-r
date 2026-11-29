@@ -1,0 +1,1060 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f5ef">
+
+<title>Our Story | Komey KOVÉR — Time. Presence. Legacy.</title>
+
+<meta name="description" content="Discover the story behind Komey KOVÉR, an independent watch house built around timeless design, individuality and lasting value.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --cream: #f7f5ef;
+    --white: #ffffff;
+    --green: #123c32;
+    --green-dark: #0a2821;
+    --gold: #bd9860;
+    --gold-light: #e2c99c;
+    --ink: #202522;
+    --muted: #777d77;
+    --line: #e8e4da;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.7;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+}
+
+.container {
+    width: min(1160px, 90%);
+    margin: auto;
+}
+
+/* ANNOUNCEMENT */
+
+.announcement {
+    background: var(--green-dark);
+    color: white;
+    text-align: center;
+    padding: 9px 15px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* NAVIGATION */
+
+header {
+    background: rgba(247,245,239,.96);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+}
+
+.nav {
+    min-height: 82px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    color: var(--green);
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 29px;
+}
+
+.nav-links a {
+    color: #4c544e;
+    font-size: 11px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    transition: .3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--gold);
+}
+
+.nav-cta {
+    background: var(--green);
+    color: white !important;
+    padding: 13px 20px;
+}
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: 0;
+    color: var(--green);
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 590px;
+    background:
+        linear-gradient(90deg, rgba(6,29,23,.88), rgba(6,29,23,.35)),
+        url('assets/k001-wrist.jpg') center 45%/cover no-repeat;
+    display: flex;
+    align-items: center;
+    color: white;
+}
+
+.hero-content {
+    width: min(850px, 90%);
+    margin: auto;
+    padding: 100px 0;
+}
+
+.eyebrow {
+    color: var(--gold-light);
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: clamp(48px, 8vw, 88px);
+    line-height: 1.08;
+    margin-bottom: 25px;
+}
+
+.hero p {
+    max-width: 590px;
+    font-size: 15px;
+    color: #e2e9e3;
+    margin-bottom: 34px;
+}
+
+.primary-btn {
+    display: inline-block;
+    background: var(--gold-light);
+    color: var(--green-dark);
+    padding: 16px 27px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: .3s;
+}
+
+.primary-btn:hover {
+    background: white;
+}
+
+.secondary-btn {
+    display: inline-block;
+    border: 1px solid var(--gold-light);
+    color: white;
+    padding: 15px 27px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-left: 10px;
+    transition: .3s;
+}
+
+.secondary-btn:hover {
+    background: white;
+    color: var(--green);
+}
+
+/* INTRODUCTION */
+
+.intro {
+    padding: 105px 0;
+    text-align: center;
+}
+
+.intro-inner {
+    max-width: 850px;
+    margin: auto;
+}
+
+.section-label {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.intro h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--green);
+    font-size: clamp(35px, 5vw, 55px);
+    line-height: 1.2;
+    font-weight: 500;
+    margin-bottom: 25px;
+}
+
+.intro p {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 16px;
+}
+
+.signature {
+    color: var(--green);
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    margin-top: 30px;
+}
+
+/* STORY SPLIT */
+
+.story-section {
+    padding: 30px 0 105px;
+}
+
+.story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 75px;
+}
+
+.story-image {
+    min-height: 570px;
+    background:
+        url('assets/k001.jpg') center/cover no-repeat;
+    position: relative;
+}
+
+.story-image::after {
+    content: "KOVÉR";
+    position: absolute;
+    bottom: 22px;
+    left: 25px;
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    letter-spacing: 6px;
+    text-shadow: 0 2px 8px rgba(0,0,0,.6);
+}
+
+.story-copy .section-label {
+    text-align: left;
+}
+
+.story-copy h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--green);
+    font-size: clamp(34px, 4vw, 49px);
+    line-height: 1.2;
+    font-weight: 500;
+    margin-bottom: 24px;
+}
+
+.story-copy p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+/* PHILOSOPHY */
+
+.philosophy {
+    background: var(--green);
+    color: white;
+    padding: 100px 0;
+    text-align: center;
+}
+
+.philosophy .section-label {
+    color: var(--gold-light);
+}
+
+.philosophy h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 57px);
+    font-weight: 400;
+    margin-bottom: 18px;
+}
+
+.philosophy-intro {
+    max-width: 650px;
+    margin: 0 auto 55px;
+    color: #d2ded5;
+    font-size: 14px;
+}
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    text-align: center;
+}
+
+.value-card {
+    border: 1px solid rgba(226,201,156,.32);
+    padding: 37px 25px;
+    transition: .3s;
+}
+
+.value-card:hover {
+    border-color: var(--gold-light);
+    transform: translateY(-5px);
+}
+
+.value-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 37px;
+    color: var(--gold-light);
+    margin-bottom: 17px;
+}
+
+.value-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 400;
+    margin-bottom: 12px;
+}
+
+.value-card p {
+    color: #d1ddd5;
+    font-size: 12px;
+}
+
+/* NUMBERED EDITIONS */
+
+.editions {
+    padding: 110px 0;
+}
+
+.editions-grid {
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    align-items: center;
+    gap: 75px;
+}
+
+.editions-image {
+    min-height: 500px;
+    background:
+        url('assets/k001-detail.jpg') center/cover no-repeat;
+}
+
+.editions-copy h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--green);
+    font-size: clamp(35px, 4vw, 49px);
+    font-weight: 500;
+    line-height: 1.2;
+    margin-bottom: 22px;
+}
+
+.editions-copy p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.edition-note {
+    margin-top: 28px;
+    padding: 20px;
+    border-left: 3px solid var(--gold);
+    background: white;
+    color: var(--green);
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+}
+
+/* BRAND PROMISE */
+
+.promise {
+    background: #eeeae0;
+    padding: 90px 0;
+    text-align: center;
+}
+
+.promise h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--green);
+    font-size: clamp(34px, 5vw, 51px);
+    font-weight: 500;
+    margin-bottom: 18px;
+}
+
+.promise p {
+    max-width: 650px;
+    margin: auto;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* FEATURED PRODUCT */
+
+.featured {
+    padding: 105px 0;
+}
+
+.featured-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 70px;
+}
+
+.featured-image {
+    min-height: 510px;
+    background: url('assets/k001-wrist.jpg') center/cover no-repeat;
+}
+
+.featured-copy h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--green);
+    font-size: clamp(37px, 4vw, 52px);
+    font-weight: 500;
+    margin-bottom: 18px;
+}
+
+.featured-copy p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.product-label {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.green-btn {
+    display: inline-block;
+    background: var(--green);
+    color: white;
+    padding: 16px 27px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: .3s;
+}
+
+.green-btn:hover {
+    background: var(--gold);
+    color: var(--green-dark);
+}
+
+/* FINAL STATEMENT */
+
+.final-statement {
+    background: var(--green-dark);
+    color: white;
+    text-align: center;
+    padding: 105px 20px;
+}
+
+.final-statement .section-label {
+    color: var(--gold-light);
+}
+
+.final-statement h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 6vw, 68px);
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.final-statement p {
+    color: #d1ddd5;
+    font-size: 14px;
+    margin-bottom: 32px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #0b211c;
+    color: white;
+    padding: 65px 0 25px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 35px;
+    padding-bottom: 45px;
+}
+
+.footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    letter-spacing: 5px;
+    margin-bottom: 15px;
+}
+
+.footer-logo span {
+    color: var(--gold-light);
+}
+
+.footer-about p {
+    color: #bdc8c0;
+    font-size: 12px;
+    max-width: 260px;
+}
+
+.footer-column h4 {
+    color: var(--gold-light);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 10px;
+    margin-bottom: 20px;
+}
+
+.footer-column a {
+    display: block;
+    color: #c4cec7;
+    font-size: 12px;
+    margin-bottom: 12px;
+    transition: .3s;
+}
+
+.footer-column a:hover {
+    color: var(--gold-light);
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.13);
+    padding-top: 23px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    color: #aab6ae;
+    font-size: 10px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 82px;
+        left: 0;
+        right: 0;
+        background: var(--cream);
+        padding: 25px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+        border-bottom: 1px solid var(--line);
+        gap: 22px;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .story-grid,
+    .editions-grid,
+    .featured-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .story-image,
+    .editions-image,
+    .featured-image {
+        min-height: 430px;
+    }
+
+    .values-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media(max-width: 560px) {
+    .hero {
+        min-height: 510px;
+    }
+
+    .hero-content {
+        padding: 75px 0;
+    }
+
+    .secondary-btn {
+        margin: 12px 0 0;
+    }
+
+    .intro,
+    .philosophy,
+    .editions,
+    .featured {
+        padding: 75px 0;
+    }
+
+    .story-section {
+        padding-bottom: 75px;
+    }
+
+    .story-image,
+    .editions-image,
+    .featured-image {
+        min-height: 350px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px 18px;
+    }
+
+    .footer-about {
+        grid-column: 1 / -1;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ANNOUNCEMENT -->
+
+<div class="announcement">
+    KOMEY KOVÉR — TIME. PRESENCE. LEGACY.
+</div>
+
+<!-- NAVIGATION -->
+
+<header>
+    <div class="container nav">
+
+        <a href="index.html" class="logo">KOV<span>É</span>R</a>
+
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Open navigation"
+                aria-expanded="false">☰</button>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="collection.html">Collection</a>
+            <a href="about.html" class="active">Our Story</a>
+            <a href="tracking.html">Track Order</a>
+            <a href="contact.html">Contact</a>
+            <a href="collection.html" class="nav-cta">Discover KOVÉR</a>
+        </nav>
+
+    </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero">
+    <div class="container hero-content">
+
+        <div class="eyebrow">THE HOUSE OF KOMEY KOVÉR</div>
+
+        <h1>Beyond Time.<br>Rooted in Legacy.</h1>
+
+        <p>
+            An independent watch house built around timeless design,
+            individuality and lasting value. Created for those who
+            understand that what we wear can represent who we are.
+        </p>
+
+        <a href="collection.html" class="primary-btn">
+            Explore the Collection →
+        </a>
+
+        <a href="#our-story" class="secondary-btn">
+            Discover Our Story
+        </a>
+
+    </div>
+</section>
+
+<!-- INTRODUCTION -->
+
+<section class="intro" id="our-story">
+    <div class="container intro-inner">
+
+        <div class="section-label">OUR IDENTITY</div>
+
+        <h2>More Than a Measure of Time.</h2>
+
+        <p>
+            Komey KOVÉR is an independent watch house built around
+            timeless design, individuality and lasting value.
+        </p>
+
+        <p>
+            Our vision is to create distinctive timepieces that
+            represent more than the passing of time. They represent
+            ambition, identity and the legacy we choose to leave behind.
+        </p>
+
+        <p>
+            Through carefully curated collections, numbered editions
+            and a commitment to authenticity, we aim to build a brand
+            customers are proud to own and collectors are proud to keep.
+        </p>
+
+        <div class="signature">
+            Komey KOVÉR — Time. Presence. Legacy.
+        </div>
+
+    </div>
+</section>
+
+<!-- OUR STORY -->
+
+<section class="story-section">
+    <div class="container story-grid">
+
+        <div class="story-image" role="img"
+             aria-label="KOVÉR signature timepiece"></div>
+
+        <div class="story-copy">
+
+            <div class="section-label">THE STORY BEHIND THE HOUSE</div>
+
+            <h2>Designed to Mean Something.</h2>
+
+            <p>
+                We believe a timepiece should be more than an accessory.
+                It should be a reflection of personal character, ambition
+                and the moments that shape our lives.
+            </p>
+
+            <p>
+                Komey KOVÉR was conceived around a simple idea:
+                create a watch identity that stands for presence,
+                distinction and enduring meaning.
+            </p>
+
+            <p>
+                Our approach brings together considered design,
+                a distinctive brand identity and carefully curated
+                collections. Every release is an opportunity to
+                express a different chapter of the KOVÉR story.
+            </p>
+
+            <p>
+                We are building with a long-term vision — one that
+                values trust, authenticity and the relationship
+                between a timepiece and the person who owns it.
+            </p>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- PHILOSOPHY -->
+
+<section class="philosophy">
+    <div class="container">
+
+        <div class="section-label">WHAT DEFINES US</div>
+
+        <h2>Our Philosophy.</h2>
+
+        <p class="philosophy-intro">
+            Three principles guide the Komey KOVÉR identity.
+            They shape how we approach our collections and
+            the experience we aim to create.
+        </p>
+
+        <div class="values-grid">
+
+            <div class="value-card">
+                <div class="value-number">01</div>
+                <h3>Timeless Design</h3>
+                <p>
+                    We value considered aesthetics and distinctive
+                    details designed to remain meaningful beyond
+                    passing trends.
+                </p>
+            </div>
+
+            <div class="value-card">
+                <div class="value-number">02</div>
+                <h3>Individuality</h3>
+                <p>
+                    Every person has a story. Our vision is to create
+                    timepieces that become part of an individual's
+                    identity and personal expression.
+                </p>
+            </div>
+
+            <div class="value-card">
+                <div class="value-number">03</div>
+                <h3>Lasting Value</h3>
+                <p>
+                    We aim to build lasting relationships through
+                    authenticity, considered collections and
+                    meaningful ownership.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- NUMBERED EDITIONS -->
+
+<section class="editions">
+    <div class="container editions-grid">
+
+        <div class="editions-image"
+             role="img"
+             aria-label="Close-up detail of a KOVÉR timepiece"></div>
+
+        <div class="editions-copy">
+
+            <div class="section-label">THE COLLECTOR'S PERSPECTIVE</div>
+
+            <h2>Every Edition Has a Place in the Story.</h2>
+
+            <p>
+                We believe collections should be thoughtfully
+                developed rather than endlessly repeated.
+            </p>
+
+            <p>
+                Our vision includes carefully curated releases
+                and numbered editions that give each collection
+                its own identity and place within the KOVÉR story.
+            </p>
+
+            <p>
+                Authenticity, transparency and clear product
+                information are central to how we intend to
+                build trust with customers and collectors.
+            </p>
+
+            <div class="edition-note">
+                A timepiece is owned in the present,
+                but its meaning can last for generations.
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- BRAND PROMISE -->
+
+<section class="promise">
+    <div class="container">
+
+        <div class="section-label">OUR COMMITMENT</div>
+
+        <h2>Built on Identity. Guided by Authenticity.</h2>
+
+        <p>
+            We aim to create a brand where the product, presentation
+            and customer experience reflect the same values:
+            thoughtful design, honest communication and respect
+            for every person who chooses KOVÉR.
+        </p>
+
+    </div>
+</section>
+
+<!-- K001 FEATURE -->
+
+<section class="featured">
+    <div class="container featured-grid">
+
+        <div class="featured-image"
+             role="img"
+             aria-label="KOVÉR K001 timepiece"></div>
+
+        <div class="featured-copy">
+
+            <div class="product-label">THE SIGNATURE COLLECTION</div>
+
+            <h2>Meet the KOVÉR K001.</h2>
+
+            <p>
+                The K001 represents the beginning of our watch
+                house journey — a signature expression of the
+                KOVÉR identity.
+            </p>
+
+            <p>
+                It is the first chapter in a wider vision to build
+                distinctive collections with a clear identity
+                and a lasting relationship with their owners.
+            </p>
+
+            <a href="product.html" class="green-btn">
+                Discover the K001 →
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- FINAL STATEMENT -->
+
+<section class="final-statement">
+    <div class="container">
+
+        <div class="section-label">THE KOMEY KOVÉR SIGNATURE</div>
+
+        <h2>Time.<br>Presence.<br>Legacy.</h2>
+
+        <p>
+            More than the moments we measure.
+            It is the meaning we leave behind.
+        </p>
+
+        <a href="collection.html" class="primary-btn">
+            Explore KOVÉR →
+        </a>
+
+    </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div class="footer-about">
+                <div class="footer-logo">KOV<span>É</span>R</div>
+
+                <p>
+                    Komey KOVÉR is an independent watch house
+                    built around timeless design, individuality
+                    and lasting value.
+                </p>
+            </div>
+
+            <div class="footer-column">
+                <h4>Explore</h4>
+                <a href="index.html">Home</a>
+                <a href="collection.html">Collection</a>
+                <a href="about.html">Our Story</a>
+                <a href="product.html">K001 Timepiece</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>Customer Care</h4>
+                <a href="tracking.html">Track Order</a>
+                <a href="shipping.html">Shipping</a>
+                <a href="returns.html">Returns</a>
+                <a href="warranty.html">Warranty</a>
+                <a href="faq.html">FAQ</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>Connect</h4>
+                <a href="contact.html">Contact Us</a>
+                <a href="mailto:YOUR_EMAIL@example.com">Email KOVÉR</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms & Conditions</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <span>© <span id="year"></span> Komey KOVÉR. All Rights Reserved.</span>
+            <span>TIME. PRESENCE. LEGACY.</span>
+        </div>
+
+    </div>
+</footer>
+
+<script>
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+
+menuToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+
+    const isOpen = navLinks.classList.contains('open');
+
+    menuToggle.textContent = isOpen ? '✕' : '☰';
+    menuToggle.setAttribute('aria-expanded', isOpen);
+});
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.textContent = '☰';
+        menuToggle.setAttribute('aria-expanded', 'false');
+    });
+});
+
+document.getElementById('year').textContent =
+    new Date().getFullYear();
+</script>
+
+</body>
+</html>
