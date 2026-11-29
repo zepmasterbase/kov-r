@@ -2,1199 +2,1497 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#071A15">
-  <title>Purchase Your KOVÉR Watch | Komey KOVÉR</title>
-  <meta name="description" content="Discover your KOVÉR timepiece. Shop the collection and receive 5% off with an approved Campus Money student referral code.">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --green: #071A15;
-      --green-light: #102B23;
-      --gold: #C8A96B;
-      --ivory: #F4F0E7;
-      --muted: #A9A69E;
-      --black: #101010;
-      --line: rgba(200,169,107,.23);
-      --white: #fff;
-      --danger: #e58d80;
-      --success: #9dc9a8;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--green);
-      color: var(--ivory);
-      font-family: 'DM Sans', sans-serif;
-      line-height: 1.6;
-    }
-
-    a { color: inherit; text-decoration: none; }
-
-    button, input, select { font: inherit; }
-
-    button { cursor: pointer; }
-
-    .announcement {
-      background: var(--gold);
-      color: #17130c;
-      text-align: center;
-      padding: 9px 15px;
-      font-size: 11px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      font-weight: 700;
-    }
-
-    header {
-      height: 82px;
-      padding: 0 6%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--line);
-      position: relative;
-      z-index: 10;
-      background: var(--green);
-    }
-
-    .logo {
-      font-family: 'Playfair Display', serif;
-      font-size: 25px;
-      letter-spacing: 2px;
-      font-weight: 600;
-    }
-
-    .logo span { color: var(--gold); }
-
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 30px;
-    }
-
-    nav a {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      color: #d4d0c6;
-      transition: color .2s;
-    }
-
-    nav a:hover { color: var(--gold); }
-
-    .nav-cta {
-      border: 1px solid var(--gold);
-      color: var(--gold);
-      padding: 10px 17px;
-    }
-
-    .mobile-menu {
-      display: none;
-      background: none;
-      border: 0;
-      color: var(--gold);
-      font-size: 25px;
-    }
-
-    .page-intro {
-      padding: 65px 20px 35px;
-      text-align: center;
-    }
-
-    .eyebrow {
-      color: var(--gold);
-      font-size: 10px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      font-weight: 700;
-      margin-bottom: 13px;
-    }
-
-    h1, h2, h3 {
-      font-family: 'Playfair Display', serif;
-      font-weight: 500;
-    }
-
-    h1 {
-      font-size: clamp(36px, 5vw, 58px);
-      line-height: 1.12;
-      margin-bottom: 13px;
-    }
-
-    .page-intro p {
-      color: var(--muted);
-      font-size: 14px;
-      max-width: 540px;
-      margin: auto;
-    }
-
-    .purchase-layout {
-      width: min(1120px, 90%);
-      margin: 25px auto 100px;
-      display: grid;
-      grid-template-columns: 1.05fr .95fr;
-      gap: 65px;
-      align-items: start;
-    }
-
-    .product-panel {
-      position: sticky;
-      top: 25px;
-    }
-
-    .product-image-wrap {
-      background: #0d211b;
-      border: 1px solid var(--line);
-      overflow: hidden;
-      position: relative;
-    }
-
-    .product-image {
-      display: block;
-      width: 100%;
-      aspect-ratio: 1 / 1.08;
-      object-fit: cover;
-      transition: opacity .2s;
-    }
-
-    .image-label {
-      position: absolute;
-      bottom: 18px;
-      left: 18px;
-      background: rgba(7,26,21,.88);
-      border: 1px solid var(--line);
-      color: var(--gold);
-      padding: 8px 13px;
-      font-size: 9px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-
-    .product-caption {
-      padding: 22px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .product-caption h2 {
-      font-size: 29px;
-      margin-bottom: 5px;
-    }
-
-    .product-caption p {
-      font-size: 11px;
-      color: var(--muted);
-      letter-spacing: 1.3px;
-      text-transform: uppercase;
-    }
-
-    .product-note {
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      margin-top: 20px;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .product-note strong { color: var(--gold); }
-
-    .gold-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--gold);
-      margin-top: 7px;
-      flex-shrink: 0;
-    }
-
-    .form-panel {
-      padding-top: 5px;
-    }
-
-    .section-heading {
-      font-family: 'Playfair Display', serif;
-      font-size: 26px;
-      margin-bottom: 5px;
-    }
-
-    .section-subtitle {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 27px;
-    }
-
-    .field { margin-bottom: 23px; }
-
-    .field label {
-      display: block;
-      color: #ded9cd;
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    .field select,
-    .field input {
-      width: 100%;
-      min-height: 51px;
-      padding: 13px 15px;
-      color: var(--ivory);
-      background: #0c211a;
-      border: 1px solid var(--line);
-      border-radius: 0;
-      outline: none;
-    }
-
-    .field select:focus,
-    .field input:focus {
-      border-color: var(--gold);
-    }
-
-    .field select option {
-      background: var(--green);
-      color: var(--ivory);
-    }
-
-    .field input::placeholder { color: #77766f; }
-
-    .field-help {
-      color: var(--muted);
-      font-size: 10px;
-      margin-top: 7px;
-    }
-
-    .quantity-control {
-      display: flex;
-      align-items: center;
-      border: 1px solid var(--line);
-      width: 145px;
-      height: 48px;
-    }
-
-    .quantity-control button {
-      width: 45px;
-      height: 100%;
-      color: var(--gold);
-      background: transparent;
-      border: 0;
-      font-size: 20px;
-    }
-
-    .quantity-control input {
-      width: 55px;
-      height: 100%;
-      text-align: center;
-      background: transparent;
-      border: 0;
-      color: var(--ivory);
-      outline: none;
-    }
-
-    .referral-box {
-      background: rgba(200,169,107,.055);
-      border: 1px solid var(--line);
-      padding: 22px;
-      margin: 30px 0;
-    }
-
-    .referral-heading {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 8px;
-    }
-
-    .referral-icon {
-      width: 35px;
-      height: 35px;
-      border: 1px solid var(--gold);
-      display: grid;
-      place-items: center;
-      color: var(--gold);
-      font-size: 17px;
-    }
-
-    .referral-heading h3 {
-      font-size: 19px;
-    }
-
-    .referral-box > p {
-      color: var(--muted);
-      font-size: 11px;
-      margin-bottom: 16px;
-    }
-
-    .referral-input-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px;
-    }
-
-    .referral-input-row input {
-      min-width: 0;
-      padding: 13px;
-      background: #091b15;
-      border: 1px solid var(--line);
-      color: var(--ivory);
-      outline: none;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      font-size: 12px;
-    }
-
-    .referral-input-row input:focus { border-color: var(--gold); }
-
-    .apply-button {
-      background: transparent;
-      border: 1px solid var(--gold);
-      color: var(--gold);
-      padding: 0 17px;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    .apply-button:hover {
-      background: var(--gold);
-      color: var(--green);
-    }
-
-    .referral-message {
-      min-height: 19px;
-      margin-top: 10px;
-      font-size: 11px;
-    }
-
-    .referral-message.success { color: var(--success); }
-    .referral-message.error { color: var(--danger); }
-
-    .referral-fineprint {
-      font-size: 10px !important;
-      margin: 10px 0 0 !important;
-      color: #8e8c83 !important;
-    }
-
-    .summary {
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      padding: 21px 0;
-      margin-top: 28px;
-    }
-
-    .summary h3 {
-      font-size: 21px;
-      margin-bottom: 18px;
-    }
-
-    .summary-line {
-      display: flex;
-      justify-content: space-between;
-      gap: 15px;
-      margin: 12px 0;
-      font-size: 12px;
-      color: #c6c1b6;
-    }
-
-    .summary-line span:last-child {
-      text-align: right;
-      color: var(--ivory);
-    }
-
-    .discount-line span:last-child { color: var(--success); }
-
-    .summary-total {
-      border-top: 1px solid var(--line);
-      margin-top: 17px;
-      padding-top: 18px;
-      align-items: center;
-    }
-
-    .summary-total span:first-child {
-      font-size: 12px;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-      color: var(--gold);
-    }
-
-    .summary-total span:last-child {
-      font-family: 'Playfair Display', serif;
-      font-size: 30px;
-      color: var(--gold);
-    }
-
-    .checkout-button {
-      width: 100%;
-      min-height: 57px;
-      background: var(--gold);
-      border: 1px solid var(--gold);
-      color: #16130d;
-      font-size: 11px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      font-weight: 700;
-      margin-top: 23px;
-      transition: .2s;
-    }
-
-    .checkout-button:hover {
-      background: transparent;
-      color: var(--gold);
-    }
-
-    .checkout-button:disabled {
-      opacity: .45;
-      cursor: not-allowed;
-    }
-
-    .secure-note {
-      color: var(--muted);
-      font-size: 10px;
-      text-align: center;
-      margin-top: 13px;
-    }
-
-    .payment-note {
-      margin-top: 27px;
-      padding: 17px;
-      background: rgba(255,255,255,.025);
-      border-left: 2px solid var(--gold);
-      color: var(--muted);
-      font-size: 11px;
-    }
-
-    .payment-note strong { color: var(--ivory); }
-
-    .trust-strip {
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      padding: 25px 5%;
-      display: flex;
-      justify-content: center;
-      gap: 65px;
-      flex-wrap: wrap;
-      color: var(--muted);
-      font-size: 10px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    .trust-strip span::before {
-      content: "✦";
-      color: var(--gold);
-      margin-right: 9px;
-    }
-
-    footer {
-      padding: 55px 6% 25px;
-      background: #05120f;
-    }
-
-    .footer-top {
-      display: flex;
-      justify-content: space-between;
-      gap: 40px;
-      flex-wrap: wrap;
-      padding-bottom: 35px;
-    }
-
-    .footer-brand p {
-      color: var(--muted);
-      font-size: 11px;
-      margin-top: 10px;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-      align-items: center;
-    }
-
-    .footer-links a {
-      color: #c3bfb4;
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-
-    .footer-bottom {
-      border-top: 1px solid var(--line);
-      padding-top: 20px;
-      display: flex;
-      justify-content: space-between;
-      gap: 15px;
-      flex-wrap: wrap;
-      color: #77786f;
-      font-size: 10px;
-    }
-
-    .enquiry-message {
-      display: none;
-      padding: 20px;
-      border: 1px solid var(--gold);
-      margin-top: 20px;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .enquiry-message a {
-      display: inline-block;
-      color: var(--gold);
-      margin-top: 10px;
-      text-decoration: underline;
-    }
-
-    @media (max-width: 850px) {
-      .purchase-layout {
-        grid-template-columns: 1fr;
-        gap: 35px;
-        width: min(650px, 90%);
-      }
-
-      .product-panel { position: static; }
-      .product-image { aspect-ratio: 1 / .85; }
-      .trust-strip { gap: 20px; }
-    }
-
-    @media (max-width: 650px) {
-      header { height: 70px; padding: 0 5%; }
-      .logo { font-size: 21px; }
-      .mobile-menu { display: block; }
-
-      nav {
-        display: none;
-        position: absolute;
-        top: 70px;
-        left: 0;
-        right: 0;
-        background: #061711;
-        padding: 25px;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 22px;
-        border-bottom: 1px solid var(--line);
-      }
-
-      nav.open { display: flex; }
-
-      .page-intro { padding: 48px 20px 20px; }
-      .purchase-layout { margin-top: 20px; }
-      .referral-box { padding: 17px; }
-      .referral-input-row { grid-template-columns: 1fr; }
-      .apply-button { min-height: 43px; }
-      .trust-strip { flex-direction: column; align-items: center; }
-      .footer-top { flex-direction: column; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071A15">
+
+<title>Acquire a Timepiece | Komey KOVÉR</title>
+<meta name="description" content="Acquire your Komey KOVÉR timepiece. Explore the collection, apply a Campus Money student referral code and arrange worldwide DHL Express delivery.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --emerald:#071A15;
+  --emerald2:#102A22;
+  --gold:#C8A96B;
+  --ivory:#F4F0E7;
+  --muted:#A9A79F;
+  --line:rgba(200,169,107,.22);
+  --dark:#050807;
+  --success:#9CCB9C;
+  --danger:#E5A19A;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--dark);
+  color:var(--ivory);
+  font-family:'DM Sans',sans-serif;
+  line-height:1.65;
+}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+button{cursor:pointer}
+img{max-width:100%;display:block}
+
+.topbar{
+  background:var(--gold);
+  color:#111;
+  text-align:center;
+  padding:9px 14px;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+header{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(5,8,7,.96);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  max-width:1250px;
+  min-height:78px;
+  padding:0 28px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.brand{
+  font-family:'Playfair Display',serif;
+  font-size:23px;
+  letter-spacing:3px;
+  white-space:nowrap;
+}
+.brand span{color:var(--gold)}
+.navlinks{
+  display:flex;
+  align-items:center;
+  gap:25px;
+}
+.navlinks a{
+  color:#D0CEC6;
+  font-size:10px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+}
+.navlinks a:hover{color:var(--gold)}
+.navlinks .nav-active{color:var(--gold)}
+.menu-btn{
+  display:none;
+  border:1px solid var(--line);
+  color:var(--gold);
+  background:none;
+  padding:7px 12px;
+  font-size:20px;
+}
+
+.hero{
+  min-height:390px;
+  display:flex;
+  align-items:center;
+  background:
+    linear-gradient(90deg,rgba(3,9,7,.94),rgba(3,9,7,.64),rgba(3,9,7,.2)),
+    url('assets/k001-hero.jpeg') center 48%/cover no-repeat;
+}
+.hero-inner{
+  max-width:1250px;
+  width:100%;
+  margin:auto;
+  padding:75px 28px;
+}
+.eyebrow{
+  color:var(--gold);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  margin-bottom:17px;
+}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-weight:400;
+  font-size:clamp(43px,7vw,72px);
+  line-height:1.1;
+  max-width:750px;
+}
+.hero h1 span{color:var(--gold)}
+.hero p{
+  max-width:510px;
+  margin-top:20px;
+  color:#D0CEC6;
+  font-size:13px;
+  line-height:2;
+}
+
+.page{
+  max-width:1200px;
+  margin:auto;
+  padding:55px 28px 100px;
+}
+.breadcrumb{
+  color:var(--muted);
+  font-size:11px;
+  margin-bottom:35px;
+}
+.breadcrumb a{color:var(--gold)}
+
+.section-heading{
+  font-family:'Playfair Display',serif;
+  font-weight:400;
+  font-size:30px;
+  margin-bottom:8px;
+}
+.section-intro{
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:25px;
+}
+.layout{
+  display:grid;
+  grid-template-columns:minmax(0,1.45fr) minmax(310px,.8fr);
+  gap:35px;
+  align-items:start;
+}
+.left-column{min-width:0}
+.panel{
+  background:linear-gradient(145deg,#101D17,#0A100D);
+  border:1px solid var(--line);
+  padding:27px;
+  margin-bottom:20px;
+}
+.panel-title{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:22px;
+}
+.panel-title h2{
+  font-family:'Playfair Display',serif;
+  font-weight:400;
+  font-size:23px;
+}
+.step{
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:2px;
+  font-weight:700;
+}
+
+.product-list{
+  display:grid;
+  gap:12px;
+}
+.product-option{
+  display:grid;
+  grid-template-columns:100px 1fr auto;
+  align-items:center;
+  gap:17px;
+  padding:13px;
+  border:1px solid rgba(255,255,255,.1);
+  background:rgba(255,255,255,.018);
+  cursor:pointer;
+  transition:.2s;
+}
+.product-option:hover,
+.product-option.selected{
+  border-color:var(--gold);
+  background:rgba(200,169,107,.06);
+}
+.product-option img{
+  width:100px;
+  height:105px;
+  object-fit:cover;
+  background:#111;
+}
+.product-name{
+  font-family:'Playfair Display',serif;
+  font-size:19px;
+  margin-bottom:3px;
+}
+.product-description{
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:.5px;
+}
+.product-price{
+  color:var(--gold);
+  font-size:15px;
+  font-weight:700;
+  white-space:nowrap;
+}
+.product-select{
+  width:18px;
+  height:18px;
+  accent-color:var(--gold);
+}
+
+.field-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+.field{margin-bottom:16px}
+.field.full{grid-column:1/-1}
+.field label{
+  display:block;
+  color:#D8D4C9;
+  font-size:10px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  margin-bottom:7px;
+}
+.field input,
+.field select{
+  width:100%;
+  min-height:47px;
+  background:#070D0A;
+  border:1px solid rgba(200,169,107,.25);
+  color:var(--ivory);
+  padding:12px 13px;
+  border-radius:0;
+  outline:none;
+  font-size:12px;
+}
+.field input:focus,
+.field select:focus{
+  border-color:var(--gold);
+}
+.field select option{
+  background:#071A15;
+  color:var(--ivory);
+}
+.field input::placeholder{color:#777970}
+
+.helper{
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.8;
+  margin-top:7px;
+}
+.gold-text{color:var(--gold)}
+.notice{
+  border-left:2px solid var(--gold);
+  background:rgba(200,169,107,.07);
+  padding:13px 15px;
+  color:#C8C2B4;
+  font-size:11px;
+  line-height:1.8;
+  margin-top:13px;
+}
+.notice strong{color:var(--ivory)}
+.status{
+  font-size:11px;
+  margin-top:10px;
+  min-height:17px;
+}
+.status.success{color:var(--success)}
+.status.error{color:var(--danger)}
+
+.shipping-choice{
+  border:1px solid var(--gold);
+  padding:17px;
+  background:rgba(200,169,107,.055);
+}
+.shipping-choice-top{
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  align-items:center;
+}
+.shipping-choice h3{
+  font-family:'Playfair Display',serif;
+  font-size:18px;
+  font-weight:400;
+}
+.shipping-choice .price{
+  color:var(--gold);
+  font-weight:700;
+  font-size:17px;
+}
+.shipping-sub{
+  color:var(--muted);
+  font-size:10px;
+  margin-top:5px;
+}
+.shipping-estimate{
+  color:var(--gold);
+  font-size:12px;
+  margin-top:13px;
+}
+.summary{
+  position:sticky;
+  top:100px;
+}
+.summary-card{
+  border:1px solid var(--line);
+  background:linear-gradient(150deg,#12251D,#08100C);
+  padding:27px;
+}
+.summary h2{
+  font-family:'Playfair Display',serif;
+  font-weight:400;
+  font-size:25px;
+  margin-bottom:20px;
+}
+.summary-product{
+  display:flex;
+  gap:14px;
+  align-items:center;
+  padding-bottom:20px;
+  border-bottom:1px solid var(--line);
+}
+.summary-product img{
+  width:75px;
+  height:82px;
+  object-fit:cover;
+}
+.summary-product h3{
+  font-family:'Playfair Display',serif;
+  font-size:17px;
+  font-weight:400;
+}
+.summary-product p{
+  color:var(--muted);
+  font-size:10px;
+}
+.summary-lines{padding:18px 0}
+.summary-line{
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  color:#C2C0B8;
+  font-size:11px;
+  margin:12px 0;
+}
+.summary-line strong{
+  color:var(--ivory);
+  font-weight:600;
+  text-align:right;
+}
+.summary-line.discount strong{color:var(--success)}
+.summary-total{
+  border-top:1px solid var(--line);
+  padding-top:18px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+.summary-total span{
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+.summary-total strong{
+  font-family:'Playfair Display',serif;
+  color:var(--gold);
+  font-size:27px;
+  font-weight:400;
+}
+.summary-footnote{
+  color:var(--muted);
+  font-size:10px;
+  margin-top:16px;
+  line-height:1.8;
+}
+.primary-btn{
+  display:block;
+  width:100%;
+  border:0;
+  background:var(--gold);
+  color:#111;
+  padding:16px 20px;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  font-size:10px;
+  font-weight:700;
+  transition:.2s;
+  margin-top:22px;
+}
+.primary-btn:hover{
+  background:var(--ivory);
+  transform:translateY(-2px);
+}
+.primary-btn:disabled{
+  opacity:.45;
+  cursor:not-allowed;
+  transform:none;
+}
+.secondary-btn{
+  display:inline-block;
+  padding:12px 17px;
+  border:1px solid var(--gold);
+  color:var(--gold);
+  background:none;
+  font-size:10px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+.secondary-btn:hover{background:rgba(200,169,107,.08)}
+.trust-list{
+  display:grid;
+  gap:13px;
+  margin-top:22px;
+}
+.trust-item{
+  display:flex;
+  gap:10px;
+  color:#B8B6AE;
+  font-size:10px;
+  align-items:flex-start;
+}
+.trust-item span{color:var(--gold)}
+
+.affiliate-banner{
+  background:linear-gradient(110deg,#142D23,#09130E);
+  border:1px solid var(--line);
+  padding:24px;
+  margin-bottom:20px;
+}
+.affiliate-banner h3{
+  font-family:'Playfair Display',serif;
+  font-size:22px;
+  font-weight:400;
+  margin-bottom:7px;
+}
+.affiliate-banner p{
+  color:#B8B6AE;
+  font-size:11px;
+  line-height:1.8;
+}
+.affiliate-banner strong{color:var(--gold)}
+
+.footer{
+  background:#030605;
+  border-top:1px solid var(--line);
+  padding:50px 28px 25px;
+}
+.footer-inner{max-width:1200px;margin:auto}
+.footer-top{
+  display:grid;
+  grid-template-columns:1.4fr 1fr 1fr;
+  gap:40px;
+  padding-bottom:35px;
+}
+.footer-brand{
+  font-family:'Playfair Display',serif;
+  font-size:23px;
+  letter-spacing:2px;
+  margin-bottom:12px;
+}
+.footer-brand span{color:var(--gold)}
+.footer-description{
+  color:#93958D;
+  max-width:320px;
+  font-size:11px;
+  line-height:2;
+}
+.footer-col h4{
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:2px;
+  margin-bottom:14px;
+}
+.footer-col a{
+  display:block;
+  color:#AAA99F;
+  font-size:11px;
+  margin:9px 0;
+}
+.footer-col a:hover{color:var(--gold)}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.08);
+  padding-top:20px;
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  color:#777970;
+  font-size:10px;
+}
+
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr}
+  .summary{position:static}
+  .navlinks{
+    display:none;
+    position:absolute;
+    top:78px;
+    left:0;
+    right:0;
+    padding:25px;
+    background:#050807;
+    border-bottom:1px solid var(--line);
+    flex-direction:column;
+    align-items:stretch;
+  }
+  .navlinks.open{display:flex}
+  .menu-btn{display:block}
+}
+@media(max-width:600px){
+  .nav{padding:0 18px;min-height:70px}
+  .brand{font-size:19px}
+  .navlinks{top:70px}
+  .hero{min-height:330px}
+  .hero-inner{padding:60px 21px}
+  .page{padding:35px 16px 70px}
+  .panel{padding:19px}
+  .product-option{
+    grid-template-columns:76px 1fr auto;
+    gap:10px;
+    padding:9px;
+  }
+  .product-option img{width:76px;height:83px}
+  .product-name{font-size:16px}
+  .product-price{font-size:12px}
+  .field-grid{grid-template-columns:1fr}
+  .field.full{grid-column:auto}
+  .footer-top{grid-template-columns:1fr 1fr;gap:25px}
+  .footer-top>div:first-child{grid-column:1/-1}
+  .footer-bottom{flex-direction:column}
+}
+</style>
 </head>
 
 <body>
 
-  <div class="announcement">
-    Beyond Time. Rooted in Legacy.
-  </div>
+<div class="topbar">KOMEY KOVÉR · TIME. PRESENCE. LEGACY.</div>
 
-  <header>
-    <a href="index.html" class="logo">KOMEY <span>KOVÉR</span></a>
-
-    <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
-
-    <nav id="mainNav">
+<header>
+  <nav class="nav">
+    <a href="index.html" class="brand">KOMEY <span>KOVÉR</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+    <div class="navlinks" id="navLinks">
       <a href="index.html">Home</a>
       <a href="collection.html">Collection</a>
       <a href="about.html">Our Story</a>
+      <a href="faq.html">Client Care</a>
       <a href="contact.html">Contact</a>
-      <a href="faq.html">Help</a>
-      <a href="collection.html" class="nav-cta">Explore Watches</a>
-    </nav>
-  </header>
+      <a href="buy.html" class="nav-active">Acquire</a>
+    </div>
+  </nav>
+</header>
 
-  <section class="page-intro">
-    <div class="eyebrow">The KOVÉR Experience</div>
-    <h1>Make It Yours.</h1>
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">The KOVÉR Acquisition Experience</div>
+    <h1>Make time<br><span>your own.</span></h1>
     <p>
-      Choose your timepiece, personalise your selection and prepare to own
-      a piece of the KOVÉR story.
+      Select your timepiece, arrange your delivery destination and
+      complete your acquisition with clarity and confidence.
     </p>
-  </section>
+  </div>
+</section>
 
-  <main class="purchase-layout">
+<main class="page">
+  <div class="breadcrumb">
+    <a href="index.html">Home</a> &nbsp; / &nbsp; Acquire a Timepiece
+  </div>
 
-    <section class="product-panel">
-      <div class="product-image-wrap">
-        <img
-          id="productImage"
-          class="product-image"
-          src="assets/k001-hero.jpeg"
-          alt="Komey KOVÉR luxury timepiece"
-        >
-        <div class="image-label">Komey KOVÉR Collection</div>
-      </div>
+  <div class="layout">
 
-      <div class="product-caption">
-        <div class="eyebrow">Your Selected Timepiece</div>
-        <h2 id="productName">K001 Prestige</h2>
-        <p id="productCode">Signature Collection · K001</p>
-      </div>
+    <div class="left-column">
 
-      <div class="product-note">
-        <span class="gold-dot"></span>
-        <div>
-          <strong>Time. Presence. Legacy.</strong><br>
-          A KOVÉR timepiece is an expression of individuality and personal style.
-        </div>
-      </div>
-
-      <div class="product-note">
-        <span class="gold-dot"></span>
-        <div>
-          Explore the collection and select the timepiece that represents you.
-        </div>
-      </div>
-    </section>
-
-    <section class="form-panel">
-
-      <div id="purchaseForm">
-        <h2 class="section-heading">Your Order</h2>
-        <p class="section-subtitle">Review your selection before proceeding.</p>
-
-        <div class="field">
-          <label for="watchSelect">Select Your Timepiece</label>
-          <select id="watchSelect">
-            <option value="k001">K001 Prestige — $999</option>
-            <option value="a001">A001 The Heritage — $299</option>
-            <option value="r001">R001 Prestige — $599</option>
-            <option value="k001-mate">K001 Mate — Enquire for Price</option>
-          </select>
+      <section class="panel">
+        <div class="panel-title">
+          <h2>Select Your Timepiece</h2>
+          <span class="step">01 / COLLECTION</span>
         </div>
 
-        <div class="field">
-          <label for="finishSelect">Finish</label>
-          <select id="finishSelect">
-            <option value="Rose Gold / Black">Rose Gold / Black</option>
-            <option value="Black">Black</option>
-            <option value="As Presented">As Presented</option>
-          </select>
-          <div class="field-help">Available finish options depend on the selected model.</div>
+        <div class="product-list" id="productList">
+
+          <label class="product-option" data-product="k001">
+            <img src="assets/k001.jpeg" alt="KOVÉR K001 Prestige">
+            <div>
+              <div class="product-name">K001 Prestige</div>
+              <div class="product-description">SIGNATURE TIMEPIECE · ROSE GOLD / BLACK</div>
+              <div class="product-price">$999 USD</div>
+            </div>
+            <input class="product-select" type="radio" name="product" value="k001">
+          </label>
+
+          <label class="product-option" data-product="a001">
+            <img src="assets/a001.jpeg" alt="KOVÉR A001 The Heritage">
+            <div>
+              <div class="product-name">A001 The Heritage</div>
+              <div class="product-description">THE HERITAGE COLLECTION</div>
+              <div class="product-price">$299 USD</div>
+            </div>
+            <input class="product-select" type="radio" name="product" value="a001">
+          </label>
+
+          <label class="product-option" data-product="r001">
+            <img src="assets/r001.jpeg" alt="KOVÉR R001 Prestige">
+            <div>
+              <div class="product-name">R001 Prestige</div>
+              <div class="product-description">THE PRESTIGE COLLECTION</div>
+              <div class="product-price">$599 USD</div>
+            </div>
+            <input class="product-select" type="radio" name="product" value="r001">
+          </label>
+
+          <label class="product-option" data-product="k001-mate">
+            <img src="assets/k001-mate.jpeg" alt="KOVÉR K001 Mate">
+            <div>
+              <div class="product-name">K001 Mate</div>
+              <div class="product-description">ENQUIRY-ONLY TIMEPIECE</div>
+              <div class="product-price">Price on enquiry</div>
+            </div>
+            <input class="product-select" type="radio" name="product" value="k001-mate">
+          </label>
+
+        </div>
+        <p class="helper">Product prices are displayed in US dollars. K001 Mate is currently available by enquiry only.</p>
+        <div id="productMessage" class="status" aria-live="polite"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title">
+          <h2>Delivery Destination</h2>
+          <span class="step">02 / SHIPPING</span>
         </div>
 
-        <div class="field" id="quantityField">
-          <label>Quantity</label>
-          <div class="quantity-control">
-            <button type="button" id="decreaseQty" aria-label="Decrease quantity">−</button>
-            <input id="quantity" type="number" value="1" min="1" max="10" readonly>
-            <button type="button" id="increaseQty" aria-label="Increase quantity">+</button>
+        <div class="field-grid">
+          <div class="field full">
+            <label for="country">Country / Region *</label>
+            <select id="country" required>
+              <option value="">Select your destination</option>
+              <option value="ZA">South Africa</option>
+              <option value="BW">Botswana</option>
+              <option value="LS">Lesotho</option>
+              <option value="NA">Namibia</option>
+              <option value="SZ">Eswatini</option>
+              <option value="ZM">Zambia</option>
+              <option value="ZW">Zimbabwe</option>
+              <option value="MZ">Mozambique</option>
+              <option value="MW">Malawi</option>
+              <option value="AO">Angola</option>
+              <option value="NG">Nigeria</option>
+              <option value="GH">Ghana</option>
+              <option value="KE">Kenya</option>
+              <option value="UG">Uganda</option>
+              <option value="TZ">Tanzania</option>
+              <option value="RW">Rwanda</option>
+              <option value="ET">Ethiopia</option>
+              <option value="EG">Egypt</option>
+              <option value="MA">Morocco</option>
+              <option value="CI">Côte d’Ivoire</option>
+              <option value="SN">Senegal</option>
+              <option value="CM">Cameroon</option>
+              <option value="CD">Democratic Republic of the Congo</option>
+              <option value="MU">Mauritius</option>
+              <option value="SC">Seychelles</option>
+              <option value="GB">United Kingdom</option>
+              <option value="IE">Ireland</option>
+              <option value="FR">France</option>
+              <option value="DE">Germany</option>
+              <option value="IT">Italy</option>
+              <option value="ES">Spain</option>
+              <option value="PT">Portugal</option>
+              <option value="NL">Netherlands</option>
+              <option value="BE">Belgium</option>
+              <option value="CH">Switzerland</option>
+              <option value="AT">Austria</option>
+              <option value="SE">Sweden</option>
+              <option value="NO">Norway</option>
+              <option value="DK">Denmark</option>
+              <option value="FI">Finland</option>
+              <option value="PL">Poland</option>
+              <option value="GR">Greece</option>
+              <option value="TR">Türkiye</option>
+              <option value="US">United States</option>
+              <option value="CA">Canada</option>
+              <option value="MX">Mexico</option>
+              <option value="BR">Brazil</option>
+              <option value="AR">Argentina</option>
+              <option value="CL">Chile</option>
+              <option value="CO">Colombia</option>
+              <option value="AE">United Arab Emirates</option>
+              <option value="SA">Saudi Arabia</option>
+              <option value="QA">Qatar</option>
+              <option value="KW">Kuwait</option>
+              <option value="BH">Bahrain</option>
+              <option value="OM">Oman</option>
+              <option value="IN">India</option>
+              <option value="PK">Pakistan</option>
+              <option value="BD">Bangladesh</option>
+              <option value="SG">Singapore</option>
+              <option value="MY">Malaysia</option>
+              <option value="TH">Thailand</option>
+              <option value="ID">Indonesia</option>
+              <option value="PH">Philippines</option>
+              <option value="VN">Vietnam</option>
+              <option value="JP">Japan</option>
+              <option value="KR">South Korea</option>
+              <option value="CN">China</option>
+              <option value="HK">Hong Kong</option>
+              <option value="TW">Taiwan</option>
+              <option value="AU">Australia</option>
+              <option value="NZ">New Zealand</option>
+              <option value="OTHER">Other country / territory</option>
+            </select>
+            <p class="helper">This is a destination selector, not a live DHL serviceability check. Other destinations require a manual shipping enquiry.</p>
+          </div>
+
+          <div class="field">
+            <label for="firstName">First name *</label>
+            <input id="firstName" autocomplete="given-name" placeholder="First name" required>
+          </div>
+          <div class="field">
+            <label for="lastName">Last name *</label>
+            <input id="lastName" autocomplete="family-name" placeholder="Last name" required>
+          </div>
+          <div class="field full">
+            <label for="email">Email address *</label>
+            <input id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          </div>
+          <div class="field full">
+            <label for="phone">Telephone number *</label>
+            <input id="phone" type="tel" autocomplete="tel" placeholder="+ country code and number" required>
+          </div>
+          <div class="field full">
+            <label for="address">Street address *</label>
+            <input id="address" autocomplete="street-address" placeholder="Street address and building number" required>
+          </div>
+          <div class="field">
+            <label for="city">City *</label>
+            <input id="city" autocomplete="address-level2" placeholder="City" required>
+          </div>
+          <div class="field">
+            <label for="region">State / Province / Region</label>
+            <input id="region" autocomplete="address-level1" placeholder="State or province">
+          </div>
+          <div class="field">
+            <label for="postal">Postal / ZIP code *</label>
+            <input id="postal" autocomplete="postal-code" placeholder="Postal code" required>
+          </div>
+          <div class="field">
+            <label for="deliveryNotes">Delivery instructions</label>
+            <input id="deliveryNotes" placeholder="Optional instructions">
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title">
+          <h2>Express Delivery</h2>
+          <span class="step">03 / DHL</span>
+        </div>
+
+        <div class="shipping-choice">
+          <div class="shipping-choice-top">
+            <div>
+              <h3>DHL Express Worldwide</h3>
+              <div class="shipping-sub">International courier delivery · Tracking subject to service availability</div>
+            </div>
+            <div class="price" id="shippingPrice">Select country</div>
+          </div>
+          <div class="shipping-estimate" id="shippingMessage">
+            Choose your delivery country to see the proposed shipping estimate.
           </div>
         </div>
 
-        <section class="referral-box">
-          <div class="referral-heading">
-            <div class="referral-icon">✦</div>
-            <h3>Campus Money Rewards</h3>
-          </div>
+        <div class="notice">
+          <strong>Important shipping information</strong><br>
+          These are provisional KOVÉR customer shipping estimates, not live DHL rates.
+          Final shipping charges and delivery availability must be confirmed against
+          DHL's quotation for the destination before payment is accepted.
+        </div>
 
+        <div class="notice">
+          <strong>Customs, duties and taxes</strong><br>
+          International orders may be subject to import duties, VAT, customs clearance
+          charges or other local taxes. Unless expressly confirmed otherwise in writing,
+          these charges are not included in the displayed product price or estimated
+          shipping amount and may be payable by the recipient.
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title">
+          <h2>Campus Money Referral</h2>
+          <span class="step">04 / STUDENT BENEFIT</span>
+        </div>
+
+        <div class="affiliate-banner">
+          <h3>KOVÉR × Campus Money</h3>
           <p>
-            Shopping with a student referral code? Enter it below to receive
-            5% off your qualifying KOVÉR purchase.
+            Have a referral code from an approved Campus Money student?
+            Enter it below to request the proposed <strong>5% timepiece discount</strong>.
+            The code must be verified before the discount can be honoured.
           </p>
+        </div>
 
-          <div class="referral-input-row">
-            <input
-              type="text"
-              id="referralCode"
-              placeholder="ENTER STUDENT CODE"
-              maxlength="40"
-              autocomplete="off"
-              aria-label="Student referral code"
-            >
-            <button type="button" class="apply-button" id="applyReferral">
-              Apply Code
-            </button>
-          </div>
-
-          <div id="referralMessage" class="referral-message" aria-live="polite"></div>
-
-          <p class="referral-fineprint">
-            The 5% discount is subject to referral-code verification and
-            programme terms. Only approved student codes qualify.
+        <div class="field">
+          <label for="referralCode">Student referral code</label>
+          <input id="referralCode" placeholder="Enter your student referral code" maxlength="40">
+          <p class="helper">
+            Example format: CM-XXXXXX. The example is illustrative, not an active referral code.
           </p>
-        </section>
+          <div id="referralMessage" class="status" aria-live="polite"></div>
+        </div>
 
-        <section class="summary">
-          <h3>Order Summary</h3>
+        <button type="button" class="secondary-btn" id="applyReferral">Apply referral code</button>
 
-          <div class="summary-line">
-            <span>Selected Watch</span>
-            <span id="summaryProduct">K001 Prestige</span>
-          </div>
+        <div class="notice">
+          Referral discount eligibility is subject to verification by the Campus Money
+          and KOVÉR systems. This page provides a discount preview only. A typed code
+          is not proof of eligibility or a confirmed discount.
+        </div>
+      </section>
 
-          <div class="summary-line">
-            <span>Quantity</span>
-            <span id="summaryQuantity">1</span>
-          </div>
+      <section class="panel">
+        <div class="panel-title">
+          <h2>Review & Continue</h2>
+          <span class="step">05 / CONFIRMATION</span>
+        </div>
 
-          <div class="summary-line">
-            <span>Price per Watch</span>
-            <span id="unitPrice">$999.00</span>
-          </div>
+        <div class="field">
+          <label style="display:flex;gap:10px;align-items:flex-start;text-transform:none;letter-spacing:0;font-size:11px">
+            <input type="checkbox" id="policyAgree" style="width:16px;height:16px;min-height:16px;accent-color:#C8A96B;flex-shrink:0">
+            <span>
+              I confirm that my delivery details are accurate and have read the
+              <a href="terms.html" class="gold-text">Terms & Conditions</a>,
+              <a href="shipping.html" class="gold-text">Shipping Policy</a> and
+              <a href="privacy.html" class="gold-text">Privacy Policy</a>.
+              I understand that the displayed international shipping amount is provisional
+              until confirmed by KOVÉR.
+            </span>
+          </label>
+        </div>
 
-          <div class="summary-line">
-            <span>Subtotal</span>
-            <span id="subtotal">$999.00</span>
-          </div>
+        <div id="formMessage" class="status" aria-live="polite"></div>
 
-          <div class="summary-line discount-line" id="discountRow" style="display:none;">
-            <span>Student Discount (5%)</span>
-            <span id="discountAmount">−$49.95</span>
-          </div>
-
-          <div class="summary-line summary-total">
-            <span>Total</span>
-            <span id="grandTotal">$999.00</span>
-          </div>
-
-          <div class="field-help">
-            Shipping and any applicable taxes are calculated separately, if applicable.
-          </div>
-        </section>
-
-        <button type="button" class="checkout-button" id="checkoutButton">
-          Continue to Checkout →
+        <button type="button" class="primary-btn" id="continueBtn">
+          Continue to Checkout
         </button>
 
-        <p class="secure-note">
-          Your order details will be carried forward to the checkout page.
+        <p class="helper">
+          Continuing saves a local order draft and opens checkout.html.
+          This page does not itself verify payment, reserve stock or confirm a DHL booking.
+        </p>
+      </section>
+
+    </div>
+
+    <aside class="summary">
+      <div class="summary-card">
+        <div class="eyebrow">Your Selection</div>
+        <h2>Order Summary</h2>
+
+        <div class="summary-product">
+          <img id="summaryImage" src="assets/k001-hero.jpeg" alt="Selected KOVÉR timepiece">
+          <div>
+            <h3 id="summaryName">K001 Prestige</h3>
+            <p id="summaryFinish">Rose Gold / Black</p>
+            <p id="summarySku">K001</p>
+          </div>
+        </div>
+
+        <div class="summary-lines">
+          <div class="summary-line">
+            <span>Product subtotal</span>
+            <strong id="subtotal">$999.00</strong>
+          </div>
+          <div class="summary-line discount">
+            <span>Referral discount</span>
+            <strong id="discount">−$0.00</strong>
+          </div>
+          <div class="summary-line">
+            <span>Shipping estimate</span>
+            <strong id="shippingSummary">Pending</strong>
+          </div>
+          <div class="summary-line">
+            <span>Import duties / taxes</span>
+            <strong>Not included</strong>
+          </div>
+        </div>
+
+        <div class="summary-total">
+          <span>Estimated total</span>
+          <strong id="grandTotal">$999.00</strong>
+        </div>
+
+        <p class="summary-footnote" id="summaryFootnote">
+          Shipping is not yet selected. The final amount may change after DHL confirms
+          serviceability and the shipment quotation.
         </p>
 
-        <div class="payment-note">
-          <strong>Before you continue</strong><br>
-          Your final payable amount and referral eligibility must be confirmed
-          during secure checkout. Do not send payment until the checkout page
-          displays your confirmed order total.
+        <div class="trust-list">
+          <div class="trust-item"><span>✦</span> Independent luxury watch house</div>
+          <div class="trust-item"><span>✦</span> International delivery enquiries</div>
+          <div class="trust-item"><span>✦</span> Customer order support</div>
         </div>
       </div>
+    </aside>
 
-      <div class="enquiry-message" id="enquiryMessage">
-        <h3 class="section-heading">K001 Mate</h3>
-        <p>
-          Thank you for your interest in the K001 Mate. Please contact KOVÉR
-          for current pricing and purchase information.
-        </p>
-        <a href="contact.html">Enquire about the K001 Mate →</a>
-      </div>
+  </div>
+</main>
 
-    </section>
-  </main>
-
-  <section class="trust-strip">
-    <span>Independent Watch House</span>
-    <span>Distinctive Design</span>
-    <span>Personal Expression</span>
-    <span>Rooted in Legacy</span>
-  </section>
-
-  <footer>
+<footer class="footer">
+  <div class="footer-inner">
     <div class="footer-top">
-      <div class="footer-brand">
-        <a href="index.html" class="logo">KOMEY <span>KOVÉR</span></a>
-        <p>Beyond Time. Rooted in Legacy.</p>
+      <div>
+        <div class="footer-brand">KOMEY <span>KOVÉR</span></div>
+        <p class="footer-description">
+          An independent watch house shaped by presence, intention and the enduring
+          meaning of time. Beyond Time. Rooted in Legacy.
+        </p>
       </div>
-
-      <div class="footer-links">
+      <div class="footer-col">
+        <h4>Discover</h4>
+        <a href="index.html">Home</a>
         <a href="collection.html">Collection</a>
         <a href="about.html">Our Story</a>
         <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Client Care</h4>
         <a href="shipping.html">Shipping</a>
         <a href="returns.html">Returns</a>
         <a href="warranty.html">Warranty</a>
-        <a href="privacy.html">Privacy</a>
+        <a href="faq.html">FAQs</a>
         <a href="terms.html">Terms</a>
+        <a href="privacy.html">Privacy</a>
       </div>
     </div>
-
     <div class="footer-bottom">
       <span>© <span id="year"></span> Komey KOVÉR. All rights reserved.</span>
-      <span>Time. Presence. Legacy.</span>
+      <span>TIME. PRESENCE. LEGACY.</span>
     </div>
-  </footer>
+  </div>
+</footer>
 
-  <script>
-    /*
-      KOMEY KOVÉR BUY PAGE
+<script>
+/* =========================================================
+   KOMEY KOVÉR BUY PAGE
+   Product prices are maintained in USD.
+   Shipping amounts below are PROVISIONAL customer estimates.
+   They are NOT live DHL quotations.
+   ========================================================= */
 
-      IMPORTANT:
-      This is the customer-facing referral and order-selection experience.
-      The referral code entered here is NOT securely validated in the browser.
+const PRODUCTS = {
+  "k001": {
+    id: "k001",
+    name: "K001 Prestige",
+    price: 999,
+    currency: "USD",
+    image: "assets/k001.jpeg",
+    finish: "Rose Gold / Black",
+    sku: "K001",
+    enquiryOnly: false
+  },
+  "a001": {
+    id: "a001",
+    name: "A001 The Heritage",
+    price: 299,
+    currency: "USD",
+    image: "assets/a001.jpeg",
+    finish: "As Presented",
+    sku: "A001",
+    enquiryOnly: false
+  },
+  "r001": {
+    id: "r001",
+    name: "R001 Prestige",
+    price: 599,
+    currency: "USD",
+    image: "assets/r001.jpeg",
+    finish: "As Presented",
+    sku: "R001",
+    enquiryOnly: false
+  },
+  "k001-mate": {
+    id: "k001-mate",
+    name: "K001 Mate",
+    price: null,
+    currency: "USD",
+    image: "assets/k001-mate.jpeg",
+    finish: "As Presented",
+    sku: "K001-MATE",
+    enquiryOnly: true
+  }
+};
 
-      Production requirements:
-      1. Validate the referral code through a trusted server or Supabase Edge Function.
-      2. Recalculate the 5% discount on the server.
-      3. Create the order in a persistent database.
-      4. Verify payment server-side.
-      5. Approve the $10 student commission only after the qualifying order
-         is completed and the applicable refund period has passed.
+/*
+  Provisional shipping estimates for planning only.
+  Replace these values with DHL account rates or a live DHL API
+  before treating them as confirmed customer shipping charges.
 
-      Never trust a browser-calculated discount or commission as final.
-    */
+  South Africa estimate: R450
+  International estimates: USD
+*/
+const SHIPPING_ESTIMATES = {
+  ZA: { label: "South Africa", amount: 450, currency: "ZAR", zone: "Domestic estimate" },
 
-    const PRODUCTS = {
-      "k001": {
-        id: "k001",
-        name: "K001 Prestige",
-        code: "Signature Collection · K001",
-        price: 999,
-        currency: "USD",
-        image: "assets/k001-hero.jpeg",
-        finishes: ["Rose Gold / Black", "Black"],
-        enquiryOnly: false
+  BW: { label: "Southern Africa", amount: 45, currency: "USD", zone: "Southern Africa" },
+  LS: { label: "Southern Africa", amount: 45, currency: "USD", zone: "Southern Africa" },
+  NA: { label: "Southern Africa", amount: 45, currency: "USD", zone: "Southern Africa" },
+  SZ: { label: "Southern Africa", amount: 45, currency: "USD", zone: "Southern Africa" },
+  ZM: { label: "Southern Africa", amount: 45, currency: "USD", zone: "Southern Africa" },
+  ZW: { label: "Southern Africa", amount: 45, currency: "USD", zone: "Southern Africa" },
+  MZ: { label: "Southern Africa", amount: 45, currency: "USD", zone: "Southern Africa" },
+  MW: { label: "Southern Africa", amount: 45, currency: "USD", zone: "Southern Africa" },
+  AO: { label: "Southern Africa", amount: 45, currency: "USD", zone: "Southern Africa" },
+
+  NG: { label: "Rest of Africa", amount: 55, currency: "USD", zone: "Africa" },
+  GH: { label: "Rest of Africa", amount: 55, currency: "USD", zone: "Africa" },
+  KE: { label: "Rest of Africa", amount: 55, currency: "USD", zone: "Africa" },
+  UG: { label: "Rest of Africa", amount: 55, currency: "USD", zone: "Africa" },
+  TZ: { label: "Rest of Africa", amount: 55, currency: "USD", zone: "Africa" },
+  RW: { label: "Rest of Africa", amount: 55, currency: "USD", zone: "Africa" },
+  ET: { label: "Rest of Africa", amount: 55, currency: "USD", zone: "Africa" },
+  EG: { label: "Rest of Africa", amount: 55, currency: "USD", zone: "Africa" },
+  MA: { label: "Rest of Africa", amount: 55, currency: "USD", zone: "Africa" },
+  CI: { label: "Rest of Africa", amount: 55, currency: "USD", zone: "Africa" },
+  SN: { label: "Rest of Africa", amount: 55, currency: "USD", zone: "Africa" },
+  CM: { label: "Rest of Africa", amount: 55, currency: "USD", zone: "Africa" },
+  CD: { label: "Rest of Africa", amount: 55, currency: "USD", zone: "Africa" },
+  MU: { label: "Rest of Africa", amount: 55, currency: "USD", zone: "Africa" },
+  SC: { label: "Rest of Africa", amount: 55, currency: "USD", zone: "Africa" },
+
+  GB: { label: "United Kingdom / Europe", amount: 55, currency: "USD", zone: "Europe" },
+  IE: { label: "United Kingdom / Europe", amount: 55, currency: "USD", zone: "Europe" },
+  FR: { label: "United Kingdom / Europe", amount: 55, currency: "USD", zone: "Europe" },
+  DE: { label: "United Kingdom / Europe", amount: 55, currency: "USD", zone: "Europe" },
+  IT: { label: "United Kingdom / Europe", amount: 55, currency: "USD", zone: "Europe" },
+  ES: { label: "United Kingdom / Europe", amount: 55, currency: "USD", zone: "Europe" },
+  PT: { label: "United Kingdom / Europe", amount: 55, currency: "USD", zone: "Europe" },
+  NL: { label: "United Kingdom / Europe", amount: 55, currency: "USD", zone: "Europe" },
+  BE: { label: "United Kingdom / Europe", amount: 55, currency: "USD", zone: "Europe" },
+  CH: { label: "United Kingdom / Europe", amount: 55, currency: "USD", zone: "Europe" },
+  AT: { label: "United Kingdom / Europe", amount: 55, currency: "USD", zone: "Europe" },
+  SE: { label: "United Kingdom / Europe", amount: 55, currency: "USD", zone: "Europe" },
+  NO: { label: "United Kingdom / Europe", amount: 55, currency: "USD", zone: "Europe" },
+  DK: { label: "United Kingdom / Europe", amount: 55, currency: "USD", zone: "Europe" },
+  FI: { label: "United Kingdom / Europe", amount: 55, currency: "USD", zone: "Europe" },
+  PL: { label: "United Kingdom / Europe", amount: 55, currency: "USD", zone: "Europe" },
+  GR: { label: "United Kingdom / Europe", amount: 55, currency: "USD", zone: "Europe" },
+  TR: { label: "United Kingdom / Europe", amount: 55, currency: "USD", zone: "Europe" },
+
+  US: { label: "United States / Canada", amount: 55, currency: "USD", zone: "North America" },
+  CA: { label: "United States / Canada", amount: 55, currency: "USD", zone: "North America" },
+  MX: { label: "United States / Canada", amount: 60, currency: "USD", zone: "North America" },
+  BR: { label: "Latin America", amount: 65, currency: "USD", zone: "Latin America" },
+  AR: { label: "Latin America", amount: 65, currency: "USD", zone: "Latin America" },
+  CL: { label: "Latin America", amount: 65, currency: "USD", zone: "Latin America" },
+  CO: { label: "Latin America", amount: 65, currency: "USD", zone: "Latin America" },
+
+  AE: { label: "Middle East", amount: 55, currency: "USD", zone: "Middle East" },
+  SA: { label: "Middle East", amount: 55, currency: "USD", zone: "Middle East" },
+  QA: { label: "Middle East", amount: 55, currency: "USD", zone: "Middle East" },
+  KW: { label: "Middle East", amount: 55, currency: "USD", zone: "Middle East" },
+  BH: { label: "Middle East", amount: 55, currency: "USD", zone: "Middle East" },
+  OM: { label: "Middle East", amount: 55, currency: "USD", zone: "Middle East" },
+
+  IN: { label: "Asia", amount: 65, currency: "USD", zone: "Asia" },
+  PK: { label: "Asia", amount: 65, currency: "USD", zone: "Asia" },
+  BD: { label: "Asia", amount: 65, currency: "USD", zone: "Asia" },
+  SG: { label: "Asia", amount: 65, currency: "USD", zone: "Asia" },
+  MY: { label: "Asia", amount: 65, currency: "USD", zone: "Asia" },
+  TH: { label: "Asia", amount: 65, currency: "USD", zone: "Asia" },
+  ID: { label: "Asia", amount: 65, currency: "USD", zone: "Asia" },
+  PH: { label: "Asia", amount: 65, currency: "USD", zone: "Asia" },
+  VN: { label: "Asia", amount: 65, currency: "USD", zone: "Asia" },
+  JP: { label: "Asia", amount: 65, currency: "USD", zone: "Asia" },
+  KR: { label: "Asia", amount: 65, currency: "USD", zone: "Asia" },
+  CN: { label: "Asia", amount: 65, currency: "USD", zone: "Asia" },
+  HK: { label: "Asia", amount: 65, currency: "USD", zone: "Asia" },
+  TW: { label: "Asia", amount: 65, currency: "USD", zone: "Asia" },
+
+  AU: { label: "Australia / New Zealand", amount: 65, currency: "USD", zone: "Oceania" },
+  NZ: { label: "Australia / New Zealand", amount: 65, currency: "USD", zone: "Oceania" }
+};
+
+const REFERRAL_DISCOUNT_RATE = 0.05;
+const PROVISIONAL_REFERRAL_REWARD_USD = 10;
+
+let selectedProduct = PRODUCTS.k001;
+let referralCode = "";
+let referralPreviewApplied = false;
+let selectedShipping = null;
+let shippingConfirmed = false;
+
+const $ = id => document.getElementById(id);
+
+function money(amount, currency = "USD") {
+  if (amount === null || amount === undefined) return "Enquiry";
+  try {
+    return new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency,
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    }).format(amount);
+  } catch {
+    return currency + " " + Number(amount).toFixed(2);
+  }
+}
+
+function getProductFromUrl() {
+  const params = new URLSearchParams(window.location.search);
+  return params.get("product");
+}
+
+function selectProduct(productId) {
+  const product = PRODUCTS[productId];
+  if (!product) return;
+
+  selectedProduct = product;
+
+  document.querySelectorAll(".product-option").forEach(card => {
+    const active = card.dataset.product === productId;
+    card.classList.toggle("selected", active);
+    const radio = card.querySelector("input");
+    if (radio) radio.checked = active;
+  });
+
+  $("summaryName").textContent = product.name;
+  $("summaryFinish").textContent = product.finish;
+  $("summarySku").textContent = product.sku;
+  $("summaryImage").src = product.image;
+  $("summaryImage").alt = product.name;
+
+  if (product.enquiryOnly) {
+    $("productMessage").textContent =
+      "K001 Mate is enquiry-only. Please contact KOVÉR for its confirmed price before purchase.";
+    $("productMessage").className = "status error";
+    $("continueBtn").disabled = true;
+  } else {
+    $("productMessage").textContent = "";
+    $("productMessage").className = "status";
+    $("continueBtn").disabled = false;
+  }
+
+  updateSummary();
+}
+
+function getDiscount() {
+  if (!referralPreviewApplied || !referralCode) return 0;
+  return selectedProduct.price * REFERRAL_DISCOUNT_RATE;
+}
+
+function updateSummary() {
+  const product = selectedProduct;
+
+  if (product.enquiryOnly || product.price === null) {
+    $("subtotal").textContent = "Enquiry";
+    $("discount").textContent = "—";
+    $("grandTotal").textContent = "Enquiry";
+    $("shippingSummary").textContent = "To be quoted";
+    return;
+  }
+
+  const discount = getDiscount();
+  const discountedProductPrice = product.price - discount;
+
+  $("subtotal").textContent = money(product.price);
+  $("discount").textContent = "−" + money(discount);
+
+  if (!selectedShipping) {
+    $("shippingSummary").textContent = "Pending";
+    $("grandTotal").textContent = money(discountedProductPrice);
+    $("summaryFootnote").textContent =
+      "Product total shown before shipping. Select a delivery country to see the provisional estimate.";
+    return;
+  }
+
+  $("shippingSummary").textContent =
+    money(selectedShipping.amount, selectedShipping.currency);
+
+  if (selectedShipping.currency === "USD") {
+    $("grandTotal").textContent = money(discountedProductPrice + selectedShipping.amount);
+    $("summaryFootnote").textContent =
+      "Estimated total in USD. This shipping amount is provisional and must be confirmed against DHL's actual quotation.";
+  } else {
+    $("grandTotal").textContent =
+      money(discountedProductPrice) + " + " + money(selectedShipping.amount, "ZAR");
+    $("summaryFootnote").textContent =
+      "Product subtotal is in USD and the South African shipping estimate is in ZAR. The combined amount requires final confirmation.";
+  }
+}
+
+function updateShipping() {
+  const country = $("country").value;
+  selectedShipping = null;
+  shippingConfirmed = false;
+
+  if (!country) {
+    $("shippingPrice").textContent = "Select country";
+    $("shippingMessage").textContent =
+      "Choose your delivery country to see the proposed shipping estimate.";
+    updateSummary();
+    return;
+  }
+
+  if (country === "OTHER") {
+    $("shippingPrice").textContent = "Manual quote";
+    $("shippingMessage").textContent =
+      "Please contact KOVÉR for a DHL serviceability check and shipping quotation for this destination.";
+    updateSummary();
+    return;
+  }
+
+  const estimate = SHIPPING_ESTIMATES[country];
+
+  if (!estimate) {
+    $("shippingPrice").textContent = "Manual quote";
+    $("shippingMessage").textContent =
+      "A shipping quotation is required for this destination. Please contact KOVÉR before payment.";
+    updateSummary();
+    return;
+  }
+
+  selectedShipping = estimate;
+
+  $("shippingPrice").textContent =
+    money(estimate.amount, estimate.currency);
+
+  $("shippingMessage").textContent =
+    estimate.label + " · " + estimate.zone +
+    " · Provisional estimate only; DHL confirmation required.";
+
+  updateSummary();
+}
+
+function applyReferral() {
+  const entered = $("referralCode").value.trim().toUpperCase();
+  const message = $("referralMessage");
+
+  referralCode = entered;
+  referralPreviewApplied = false;
+
+  if (!entered) {
+    message.textContent = "Enter a student referral code first.";
+    message.className = "status error";
+    updateSummary();
+    return;
+  }
+
+  /*
+    IMPORTANT:
+    This is only a visual discount preview.
+    A production backend must verify the code, student eligibility,
+    campaign status, expiry, usage limits and order attribution.
+    Do not trust this browser-side calculation to approve a discount.
+  */
+
+  message.textContent =
+    "Code captured for verification. A 5% discount is shown as a preview only; final eligibility must be verified before payment.";
+  message.className = "status success";
+
+  referralPreviewApplied = true;
+  updateSummary();
+}
+
+function validateForm() {
+  const required = [
+    "country", "firstName", "lastName", "email",
+    "phone", "address", "city", "postal"
+  ];
+
+  for (const id of required) {
+    const field = $(id);
+    if (!field.value.trim()) {
+      field.focus();
+      $("formMessage").textContent =
+        "Please complete all required delivery details.";
+      $("formMessage").className = "status error";
+      return false;
+    }
+  }
+
+  const email = $("email").value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    $("email").focus();
+    $("formMessage").textContent = "Please enter a valid email address.";
+    $("formMessage").className = "status error";
+    return false;
+  }
+
+  if (!$("policyAgree").checked) {
+    $("policyAgree").focus();
+    $("formMessage").textContent =
+      "Please confirm that you have reviewed the order and policy information.";
+    $("formMessage").className = "status error";
+    return false;
+  }
+
+  if (selectedProduct.enquiryOnly) {
+    $("formMessage").textContent =
+      "This model requires a price enquiry before checkout.";
+    $("formMessage").className = "status error";
+    return false;
+  }
+
+  if (!$("country").value || $("country").value === "OTHER" || !selectedShipping) {
+    $("formMessage").textContent =
+      "This destination requires a manual DHL quotation. Please contact KOVÉR before proceeding to payment.";
+    $("formMessage").className = "status error";
+    return false;
+  }
+
+  return true;
+}
+
+function continueToCheckout() {
+  $("formMessage").textContent = "";
+
+  if (!validateForm()) return;
+
+  const discount = getDiscount();
+  const productPrice = selectedProduct.price;
+  const productTotal = productPrice - discount;
+
+  const address = {
+    firstName: $("firstName").value.trim(),
+    lastName: $("lastName").value.trim(),
+    email: $("email").value.trim(),
+    phone: $("phone").value.trim(),
+    countryCode: $("country").value,
+    country: $("country").selectedOptions[0].textContent,
+    street: $("address").value.trim(),
+    city: $("city").value.trim(),
+    region: $("region").value.trim(),
+    postalCode: $("postal").value.trim(),
+    deliveryNotes: $("deliveryNotes").value.trim()
+  };
+
+  /*
+    Existing KOVÉR cart compatibility:
+    Keep the original single-item kover_cart object fields:
+    id, name, price, currency, quantity, image, finish.
+
+    Additional shipping and referral information is attached.
+    Checkout must still independently validate all important values.
+  */
+  const cart = {
+    id: selectedProduct.id,
+    name: selectedProduct.name,
+    price: selectedProduct.price,
+    currency: selectedProduct.currency,
+    quantity: 1,
+    image: selectedProduct.image,
+    finish: selectedProduct.finish,
+
+    shipping: {
+      provider: "DHL Express",
+      origin: "Sandton, Gauteng, South Africa",
+      originPostalCode: "2198",
+      destination: address,
+      parcelDimensionsCm: {
+        length: 30,
+        width: 25,
+        height: 15
       },
-      "a001": {
-        id: "a001",
-        name: "A001 The Heritage",
-        code: "Heritage Collection · A001",
-        price: 299,
-        currency: "USD",
-        image: "assets/a001.jpeg",
-        finishes: ["As Presented"],
-        enquiryOnly: false
-      },
-      "r001": {
-        id: "r001",
-        name: "R001 Prestige",
-        code: "Prestige Collection · R001",
-        price: 599,
-        currency: "USD",
-        image: "assets/r001.jpeg",
-        finishes: ["As Presented"],
-        enquiryOnly: false
-      },
-      "k001-mate": {
-        id: "k001-mate",
-        name: "K001 Mate",
-        code: "KOVÉR Collection · K001 Mate",
-        price: null,
-        currency: "USD",
-        image: "assets/k001-mate.jpeg",
-        finishes: ["As Presented"],
-        enquiryOnly: true
-      }
-    };
-
-    const REFERRAL_DISCOUNT_RATE = 0.05;
-    const MAX_QUANTITY = 10;
-
-    let selectedProduct = null;
-    let appliedReferralCode = "";
-    let referralApplied = false;
-    let quantity = 1;
-
-    const elements = {
-      productImage: document.getElementById("productImage"),
-      productName: document.getElementById("productName"),
-      productCode: document.getElementById("productCode"),
-      watchSelect: document.getElementById("watchSelect"),
-      finishSelect: document.getElementById("finishSelect"),
-      quantity: document.getElementById("quantity"),
-      quantityField: document.getElementById("quantityField"),
-      subtotal: document.getElementById("subtotal"),
-      unitPrice: document.getElementById("unitPrice"),
-      grandTotal: document.getElementById("grandTotal"),
-      discountRow: document.getElementById("discountRow"),
-      discountAmount: document.getElementById("discountAmount"),
-      summaryProduct: document.getElementById("summaryProduct"),
-      summaryQuantity: document.getElementById("summaryQuantity"),
-      referralCode: document.getElementById("referralCode"),
-      referralMessage: document.getElementById("referralMessage"),
-      checkoutButton: document.getElementById("checkoutButton"),
-      purchaseForm: document.getElementById("purchaseForm"),
-      enquiryMessage: document.getElementById("enquiryMessage")
-    };
-
-    function money(amount) {
-      return new Intl.NumberFormat("en-US", {
-        style: "currency",
-        currency: "USD"
-      }).format(amount);
-    }
-
-    function getProductFromUrl() {
-      const params = new URLSearchParams(window.location.search);
-      const productId = params.get("product");
-      return PRODUCTS[productId] ? productId : "k001";
-    }
-
-    function setReferralMessage(message, type) {
-      elements.referralMessage.textContent = message;
-      elements.referralMessage.className = "referral-message " + (type || "");
-    }
-
-    function clearReferral() {
-      referralApplied = false;
-      appliedReferralCode = "";
-      setReferralMessage("", "");
-      updateSummary();
-    }
-
-    function loadProduct(productId) {
-      const product = PRODUCTS[productId];
-      if (!product) return;
-
-      selectedProduct = product;
-      elements.watchSelect.value = productId;
-
-      elements.productName.textContent = product.name;
-      elements.productCode.textContent = product.code;
-      elements.productImage.src = product.image;
-      elements.productImage.alt = product.name + " luxury watch";
-
-      elements.finishSelect.innerHTML = "";
-
-      product.finishes.forEach(finish => {
-        const option = document.createElement("option");
-        option.value = finish;
-        option.textContent = finish;
-        elements.finishSelect.appendChild(option);
-      });
-
-      if (product.id === "k001") {
-        const option = document.createElement("option");
-        option.value = "Black";
-        option.textContent = "Black";
-        elements.finishSelect.appendChild(option);
-      }
-
-      const isEnquiry = product.enquiryOnly;
-
-      elements.purchaseForm.style.display = isEnquiry ? "none" : "block";
-      elements.enquiryMessage.style.display = isEnquiry ? "block" : "none";
-
-      if (isEnquiry) {
-        elements.productImage.src = product.image;
-        return;
-      }
-
-      quantity = 1;
-      elements.quantity.value = quantity;
-
-      clearReferral();
-      updateSummary();
-
-      const params = new URLSearchParams(window.location.search);
-      params.set("product", productId);
-
-      const newUrl = window.location.pathname + "?" + params.toString();
-      window.history.replaceState({}, "", newUrl);
-    }
-
-    function calculateAmounts() {
-      const subtotal = selectedProduct.price * quantity;
-
-      // This is a display estimate only. A server must verify the code
-      // and calculate the final amount before accepting payment.
-      const discount = referralApplied
-        ? subtotal * REFERRAL_DISCOUNT_RATE
-        : 0;
-
-      const total = subtotal - discount;
-
-      return { subtotal, discount, total };
-    }
-
-    function updateSummary() {
-      if (!selectedProduct || selectedProduct.enquiryOnly) return;
-
-      const amounts = calculateAmounts();
-
-      elements.productName.textContent = selectedProduct.name;
-      elements.summaryProduct.textContent = selectedProduct.name;
-      elements.summaryQuantity.textContent = quantity;
-
-      elements.unitPrice.textContent = money(selectedProduct.price);
-      elements.subtotal.textContent = money(amounts.subtotal);
-      elements.grandTotal.textContent = money(amounts.total);
-
-      if (referralApplied) {
-        elements.discountRow.style.display = "flex";
-        elements.discountAmount.textContent = "−" + money(amounts.discount);
-      } else {
-        elements.discountRow.style.display = "none";
-      }
-    }
-
-    function applyReferralCode() {
-      const code = elements.referralCode.value.trim().toUpperCase();
-
-      if (!code) {
-        clearReferral();
-        setReferralMessage("Please enter a student referral code.", "error");
-        return;
-      }
-
-      if (selectedProduct.enquiryOnly) {
-        setReferralMessage("Referral discounts are available on priced watches only.", "error");
-        return;
-      }
-
-      if (!/^[A-Z0-9-]{4,40}$/.test(code)) {
-        clearReferral();
-        setReferralMessage("Please check the referral code format.", "error");
-        return;
-      }
-
-      /*
-        Frontend demonstration:
-        We attach the entered code to the order for server-side verification.
-        This page cannot establish whether the code belongs to an approved
-        Campus Money student. Do not treat this as final code validation.
-      */
-
-      appliedReferralCode = code;
-      referralApplied = true;
-
-      setReferralMessage(
-        "Code added for checkout verification. Your 5% discount is shown below, subject to approval.",
-        "success"
-      );
-
-      updateSummary();
-    }
-
-    function changeQuantity(amount) {
-      if (!selectedProduct || selectedProduct.enquiryOnly) return;
-
-      quantity = Math.max(1, Math.min(MAX_QUANTITY, quantity + amount));
-      elements.quantity.value = quantity;
-      updateSummary();
-    }
-
-    function saveCartAndContinue() {
-      if (!selectedProduct || selectedProduct.enquiryOnly) return;
-
-      const amounts = calculateAmounts();
-      const finish = elements.finishSelect.value;
-
-      /*
-        Compatibility:
-        Keeps the existing single-object kover_cart format used by the
-        previous KOVÉR product and buy pages.
-
-        The price property contains the estimated discounted unit price
-        when a referral code has been entered. Checkout MUST independently
-        validate the referral and recalculate the payable amount.
-      */
-
-      const discountedUnitPrice = amounts.total / quantity;
-
-      const cart = {
-        id: selectedProduct.id,
-        name: selectedProduct.name,
-        price: Number(discountedUnitPrice.toFixed(2)),
-        originalPrice: selectedProduct.price,
-        currency: selectedProduct.currency,
-        quantity: quantity,
-        image: selectedProduct.image,
-        finish: finish,
-
-        referralCode: referralApplied ? appliedReferralCode : "",
-        referralDiscountRate: referralApplied ? REFERRAL_DISCOUNT_RATE : 0,
-        referralDiscountAmount: Number(amounts.discount.toFixed(2)),
-
-        subtotal: Number(amounts.subtotal.toFixed(2)),
-        estimatedTotal: Number(amounts.total.toFixed(2)),
-
-        referralStatus: referralApplied
-          ? "pending_server_verification"
-          : "not_applied",
-
-        affiliateProgramme: referralApplied
-          ? "Campus Money Student Affiliate Programme"
-          : "",
-
-        commissionAmount: referralApplied ? 10 : 0,
-
-        createdAt: new Date().toISOString()
-      };
-
-      try {
-        localStorage.setItem("kover_cart", JSON.stringify(cart));
-
-        window.location.href = "checkout.html";
-      } catch (error) {
-        alert("We could not save your order details. Please check your browser settings and try again.");
-      }
-    }
-
-    // Product selection
-    elements.watchSelect.addEventListener("change", function() {
-      loadProduct(this.value);
-    });
-
-    // Quantity controls
-    document.getElementById("decreaseQty").addEventListener("click", function() {
-      changeQuantity(-1);
-    });
-
-    document.getElementById("increaseQty").addEventListener("click", function() {
-      changeQuantity(1);
-    });
-
-    // Referral actions
-    document.getElementById("applyReferral").addEventListener("click", applyReferralCode);
-
-    elements.referralCode.addEventListener("keydown", function(event) {
-      if (event.key === "Enter") {
-        event.preventDefault();
-        applyReferralCode();
-      }
-    });
-
-    elements.referralCode.addEventListener("input", function() {
-      const current = this.value.trim().toUpperCase();
-
-      if (referralApplied && current !== appliedReferralCode) {
-        clearReferral();
-      }
-
-      this.value = current;
-    });
-
-    // Checkout
-    elements.checkoutButton.addEventListener("click", saveCartAndContinue);
-
-    // Mobile navigation
-    document.getElementById("mobileMenu").addEventListener("click", function() {
-      document.getElementById("mainNav").classList.toggle("open");
-    });
-
-    // Optional referral link support:
-    // buy.html?product=k001&ref=CM-EXAMPLE
-    const initialParams = new URLSearchParams(window.location.search);
-    const initialReferral = initialParams.get("ref");
-
-    if (initialReferral) {
-      elements.referralCode.value = initialReferral.toUpperCase();
-      applyReferralCode();
-    }
-
-    // Initialise selected product
-    loadProduct(getProductFromUrl());
-
-    // Footer year
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
+      estimatedActualWeightKg: "2–3",
+      planningChargeableWeightKg: 3,
+      estimatedAmount: selectedShipping.amount,
+      estimatedCurrency: selectedShipping.currency,
+      estimateOnly: true,
+      rateConfirmedByDHL: false
+    },
+
+    referral: {
+      code: referralCode || null,
+      discountRate: referralPreviewApplied ? REFERRAL_DISCOUNT_RATE : 0,
+      discountPreview: discount,
+      discountVerified: false,
+      affiliateRewardPreviewUSD:
+        referralPreviewApplied ? PROVISIONAL_REFERRAL_REWARD_USD : 0,
+      affiliateRewardVerified: false
+    },
+
+    pricing: {
+      productSubtotalUSD: productPrice,
+      discountPreviewUSD: discount,
+      productTotalPreviewUSD: productTotal,
+      shippingEstimate: selectedShipping.amount,
+      shippingCurrency: selectedShipping.currency,
+      dutiesAndTaxesIncluded: false
+    },
+
+    orderStatus: "draft",
+    createdAt: new Date().toISOString()
+  };
+
+  try {
+    localStorage.setItem("kover_cart", JSON.stringify(cart));
+    localStorage.setItem("kover_shipping_address", JSON.stringify(address));
+  } catch (error) {
+    $("formMessage").textContent =
+      "Your browser could not save this order draft. Please enable local storage or contact KOVÉR.";
+    $("formMessage").className = "status error";
+    return;
+  }
+
+  $("formMessage").textContent =
+    "Order draft saved. Continuing to checkout...";
+  $("formMessage").className = "status success";
+
+  window.location.href = "checkout.html";
+}
+
+/* Product selection */
+document.querySelectorAll(".product-option").forEach(card => {
+  card.addEventListener("click", () => {
+    selectProduct(card.dataset.product);
+    const url = new URL(window.location.href);
+    url.searchParams.set("product", card.dataset.product);
+    window.history.replaceState({}, "", url);
+  });
+});
+
+/* Country / referral / checkout */
+$("country").addEventListener("change", updateShipping);
+$("applyReferral").addEventListener("click", applyReferral);
+$("continueBtn").addEventListener("click", continueToCheckout);
+
+/* Mobile navigation */
+$("menuBtn").addEventListener("click", () => {
+  const open = $("navLinks").classList.toggle("open");
+  $("menuBtn").setAttribute("aria-expanded", String(open));
+  $("menuBtn").textContent = open ? "✕" : "☰";
+});
+
+$("navLinks").querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    $("navLinks").classList.remove("open");
+    $("menuBtn").setAttribute("aria-expanded", "false");
+    $("menuBtn").textContent = "☰";
+  });
+});
+
+$("year").textContent = new Date().getFullYear();
+
+/* Load product from URL, or use the existing cart selection. */
+const urlProduct = getProductFromUrl();
+
+let initialProduct = PRODUCTS[urlProduct] ? urlProduct : "k001";
+
+try {
+  const existingCart = JSON.parse(localStorage.getItem("kover_cart") || "null");
+  if (!urlProduct && existingCart && PRODUCTS[existingCart.id]) {
+    initialProduct = existingCart.id;
+  }
+} catch (error) {
+  console.warn("Existing cart could not be read.");
+}
+
+selectProduct(initialProduct);
+updateShipping();
+</script>
 
 </body>
 </html>
