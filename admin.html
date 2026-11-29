@@ -1,0 +1,1429 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8f6f0">
+
+<title>Founder Command Centre | KOVÉR</title>
+<meta name="description" content="KOVÉR Founder Administration Dashboard">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+:root {
+  --ivory: #f8f6f0;
+  --white: #ffffff;
+  --ink: #191d19;
+  --muted: #777c74;
+  --green: #164b38;
+  --green-dark: #103729;
+  --gold: #b99a5b;
+  --line: #e8e4da;
+  --soft-green: #eff5ef;
+  --red: #a33d32;
+  --sidebar: #142b22;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  width: 255px;
+  height: 100vh;
+  background: var(--sidebar);
+  color: white;
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 17px;
+  transition: transform .3s ease;
+}
+
+.brand {
+  padding: 0 14px 32px;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+}
+
+.brand img {
+  width: 135px;
+  max-height: 48px;
+  object-fit: contain;
+}
+
+.brand-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  letter-spacing: 5px;
+  font-weight: 600;
+}
+
+.brand small {
+  display: block;
+  margin-top: 7px;
+  color: #b7c7b9;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.nav-label {
+  color: #9aaa9e;
+  font-size: 9px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  padding: 28px 14px 12px;
+  text-transform: uppercase;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 14px;
+  margin-bottom: 5px;
+  border-radius: 5px;
+  color: #d5ded6;
+  font-size: 12px;
+  transition: .2s;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background: rgba(255,255,255,.1);
+  color: white;
+}
+
+.nav-link.active {
+  border-left: 3px solid var(--gold);
+}
+
+.nav-icon {
+  width: 19px;
+  text-align: center;
+  font-size: 15px;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,.12);
+}
+
+.admin-profile {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  background: var(--gold);
+  color: var(--sidebar);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+}
+
+.admin-profile strong {
+  display: block;
+  font-size: 11px;
+}
+
+.admin-profile span {
+  color: #aab8ac;
+  font-size: 9px;
+}
+
+/* MAIN */
+
+.main {
+  margin-left: 255px;
+  min-height: 100vh;
+}
+
+.topbar {
+  height: 75px;
+  background: rgba(255,255,255,.85);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 38px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 22px;
+}
+
+.breadcrumb {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.breadcrumb strong {
+  color: var(--green);
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.live-indicator {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.live-dot {
+  width: 7px;
+  height: 7px;
+  background: #4c986a;
+  border-radius: 50%;
+}
+
+.view-store {
+  background: var(--green);
+  color: white;
+  padding: 11px 17px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* CONTENT */
+
+.content {
+  padding: 36px 38px 60px;
+  max-width: 1600px;
+  margin: auto;
+}
+
+.welcome {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.welcome h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px, 4vw, 42px);
+  font-weight: 500;
+  margin-top: 8px;
+}
+
+.welcome p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 7px;
+}
+
+.date-label {
+  font-size: 11px;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  background: white;
+  padding: 11px 15px;
+}
+
+/* STAT CARDS */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 17px;
+  margin-bottom: 25px;
+}
+
+.stat-card {
+  background: white;
+  border: 1px solid var(--line);
+  padding: 23px;
+  min-width: 0;
+}
+
+.stat-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.stat-title {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.stat-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  background: var(--soft-green);
+  color: var(--green);
+  border-radius: 50%;
+  font-size: 15px;
+}
+
+.stat-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 31px;
+  color: var(--green);
+  margin-top: 16px;
+  overflow-wrap: anywhere;
+}
+
+.stat-note {
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 5px;
+}
+
+/* PANELS */
+
+.panel {
+  background: white;
+  border: 1px solid var(--line);
+  padding: 25px;
+  min-width: 0;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+
+.panel-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.panel-header p {
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 4px;
+}
+
+.text-link {
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.chart-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.chart-container {
+  height: 280px;
+  position: relative;
+}
+
+/* QUICK ACTIONS */
+
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 13px;
+  margin-bottom: 25px;
+}
+
+.action-card {
+  background: white;
+  border: 1px solid var(--line);
+  padding: 19px;
+  transition: .2s;
+  cursor: pointer;
+  display: block;
+}
+
+.action-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+
+.action-icon {
+  color: var(--gold);
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.action-card strong {
+  display: block;
+  font-size: 12px;
+}
+
+.action-card span {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 5px;
+}
+
+/* TABLE */
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+}
+
+th {
+  text-align: left;
+  padding: 13px 12px;
+  background: #faf9f5;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+td {
+  padding: 16px 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 11px;
+  vertical-align: middle;
+}
+
+td strong {
+  font-size: 11px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.status {
+  display: inline-block;
+  padding: 6px 9px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  background: #f2eee4;
+  color: #82652c;
+  border-radius: 2px;
+}
+
+.status.paid,
+.status.delivered,
+.status.verified {
+  background: #e9f4eb;
+  color: #26734d;
+}
+
+.status.processing,
+.status.dispatched {
+  background: #eaf0f7;
+  color: #41678b;
+}
+
+.status.failed,
+.status.cancelled {
+  background: #fff0ee;
+  color: var(--red);
+}
+
+.status.pending {
+  background: #fff6e8;
+  color: #9a6a27;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 35px 15px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.empty-state strong {
+  display: block;
+  color: var(--ink);
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+/* LOWER GRID */
+
+.lower-grid {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 20px;
+  margin-top: 25px;
+}
+
+.alert-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.alert-item:last-child {
+  border-bottom: none;
+}
+
+.alert-icon {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  background: #fff5e8;
+  color: #a77835;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.alert-item strong {
+  font-size: 11px;
+}
+
+.alert-item p {
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 4px;
+}
+
+/* MODAL */
+
+.modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(10,20,15,.55);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal {
+  background: white;
+  padding: 30px;
+  width: 100%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.modal-field {
+  margin-bottom: 15px;
+}
+
+.modal-field label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 7px;
+}
+
+.modal-field input,
+.modal-field select {
+  width: 100%;
+  border: 1px solid var(--line);
+  padding: 12px;
+  outline: none;
+  background: #fcfbf8;
+  font-size: 12px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.btn {
+  border: none;
+  padding: 12px 18px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+.btn-primary {
+  background: var(--green);
+  color: white;
+}
+
+.btn-secondary {
+  background: #efede6;
+  color: var(--ink);
+}
+
+.toast {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  background: var(--green);
+  color: white;
+  padding: 14px 20px;
+  font-size: 12px;
+  z-index: 300;
+  display: none;
+  max-width: calc(100% - 40px);
+}
+
+.toast.show {
+  display: block;
+}
+
+/* MOBILE */
+
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.35);
+  z-index: 90;
+}
+
+@media(max-width:1150px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .quick-actions {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .chart-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(max-width:800px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .overlay.open {
+    display: block;
+  }
+
+  .main {
+    margin-left: 0;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .topbar {
+    padding: 0 18px;
+  }
+
+  .content {
+    padding: 25px 17px 45px;
+  }
+
+  .lower-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .live-indicator {
+    display: none;
+  }
+}
+
+@media(max-width:480px) {
+  .stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .stat-card {
+    padding: 15px;
+  }
+
+  .stat-value {
+    font-size: 24px;
+  }
+
+  .quick-actions {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .panel {
+    padding: 17px;
+  }
+
+  .date-label {
+    font-size: 9px;
+  }
+
+  .view-store {
+    padding: 10px;
+    font-size: 9px;
+  }
+
+  .welcome h1 {
+    font-size: 30px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+
+  <div class="brand">
+    <img src="assets/kover-logo.png" alt="KOVÉR"
+      onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+    <div class="brand-name" style="display:none">KOVÉR</div>
+    <small>FOUNDER COMMAND CENTRE</small>
+  </div>
+
+  <div class="nav-label">Workspace</div>
+
+  <button class="nav-link active" data-section="overview">
+    <span class="nav-icon">⌂</span> Overview
+  </button>
+
+  <a class="nav-link" href="admin-orders.html">
+    <span class="nav-icon">▤</span> Orders
+  </a>
+
+  <a class="nav-link" href="admin-payments.html">
+    <span class="nav-icon">◇</span> Payments & USDC
+  </a>
+
+  <div class="nav-label">Commerce</div>
+
+  <a class="nav-link" href="admin-products.html">
+    <span class="nav-icon">◈</span> Products
+  </a>
+
+  <a class="nav-link" href="admin-inventory.html">
+    <span class="nav-icon">▦</span> Inventory
+  </a>
+
+  <a class="nav-link" href="admin-shipping.html">
+    <span class="nav-icon">⇢</span> Shipping & Tracking
+  </a>
+
+  <a class="nav-link" href="admin-customers.html">
+    <span class="nav-icon">♙</span> Customers
+  </a>
+
+  <div class="nav-label">Business</div>
+
+  <a class="nav-link" href="admin-analytics.html">
+    <span class="nav-icon">▥</span> Analytics
+  </a>
+
+  <a class="nav-link" href="admin-promotions.html">
+    <span class="nav-icon">◇</span> Promotions
+  </a>
+
+  <a class="nav-link" href="admin-settings.html">
+    <span class="nav-icon">⚙</span> Store Settings
+  </a>
+
+  <div class="sidebar-bottom">
+    <div class="admin-profile">
+      <div class="avatar">K</div>
+      <div>
+        <strong>KOVÉR FOUNDER</strong>
+        <span>Administrator</span>
+      </div>
+    </div>
+  </div>
+
+</aside>
+
+<div class="overlay" id="overlay"></div>
+
+<!-- MAIN -->
+<main class="main">
+
+  <header class="topbar">
+
+    <div class="topbar-left">
+      <button class="menu-toggle" id="menuToggle">☰</button>
+      <div class="breadcrumb">
+        KOVÉR / <strong>Founder Overview</strong>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <div class="live-indicator">
+        <span class="live-dot"></span>
+        LOCAL PREVIEW
+      </div>
+
+      <a href="index.html" target="_blank" class="view-store">
+        View Store ↗
+      </a>
+    </div>
+
+  </header>
+
+  <div class="content">
+
+    <!-- WELCOME -->
+    <section class="welcome">
+      <div>
+        <div class="eyebrow">BEYOND TIME. ROOTED IN LEGACY.</div>
+        <h1>Welcome to KOVÉR.</h1>
+        <p>Your business, your orders, your next chapter.</p>
+      </div>
+
+      <div class="date-label" id="currentDate"></div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats">
+
+      <div class="stat-card">
+        <div class="stat-top">
+          <span class="stat-title">Total Revenue</span>
+          <span class="stat-icon">$</span>
+        </div>
+        <div class="stat-value" id="totalRevenue">$0.00</div>
+        <div class="stat-note">From locally recorded orders</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-top">
+          <span class="stat-title">Total Orders</span>
+          <span class="stat-icon">▤</span>
+        </div>
+        <div class="stat-value" id="totalOrders">0</div>
+        <div class="stat-note">Recorded orders</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-top">
+          <span class="stat-title">Pending Payments</span>
+          <span class="stat-icon">◇</span>
+        </div>
+        <div class="stat-value" id="pendingPayments">0</div>
+        <div class="stat-note">Awaiting payment verification</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-top">
+          <span class="stat-title">Customers</span>
+          <span class="stat-icon">♙</span>
+        </div>
+        <div class="stat-value" id="totalCustomers">0</div>
+        <div class="stat-note">Unique customer emails</div>
+      </div>
+
+    </section>
+
+    <!-- QUICK ACTIONS -->
+    <section class="quick-actions">
+
+      <a href="admin-orders.html" class="action-card">
+        <div class="action-icon">▤</div>
+        <strong>Manage Orders</strong>
+        <span>Review and update orders</span>
+      </a>
+
+      <a href="admin-payments.html" class="action-card">
+        <div class="action-icon">◇</div>
+        <strong>Verify Payments</strong>
+        <span>Review USDC transactions</span>
+      </a>
+
+      <a href="admin-products.html" class="action-card">
+        <div class="action-icon">◈</div>
+        <strong>Manage Products</strong>
+        <span>Update the watch collection</span>
+      </a>
+
+      <a href="admin-shipping.html" class="action-card">
+        <div class="action-icon">⇢</div>
+        <strong>Update Shipping</strong>
+        <span>Manage delivery progress</span>
+      </a>
+
+    </section>
+
+    <!-- CHARTS -->
+    <section class="chart-grid">
+
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Sales Overview</h2>
+            <p>Monthly recorded order value</p>
+          </div>
+        </div>
+
+        <div class="chart-container">
+          <canvas id="salesChart"></canvas>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Order Status</h2>
+            <p>Current order distribution</p>
+          </div>
+        </div>
+
+        <div class="chart-container">
+          <canvas id="ordersChart"></canvas>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- RECENT ORDERS -->
+    <section class="panel">
+
+      <div class="panel-header">
+        <div>
+          <h2>Recent Orders</h2>
+          <p>Your latest customer activity</p>
+        </div>
+
+        <a href="admin-orders.html" class="text-link">
+          View All Orders →
+        </a>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Order Reference</th>
+              <th>Customer</th>
+              <th>Date</th>
+              <th>Amount</th>
+              <th>Payment</th>
+              <th>Order Status</th>
+            </tr>
+          </thead>
+
+          <tbody id="recentOrders">
+            <tr>
+              <td colspan="6">
+                <div class="empty-state">
+                  <strong>No orders yet</strong>
+                  Customer orders will appear here.
+                </div>
+              </td>
+            </tr>
+          </tbody>
+
+        </table>
+      </div>
+
+    </section>
+
+    <!-- LOWER GRID -->
+    <section class="lower-grid">
+
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Payment Centre</h2>
+            <p>USDC payment monitoring</p>
+          </div>
+          <a href="admin-payments.html" class="text-link">Open Centre →</a>
+        </div>
+
+        <div class="alert-item">
+          <div class="alert-icon">◇</div>
+          <div>
+            <strong id="paymentAlertTitle">No payment records</strong>
+            <p id="paymentAlertText">Submitted transaction hashes will appear in the payment centre once connected to a live backend.</p>
+          </div>
+        </div>
+
+        <div class="alert-item">
+          <div class="alert-icon">⌁</div>
+          <div>
+            <strong>Receiving Network</strong>
+            <p>USDC on Base. Always independently verify token, amount and destination wallet.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Store Health</h2>
+            <p>Current website configuration</p>
+          </div>
+        </div>
+
+        <div class="alert-item">
+          <div class="alert-icon">✓</div>
+          <div>
+            <strong>Storefront</strong>
+            <p>Website pages configured for preview.</p>
+          </div>
+        </div>
+
+        <div class="alert-item">
+          <div class="alert-icon">!</div>
+          <div>
+            <strong>Database Connection</strong>
+            <p>Supabase integration still required.</p>
+          </div>
+        </div>
+
+        <div class="alert-item">
+          <div class="alert-icon">!</div>
+          <div>
+            <strong>Payment Verification</strong>
+            <p>Automatic Base payment verification is not enabled.</p>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <p style="text-align:center;color:#96978e;font-size:10px;margin-top:35px">
+      KOVÉR FOUNDER COMMAND CENTRE · BEYOND TIME. ROOTED IN LEGACY.
+    </p>
+
+  </div>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+/* ==========================================
+   KOVÉR ADMIN DASHBOARD
+   LOCAL PREVIEW VERSION
+========================================== */
+
+const ORDERS_KEY = "kover_orders";
+
+let salesChart;
+let ordersChart;
+
+function getOrders() {
+  try {
+    const orders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
+    return Array.isArray(orders) ? orders : [];
+  } catch(error) {
+    return [];
+  }
+}
+
+function formatMoney(amount) {
+  return "$" + Number(amount || 0).toLocaleString("en-US", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+}
+
+function safeText(value) {
+  return String(value || "").replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[character]);
+}
+
+function formatDate(value) {
+  if (!value) return "—";
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) return "—";
+
+  return date.toLocaleDateString("en", {
+    day: "numeric",
+    month: "short",
+    year: "numeric"
+  });
+}
+
+function paymentStatus(order) {
+  const status = String(order.paymentStatus || "").toLowerCase();
+
+  if (status === "verified" || status === "paid") return "Verified";
+  if (status === "failed") return "Failed";
+  if (status === "refunded") return "Refunded";
+
+  return "Pending";
+}
+
+function orderStatus(order) {
+  const status = String(order.orderStatus || order.status || "").toLowerCase();
+
+  const map = {
+    "awaiting_payment_verification": "Pending",
+    "pending_payment": "Pending",
+    "order_received": "Received",
+    "payment_verified": "Processing",
+    "paid": "Processing",
+    "processing": "Processing",
+    "preparing": "Processing",
+    "ready_to_ship": "Processing",
+    "dispatched": "Dispatched",
+    "shipped": "Dispatched",
+    "in_transit": "Dispatched",
+    "delivered": "Delivered",
+    "cancelled": "Cancelled"
+  };
+
+  return map[status] || "Received";
+}
+
+function renderDashboard() {
+  const orders = getOrders();
+
+  const revenue = orders.reduce((sum, order) => {
+    const isVerified = ["verified", "paid"].includes(
+      String(order.paymentStatus || "").toLowerCase()
+    );
+
+    return sum + (isVerified ? Number(order.totalUSD || 0) : 0);
+  }, 0);
+
+  const pending = orders.filter(order => {
+    return !["verified", "paid"].includes(
+      String(order.paymentStatus || "").toLowerCase()
+    );
+  }).length;
+
+  const customers = new Set(
+    orders.map(order => String(order.customer?.email || "").toLowerCase()).filter(Boolean)
+  );
+
+  document.getElementById("totalRevenue").textContent = formatMoney(revenue);
+  document.getElementById("totalOrders").textContent = orders.length;
+  document.getElementById("pendingPayments").textContent = pending;
+  document.getElementById("totalCustomers").textContent = customers.size;
+
+  renderRecentOrders(orders);
+  renderPaymentCentre(pending);
+  renderCharts(orders);
+}
+
+function renderRecentOrders(orders) {
+  const tbody = document.getElementById("recentOrders");
+
+  if (!orders.length) {
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="6">
+          <div class="empty-state">
+            <strong>No orders yet</strong>
+            Customer orders will appear here.
+          </div>
+        </td>
+      </tr>
+    `;
+    return;
+  }
+
+  const recent = [...orders].reverse().slice(0, 7);
+
+  tbody.innerHTML = recent.map(order => {
+    const customer = order.customer || {};
+    const name = [customer.firstName, customer.lastName].filter(Boolean).join(" ") || "Customer";
+    const pay = paymentStatus(order);
+    const status = orderStatus(order);
+
+    return `
+      <tr>
+        <td><strong>${safeText(order.orderId || order.id || "—")}</strong></td>
+        <td>${safeText(name)}</td>
+        <td class="muted">${formatDate(order.createdAt || order.created_at)}</td>
+        <td><strong>${formatMoney(order.totalUSD || 0)}</strong></td>
+        <td><span class="status ${pay.toLowerCase()}">${pay}</span></td>
+        <td><span class="status ${status.toLowerCase()}">${status}</span></td>
+      </tr>
+    `;
+  }).join("");
+}
+
+function renderPaymentCentre(pending) {
+  document.getElementById("paymentAlertTitle").textContent =
+    pending > 0 ? pending + " orders awaiting verification" : "No pending payments";
+
+  document.getElementById("paymentAlertText").textContent =
+    pending > 0
+      ? "Review submitted transaction hashes in the payment management section."
+      : "No locally recorded orders are awaiting verification.";
+}
+
+function renderCharts(orders) {
+  const months = [];
+
+  for (let i = 5; i >= 0; i--) {
+    const date = new Date();
+    date.setDate(1);
+    date.setMonth(date.getMonth() - i);
+
+    months.push({
+      key: date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0"),
+      label: date.toLocaleDateString("en", { month: "short" }),
+      revenue: 0
+    });
+  }
+
+  orders.forEach(order => {
+    const paid = ["verified", "paid"].includes(
+      String(order.paymentStatus || "").toLowerCase()
+    );
+
+    if (!paid) return;
+
+    const date = new Date(order.createdAt || order.created_at);
+
+    if (Number.isNaN(date.getTime())) return;
+
+    const key = date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0");
+
+    const month = months.find(item => item.key === key);
+
+    if (month) month.revenue += Number(order.totalUSD || 0);
+  });
+
+  const statuses = {
+    "Pending": 0,
+    "Processing": 0,
+    "Dispatched": 0,
+    "Delivered": 0
+  };
+
+  orders.forEach(order => {
+    const status = orderStatus(order);
+    if (Object.prototype.hasOwnProperty.call(statuses, status)) {
+      statuses[status]++;
+    }
+  });
+
+  if (salesChart) salesChart.destroy();
+  if (ordersChart) ordersChart.destroy();
+
+  const salesCanvas = document.getElementById("salesChart");
+
+  salesChart = new Chart(salesCanvas, {
+    type: "line",
+    data: {
+      labels: months.map(item => item.label),
+      datasets: [{
+        label: "Verified Sales",
+        data: months.map(item => item.revenue),
+        borderColor: "#164b38",
+        backgroundColor: "rgba(22,75,56,.08)",
+        fill: true,
+        tension: .35,
+        borderWidth: 2,
+        pointRadius: 3,
+        pointBackgroundColor: "#b99a5b"
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          ticks: {
+            callback: value => "$" + value
+          },
+          grid: {
+            color: "#eeeae1"
+          }
+        },
+        x: {
+          grid: { display: false }
+        }
+      }
+    }
+  });
+
+  ordersChart = new Chart(document.getElementById("ordersChart"), {
+    type: "doughnut",
+    data: {
+      labels: Object.keys(statuses),
+      datasets: [{
+        data: Object.values(statuses),
+        backgroundColor: ["#d8b66f", "#164b38", "#7893a6", "#8cae8c"],
+        borderWidth: 0,
+        hoverOffset: 5
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      cutout: "70%",
+      plugins: {
+        legend: {
+          position: "bottom",
+          labels: {
+            boxWidth: 9,
+            padding: 16,
+            font: { size: 10 }
+          }
+        }
+      }
+    }
+  });
+}
+
+/* ==========================================
+   MOBILE SIDEBAR
+========================================== */
+
+const sidebar = document.getElementById("sidebar");
+const overlay = document.getElementById("overlay");
+
+document.getElementById("menuToggle").addEventListener("click", () => {
+  sidebar.classList.toggle("open");
+  overlay.classList.toggle("open");
+});
+
+overlay.addEventListener("click", () => {
+  sidebar.classList.remove("open");
+  overlay.classList.remove("open");
+});
+
+/* ==========================================
+   DATE
+========================================== */
+
+document.getElementById("currentDate").textContent =
+  new Date().toLocaleDateString("en", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  });
+
+/* ==========================================
+   INITIALISE
+========================================== */
+
+renderDashboard();
+
+</script>
+
+</body>
+</html>
